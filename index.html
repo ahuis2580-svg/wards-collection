@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     .editorial-accent {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       display: grid;
       place-items: center;
       min-height: 24rem;
@@ -19,9 +22,37 @@
       letter-spacing: .04em;
       text-align: center;
     }
-    .tiles .tile { background-image: linear-gradient(145deg, #e8dfd1, #a5a184) !important; }
+    .editorial-accent::before,
+    .editorial-accent::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      border: 1px solid rgba(250,248,244,.42);
+      pointer-events: none;
+    }
+    .editorial-accent::before { inset: 9% 12%; transform: rotate(-7deg); }
+    .editorial-accent::after { inset: 14% 17%; transform: rotate(5deg); }
+    .tiles .tile {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background-image: linear-gradient(145deg, #e8dfd1, #a5a184) !important;
+    }
+    .tiles .tile::before {
+      position: absolute;
+      z-index: -1;
+      inset: 12% 18%;
+      border: 1px solid rgba(255,255,255,.58);
+      content: "";
+      transform: rotate(-8deg);
+      transition: transform .35s ease;
+    }
+    .tiles .tile:hover::before { transform: rotate(0) scale(1.05); }
     .tiles .tile:nth-child(2) { background-image: linear-gradient(145deg, #ddd5ca, #8b796b) !important; }
     .tiles .tile:nth-child(3) { background-image: linear-gradient(145deg, #d9dccb, #77765f) !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .tiles .tile::before { transition: none; }
+    }
   </style>
 </head>
 <body>
