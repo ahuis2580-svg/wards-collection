@@ -4,44 +4,62 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Lookbook | Wards Collection</title>
-  <meta name="description" content="Explore the Wards Collection lookbook of modest dresses, tops, abayas and longer styles.">
+  <meta name="description" content="Explore the Wards Collection lookbook through a considered palette, graceful silhouettes and editorial styling.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://wardacollection.com/lookbook.html">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .lookbook-intro{max-width:42rem;margin:0 auto 2.5rem;text-align:center;color:var(--muted);line-height:1.8}
+    .lookbook-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+    .lookbook-card{position:relative;isolation:isolate;display:flex;min-height:15rem;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:1.5rem;background:linear-gradient(145deg,#eee9df,#c9c0ad);color:var(--ink)}
+    .lookbook-card::before{position:absolute;z-index:-1;inset:10% 18%;border:1px solid rgba(255,255,255,.62);content:"";transform:rotate(-8deg);transition:transform .35s ease}
+    .lookbook-card::after{position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 70% 20%,rgba(255,255,255,.52),transparent 42%);content:""}
+    .lookbook-card:nth-child(4n+2){background:linear-gradient(145deg,#e7ddd5,#b49b8b)}
+    .lookbook-card:nth-child(4n+3){background:linear-gradient(145deg,#e4e6dc,#a4a58c)}
+    .lookbook-card:nth-child(4n){background:linear-gradient(145deg,#e4dfe8,#b2a5b6)}
+    .lookbook-card:nth-child(5n+1){min-height:19rem}
+    .lookbook-card:hover::before{transform:rotate(0) scale(1.04)}
+    .lookbook-card .eyebrow{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+    .lookbook-card h2{max-width:13ch;margin:.45rem 0 0;font:italic clamp(1.35rem,2vw,2rem)/1.1 var(--serif)}
+    @media(max-width:850px){.lookbook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.lookbook-grid{gap:.65rem}.lookbook-card,.lookbook-card:nth-child(5n+1){min-height:13rem;padding:1rem}}
+    @media(prefers-reduced-motion:reduce){.lookbook-card::before{transition:none}}
+  </style>
 </head>
 <body>
 <header data-site-header></header>
 <main>
   <section class="pagehero"><span class="eyebrow">Editorial</span><h1>Lookbook</h1></section>
   <section class="section">
-    <div class="album" aria-label="Wards Collection lookbook">
-      <img src="azure-floral.jpg" alt="Azure floral wide top">
-      <img src="charcoal-bloom.jpg" alt="Charcoal bloom wide top">
-      <img src="chelsea-dress.jpg" alt="Chelsea dress">
-      <img src="colour-story.jpg" alt="Wards Collection colour story">
-      <img src="dusty-blue.jpg" alt="Dusty blue wide top">
-      <img src="essential-set.jpg" alt="Wards essential co-ord set">
-      <img src="kensington-abaya.jpg" alt="Kensington abaya">
-      <img src="lavender-mist.jpg" alt="Lavender mist wide top">
-      <img src="lilac-meadow.jpg" alt="Lilac meadow wide top">
-      <img src="london-coat.jpg" alt="London long coat">
-      <img src="mayfair-coord.jpg" alt="Mayfair co-ord">
-      <img src="midnight-bloom.jpg" alt="Midnight bloom wide top">
-      <img src="mocha-blossom.jpg" alt="Mocha blossom wide top">
-      <img src="oatmeal-bloom.jpg" alt="Oatmeal bloom wide top">
-      <img src="plum-elegance.jpg" alt="Plum elegance wide top">
-      <img src="rose-garden.jpg" alt="Rose garden wide top">
-      <img src="sage-blossom.jpg" alt="Sage blossom wide top">
-      <img src="sage-breeze.jpg" alt="Sage breeze wide top">
-      <img src="sage-garden.jpg" alt="Sage garden wide top">
-      <img src="signature-dress.jpg" alt="Wards signature dress">
-      <img src="sky-whisper.jpg" alt="Sky whisper wide top">
-      <img src="sunshine.jpg" alt="Sunshine wide top">
-      <img src="taupe-blossom.jpg" alt="Taupe blossom wide top">
-      <img src="teal-blossom.jpg" alt="Teal blossom wide top">
-      <img src="longer-styles.jpg" alt="Wards longer styles">
-      <img src="tops-blouses.jpg" alt="Wards tops and blouses">
-      <img src="wide-tops-overview.jpg" alt="Wide tops collection overview">
+    <p class="lookbook-intro">A study in soft colour, thoughtful layers and silhouettes made to move with you. Explore the collection through a quieter editorial lens.</p>
+    <div class="lookbook-grid" aria-label="Wards Collection editorial lookbook">
+      <article class="lookbook-card"><span class="eyebrow">Colour story</span><h2>Azure Floral</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Charcoal Bloom</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Dresses</span><h2>Chelsea Dress</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">The palette</span><h2>A Warda Colour Story</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Dusty Blue</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Co-ords</span><h2>The Essential Set</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Abayas</span><h2>Kensington</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Lavender Mist</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Lilac Meadow</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Outerwear</span><h2>The London Coat</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Co-ords</span><h2>Mayfair</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Midnight Bloom</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Mocha Blossom</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Oatmeal Bloom</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Plum Elegance</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Rose Garden</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Sage Blossom</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Sage Breeze</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Sage Garden</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Dresses</span><h2>The Signature Dress</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Sky Whisper</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Sunshine</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Taupe Blossom</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Teal Blossom</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Longer styles</span><h2>Longer Silhouettes</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Separates</span><h2>Tops &amp; Blouses</h2></article>
+      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Wide Tops Collection</h2></article>
     </div>
   </section>
 </main>
