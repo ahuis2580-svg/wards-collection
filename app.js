@@ -47,6 +47,8 @@ async function loadProducts() {
     if (!response.ok) throw new Error('Could not load products.json');
     wardsProducts = await response.json();
     if (!Array.isArray(wardsProducts)) wardsProducts = [];
+    wardsProducts.sort((a, b) => (a.id.startsWith('WC') ? -1 : 1) - (b.id.startsWith('WC') ? -1 : 1));
+
     return wardsProducts;
   } catch (error) {
     console.error('Could not load Wards Collection products:', error);
