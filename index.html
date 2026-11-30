@@ -8,6 +8,17 @@
   <title>Warda Collection | Modest Fashion</title>
   <link rel="stylesheet" href="styles.css?v=3">
   <link rel="stylesheet" href="storefront.css?v=1">
+  <style>
+    .store-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:min(660px,calc(100svh - 110px));overflow:hidden;background:#4a523b;color:#fff}
+    .store-hero>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center}
+    .store-hero::after{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(90deg,rgba(20,19,16,.68) 0%,rgba(20,19,16,.42) 43%,rgba(20,19,16,.06) 76%)}
+    .store-hero-copy{width:min(720px,60%);padding:clamp(2rem,7vw,6rem);text-shadow:0 1px 14px rgba(0,0,0,.2)}
+    .store-hero-copy .eyebrow{color:#fff}
+    .store-hero h1{max-width:680px;color:#fff}
+    .store-hero-copy>p:not(.eyebrow){color:#fff;max-width:34rem}
+    .store-hero .store-button{display:inline-flex;position:relative;z-index:2}
+    @media(max-width:620px){.store-hero{min-height:540px}.store-hero>img{object-position:58% center}.store-hero::after{background:linear-gradient(90deg,rgba(20,19,16,.66),rgba(20,19,16,.24))}.store-hero-copy{width:100%;padding:2rem 1.4rem}.store-hero h1{font-size:clamp(2.35rem,10vw,3.8rem)}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,7 +31,7 @@
         <p>Explore considered long silhouettes and thoughtful styles for everyday comfort and elegance.</p>
         <a class="store-button" href="#designs">Explore the designs</a>
       </div>
-      <img src="home-editorial.jpg" alt="Warda Collection modest fashion editorial" fetchpriority="high">
+      <img src="https://drive.google.com/uc?export=view&amp;id=1aaD8gaqwU7-94sqIuuzECnpVikhjOcrQ" alt="Warda Collection modest fashion editorial banner" fetchpriority="high">
     </section>
     <section class="store-benefits" aria-label="Our commitments">
       <p>Thoughtful modest design</p><p>Designed in the UK</p><p>Comfort-led styles</p><p>Friendly customer support</p>
@@ -35,7 +46,7 @@
     </section>
     <section class="checkout-info" id="checkout-info">
       <h2>Checkout and payment</h2>
-      <p>Your bag can save selected designs, colours and sizes. Online card payments are not connected yet. Use the request button in your bag to contact us about availability and payment arrangements. No payment is taken on this website.</p>
+      <p>Your bag can save selected designs, colours and sizes. Online card payments are not connected yet. Use the request button in your bag to contact us about availability and payment arrangements.</p>
     </section>
   </main>
   <footer data-site-footer></footer>
