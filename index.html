@@ -3,130 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Discover Warda Collection: modest fashion with thoughtful details, graceful silhouettes and everyday ease.">
+  <meta name="description" content="Explore modest fashion from Warda Collection: long silhouettes, thoughtful details, and everyday elegance. Browse designs, choose a colour and size, and add items to your bag.">
   <link rel="canonical" href="https://wardacollection.com/">
-  <title>Warda Collection | Modest Fashion, Thoughtfully Made</title>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <style>
-    .editorial-accent {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      min-height: 24rem;
-      padding: 2rem;
-      color: #faf8f4;
-      background: linear-gradient(90deg, rgba(40,38,32,.28), rgba(40,38,32,.12)), url('home-editorial.jpg') center/cover;
-      font: italic clamp(2rem, 5vw, 4rem)/1.1 Georgia, 'Times New Roman', serif;
-      letter-spacing: .04em;
-      text-align: center;
-    }
-    .editorial-accent::before,
-    .editorial-accent::after {
-      position: absolute;
-      z-index: -1;
-      content: "";
-      border: 1px solid rgba(250,248,244,.42);
-      pointer-events: none;
-    }
-    .editorial-accent::before { inset: 9% 12%; transform: rotate(-7deg); }
-    .editorial-accent::after { inset: 14% 17%; transform: rotate(5deg); }
-    .tiles .tile {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      background-size: cover;
-      background-position: center;
-    }
-    .tiles .tile:nth-child(1) {
-      background-image: linear-gradient(0deg, rgba(25,24,20,.48), rgba(25,24,20,.04) 68%), url('long-collection.jpg') !important;
-    }
-    .tiles .tile:nth-child(2) {
-      background-image: linear-gradient(0deg, rgba(25,24,20,.48), rgba(25,24,20,.04) 68%), url('home-editorial.jpg') !important;
-    }
-    .tiles .tile:nth-child(3) {
-      background-image: linear-gradient(0deg, rgba(25,24,20,.48), rgba(25,24,20,.04) 68%), url('tops-blouses.jpg') !important;
-    }
-    .tiles .tile::before {
-      position: absolute;
-      z-index: -1;
-      inset: 12% 18%;
-      border: 1px solid rgba(255,255,255,.58);
-      content: "";
-      transform: rotate(-8deg);
-      transition: transform .35s ease;
-    }
-    .tiles .tile:hover::before { transform: rotate(0) scale(1.05); }
-    @media (prefers-reduced-motion: reduce) {
-      .tiles .tile::before { transition: none; }
-    }
-  </style>
+  <title>Warda Collection | Modest Fashion</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="storefront.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="announcement">A considered wardrobe for every day</div>
-  <header class="site-header">
-    <a class="brand" href="index.html">WARDA<small>COLLECTION</small></a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="index.html" aria-current="page">HOME</a>
-      <a href="journal.html">JOURNAL</a>
-      <a href="about.html">OUR STORY</a>
-      <a href="contact.html">CONTACT</a>
-    </nav>
-  </header>
+  <header data-site-header></header>
   <main id="main">
-    <section class="hero">
-      <div class="hero-inner">
-        <span class="eyebrow">Modest, with intention</span>
-        <h1>WARDA</h1>
-        <p>Quietly confident pieces for the way you choose to dress.</p>
-        <a class="button light" href="journal.html">Explore the journal</a>
+    <section class="store-hero">
+      <div class="store-hero-copy">
+        <p class="eyebrow">Thoughtfully designed in the UK</p>
+        <h1>Modest fashion.<br>Timeless in every detail.</h1>
+        <p>Explore considered long silhouettes and thoughtful styles for everyday comfort and elegance.</p>
+        <a class="store-button" href="#designs">Explore the designs</a>
       </div>
+      <img src="home-editorial.jpg" alt="Warda Collection modest fashion editorial" fetchpriority="high">
     </section>
-    <section class="section container">
-      <div class="section-heading">
-        <span class="eyebrow">A softer kind of statement</span>
-        <h2>Ease in every detail</h2>
-        <p class="intro">Warda Collection celebrates modest dressing through graceful lines, thoughtful details and a palette inspired by the natural world.</p>
-      </div>
-      <div class="tiles">
-        <a class="tile" href="about.html"><span>Considered silhouettes</span></a>
-        <a class="tile" href="journal.html"><span>Everyday elegance</span></a>
-        <a class="tile" href="journal.html"><span>Inspired by nature</span></a>
-      </div>
+    <section class="store-benefits" aria-label="Our commitments">
+      <p>Thoughtful modest design</p><p>Designed in the UK</p><p>Comfort-led styles</p><p>Friendly customer support</p>
     </section>
-    <section class="story">
-      <div class="editorial-accent" aria-hidden="true">A considered way of dressing</div>
-      <div class="story-copy">
-        <span class="eyebrow">The Warda point of view</span>
-        <h2>Made to feel like yourself</h2>
-        <p>We believe getting dressed can be both uncomplicated and beautiful. Our approach to modest fashion puts comfort, confidence and personal expression at the heart of every look.</p>
-        <a class="button" href="about.html">Get to know us</a>
-      </div>
+    <section class="store-section" id="designs">
+      <header class="store-section-heading">
+        <p class="eyebrow">Warda Collection</p>
+        <h2>Shop every design</h2>
+        <p>Open a design for its details, or choose a colour and size here and add it to your bag.</p>
+      </header>
+      <div class="store-grid" id="homeCatalog" aria-live="polite"><p>Loading designs…</p></div>
     </section>
-    <section class="section container">
-      <div class="section-heading">
-        <span class="eyebrow">From the journal</span>
-        <h2>Ideas for considered dressing</h2>
-        <p class="intro">Practical notes on building a wardrobe, choosing comfortable fabrics and finding your own approach to modest style.</p>
-      </div>
-      <div class="journal-list">
-        <article class="journal-card"><span class="eyebrow">Wardrobe foundations</span><h3><a href="article-capsule-wardrobe.html">Building a Modest Capsule Wardrobe</a></h3><p>A personal approach to versatile pieces and useful layers.</p></article>
-        <article class="journal-card"><span class="eyebrow">Comfort and care</span><h3><a href="article-breathable-fabrics.html">Choosing Breathable Fabrics</a></h3><p>Consider fabric and fit for comfort throughout the day.</p></article>
-        <article class="journal-card"><span class="eyebrow">Everyday dressing</span><h3><a href="article-uk-layering-guide.html">A UK Guide to Layering Modestly</a></h3><p>Adapt to changeable weather with thoughtful layers.</p></article>
-      </div>
-      <p style="text-align:center;margin-top:2rem"><a class="button" href="journal.html">Visit the journal</a></p>
+    <section class="checkout-info" id="checkout-info">
+      <h2>Checkout and payment</h2>
+      <p>Your bag can save selected designs, colours and sizes. Online card payments are not connected yet. Use the request button in your bag to contact us about availability and payment arrangements. No payment is taken on this website.</p>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <a class="brand" href="index.html">WARDA<small>COLLECTION</small></a>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="journal.html">Journal</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a>
-      </nav>
-      <div class="copyright">© Warda Collection. All rights reserved.</div>
-    </div>
-  </footer>
+  <footer data-site-footer></footer>
+  <script src="app.js"></script>
+  <script src="storefront.js?v=1"></script>
 </body>
 </html>
