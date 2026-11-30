@@ -17,7 +17,7 @@
       min-height: 24rem;
       padding: 2rem;
       color: #faf8f4;
-      background: radial-gradient(ellipse at 68% 28%, rgba(255,255,255,.28), transparent 34%), linear-gradient(145deg, #77765f, #d6c9b6 52%, #9a806f);
+      background: linear-gradient(90deg, rgba(40,38,32,.28), rgba(40,38,32,.12)), url('home-editorial.jpg') center/cover;
       font: italic clamp(2rem, 5vw, 4rem)/1.1 Georgia, 'Times New Roman', serif;
       letter-spacing: .04em;
       text-align: center;
@@ -36,7 +36,17 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      background-image: linear-gradient(145deg, #e8dfd1, #a5a184) !important;
+      background-size: cover;
+      background-position: center;
+    }
+    .tiles .tile:nth-child(1) {
+      background-image: linear-gradient(0deg, rgba(25,24,20,.48), rgba(25,24,20,.04) 68%), url('long-collection.jpg') !important;
+    }
+    .tiles .tile:nth-child(2) {
+      background-image: linear-gradient(0deg, rgba(25,24,20,.48), rgba(25,24,20,.04) 68%), url('home-editorial.jpg') !important;
+    }
+    .tiles .tile:nth-child(3) {
+      background-image: linear-gradient(0deg, rgba(25,24,20,.48), rgba(25,24,20,.04) 68%), url('tops-blouses.jpg') !important;
     }
     .tiles .tile::before {
       position: absolute;
@@ -48,8 +58,6 @@
       transition: transform .35s ease;
     }
     .tiles .tile:hover::before { transform: rotate(0) scale(1.05); }
-    .tiles .tile:nth-child(2) { background-image: linear-gradient(145deg, #ddd5ca, #8b796b) !important; }
-    .tiles .tile:nth-child(3) { background-image: linear-gradient(145deg, #d9dccb, #77765f) !important; }
     @media (prefers-reduced-motion: reduce) {
       .tiles .tile::before { transition: none; }
     }
