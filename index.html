@@ -6,14 +6,14 @@
   <meta name="description" content="Explore modest fashion from Warda Collection: long silhouettes, thoughtful details, and everyday elegance.">
   <link rel="canonical" href="https://wardacollection.com/">
   <title>Warda Collection | Modest Fashion</title>
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="storefront.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="storefront.css?v=4">
   <style>
     .home-banner{position:relative;width:100%;overflow:hidden;background:#eee9df}
     .home-banner>a{display:block;width:100%;line-height:0}
-    .home-banner img{display:block;width:100%;height:auto;max-width:none;object-fit:contain}
+    .home-banner img{display:block;width:100%;height:auto;object-fit:cover}
     .home-banner a:focus-visible{outline:3px solid #9a8156;outline-offset:-5px}
-    @media(prefers-reduced-motion:reduce){.home-banner *{scroll-behavior:auto}}
+    @media(max-width:620px){.home-banner img{width:100%;height:auto;max-height:none}}
   </style>
 </head>
 <body>
@@ -22,7 +22,7 @@
   <main id="main">
     <section class="home-banner" aria-label="Warda Collection fashion banner">
       <a href="#designs" aria-label="Explore Warda Collection designs">
-        <img src="img/IMG_0794.jpeg" alt="Wards Collection homepage featuring elevated modest fashion, long abaya and coat collections, new arrivals, a lookbook, and premium fabrics." fetchpriority="high">
+        <img src="img/IMG_0794.jpeg?v=3" alt="Wards Collection homepage featuring elevated modest fashion, long abaya and coat collections, new arrivals, a lookbook, and premium fabrics." fetchpriority="high">
       </a>
     </section>
     <section class="store-benefits" aria-label="Our commitments">
@@ -42,7 +42,7 @@
     </section>
   </main>
   <footer data-site-footer></footer>
-  <script src="app.js"></script>
-  <script src="storefront.js?v=1"></script>
+  <script src="app.js?v=6"></script>
+  <script src="storefront.js?v=3"></script>
 </body>
 </html>
