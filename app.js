@@ -107,7 +107,8 @@ function buildShell() {
     footer.innerHTML = `<footer class="site-footer"><div class="footer-grid">
       <div><h3>WARDS COLLECTION</h3><p>Timeless modest fashion, designed in the UK.</p><a class="footer-email" href="mailto:wardsugc@gmail.com">Email Us: wardsugc@gmail.com</a></div>
       <div><h3>Shop</h3><a href="${SITE_BASE}shop.html">Shop All</a><a href="${SITE_BASE}timeless.html">Timeless Collection</a><a href="${SITE_BASE}new-arrivals.html">New Arrivals</a><a href="${SITE_BASE}sitemap.html">Sitemap</a></div>
-      <div><h3>Help</h3><a href="${SITE_BASE}delivery-returns.html">Delivery &amp; Returns</a><a href="${SITE_BASE}faq.html">FAQs</a><a href="${SITE_BASE}contact.html">Contact</a></div>
+      <div><h3>Help</h3><a href="${SITE_BASE}delivery-returns.html">Delivery &amp; Returns</a><a href="${SITE_BASE}faq.html">FAQs</a><a href="${SITE_BASE}contact.html">Contact</a></div><a href="${SITE_BASE}ugc.html">UGC Portfolio</a>
+
       </div><div class="footer-bottom">© 2026 Wards Collection · Store preview · Live checkout not yet connected.</div></footer>`;
   }
 
