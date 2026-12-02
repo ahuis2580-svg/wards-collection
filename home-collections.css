@@ -24,10 +24,14 @@
 .home-page .home-collections{padding-top:clamp(3rem,6vw,5.5rem)}
 .home-page .collection-grid{align-items:stretch}
 .home-page .collection-feature{min-height:450px}
+.home-page .collection-feature img{object-position:center 18%}
 .home-page .collection-feature--long{order:1}
+.home-page .collection-feature--long img{object-position:center 12%}
 .home-page .collection-feature--timeless{order:2}
+.home-page .collection-feature--timeless img{object-position:center 18%}
 .home-page .collection-feature--wide{order:3}
+.home-page .collection-feature--wide img{object-position:center 15%}
 @media(max-width:900px){.home-page .site-header{padding-inline:3vw}.home-page .site-header .main-nav{gap:.65rem}.home-page .site-header .main-nav a{font-size:.62rem}.home-page .home-hero{min-height:620px;height:78svh}}
-@media(max-width:720px){.home-page [data-site-header]{position:absolute}.home-page .site-header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;min-height:68px}.home-page .site-header .main-nav{display:none}.home-page .logo{justify-self:center}.home-page .home-hero{min-height:680px;height:88svh}.home-page .home-hero-image{object-position:58% center}.home-page .home-hero-caption{left:1.25rem;right:1.25rem;bottom:9.5rem}.home-page .home-hero-caption h1{font-size:clamp(2.6rem,12vw,4.2rem)}.home-page .home-collection-nav a{min-height:76px;padding:.55rem .35rem;display:grid;gap:.2rem;font-size:.62rem;letter-spacing:.04em}.home-page .home-collection-nav a span{font-size:.62rem}}
+@media(max-width:720px){.home-page [data-site-header]{position:absolute}.home-page .site-header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;min-height:68px}.home-page .site-header .main-nav{display:none}.home-page .logo{justify-self:center}.home-page .home-hero{min-height:680px;height:88svh}.home-page .home-hero-image{object-position:58% center}.home-page .home-hero-caption{left:1.25rem;right:1.25rem;bottom:9.5rem}.home-page .home-hero-caption h1{font-size:clamp(2.6rem,12vw,4.2rem)}.home-page .home-collection-nav a{min-height:76px;padding:.55rem .35rem;display:grid;gap:.2rem;font-size:.62rem;letter-spacing:.04em}.home-page .home-collection-nav a span{font-size:.62rem}.home-page .collection-feature img{object-position:center 8%}.home-page .collection-feature--long img{object-position:center 6%}.home-page .collection-feature--timeless img{object-position:center 10%}.home-page .collection-feature--wide img{object-position:center 8%}}
 @media(max-width:420px){.home-page .topbar{font-size:.55rem}.home-page .home-collection-nav a{font-size:.55rem}.home-page .home-hero{min-height:620px}}
 @media(prefers-reduced-motion:reduce){.home-page .home-collection-nav a{transition:none}}
