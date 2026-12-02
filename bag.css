@@ -1,0 +1,33 @@
+/* Shopping bag drawer — Warda paper, olive and warm ink palette */
+#bagRoot{position:relative;z-index:110}
+#bagRoot .bag-drawer{position:fixed;z-index:112;top:0;right:0;width:min(460px,100vw);height:100vh;height:100dvh;display:flex;flex-direction:column;background:#f6f2eb;color:#1f1b18;box-shadow:-12px 0 36px rgba(31,27,24,.18);transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility .25s;overflow:hidden}
+#bagRoot .bag-drawer.open{transform:translateX(0);visibility:visible}
+#bagRoot .drawer-backdrop{position:fixed;z-index:111;inset:0;background:rgba(31,27,24,.48);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#bagRoot .drawer-backdrop.open{opacity:1;visibility:visible}
+#bagRoot .baghead{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.25rem;border-bottom:1px solid #ded5c9}
+#bagRoot .baghead h2{margin:0;font:1.6rem Georgia,'Times New Roman',serif;font-weight:400}
+#bagRoot .bag-close{width:44px;height:44px;border:1px solid #ded5c9;background:transparent;color:#1f1b18;font-size:1.7rem;cursor:pointer}
+#bagRoot .bag-items{flex:1;overflow:auto;padding:1rem 1.15rem;overscroll-behavior:contain}
+#bagRoot .bag-empty{padding:1.5rem 0;color:#71675d}
+#bagRoot .bag-item{display:grid;grid-template-columns:92px minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid #ded5c9}
+#bagRoot .bag-item>img{width:92px;height:116px;object-fit:cover;background:#eee8df}
+#bagRoot .bag-item-copy{min-width:0}
+#bagRoot .bag-item h3{margin:0 0 .35rem;font:1.1rem/1.2 Georgia,'Times New Roman',serif;font-weight:400}
+#bagRoot .bag-item p{margin:.25rem 0;color:#71675d;font-size:.86rem}
+#bagRoot .bag-line-price{font-weight:600;color:#282620!important}
+#bagRoot .qty-controls{display:flex;align-items:center;gap:.7rem;margin:.6rem 0}
+#bagRoot .qty-controls button{width:42px;height:42px;border:1px solid #bdb4a6;background:transparent;color:#282620;font-size:1.25rem;cursor:pointer}
+#bagRoot .qty-controls button:disabled{opacity:.42;cursor:not-allowed}
+#bagRoot .qty-controls span{min-width:1.5rem;text-align:center}
+#bagRoot .remove-btn{min-height:40px;padding:.35rem .2rem;border:0;background:transparent;color:#4a523b;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#bagRoot .bagfoot{padding:1rem 1.25rem calc(1rem + env(safe-area-inset-bottom));border-top:1px solid #ded5c9;background:#f6f2eb}
+#bagRoot .bag-price-note{margin:0 0 .8rem;color:#71675d;font-size:.78rem;line-height:1.45}
+#bagRoot .bag-totals{border-top:1px solid #ded5c9;padding-top:.45rem;margin-bottom:.75rem}
+#bagRoot .bag-totals p{display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0;font-size:.9rem}
+#bagRoot .bag-totals strong{text-align:right}
+#bagRoot .bagfoot #availabilityBtn{width:100%;min-height:48px;cursor:pointer}
+.bag-announcement{position:fixed;z-index:120;left:50%;bottom:1.25rem;transform:translate(-50%,1rem);max-width:min(92vw,480px);padding:.8rem 1rem;margin:0;background:#282620;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.bag-announcement.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+body.bag-open{overflow:hidden}
+@media(max-width:520px){#bagRoot .bag-item{grid-template-columns:76px minmax(0,1fr);gap:.75rem}#bagRoot .bag-item>img{width:76px;height:100px}#bagRoot .baghead,#bagRoot .bagfoot{padding-left:1rem;padding-right:1rem}#bagRoot .bag-items{padding-inline:.9rem}}
+@media(prefers-reduced-motion:reduce){#bagRoot .bag-drawer,#bagRoot .drawer-backdrop,.bag-announcement{transition:none}}
