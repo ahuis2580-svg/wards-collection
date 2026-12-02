@@ -8,22 +8,29 @@
   <title>Warda Collection | Modest Fashion</title>
   <link rel="stylesheet" href="styles.css?v=7">
   <link rel="stylesheet" href="storefront.css?v=6">
-  <link rel="stylesheet" href="home-collections.css?v=2">
+  <link rel="stylesheet" href="home-collections.css?v=3">
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header data-site-header></header>
   <main id="main">
-    <section class="store-hero home-hero">
-      <div class="store-hero-copy"><p class="eyebrow">Warda Collection</p><h1>Modest style, thoughtfully curated.</h1><p>Discover considered silhouettes, expressive prints and timeless pieces made for the way you dress.</p><a class="store-button" href="#collections">Explore the collections</a></div>
-      <img src="home-editorial.jpg" alt="An editorial view of Warda Collection's modest-fashion designs" fetchpriority="high">
+    <section class="home-hero" aria-label="Warda Collection">
+      <img class="home-hero-image" src="home-editorial.jpg" alt="Warda Collection modest fashion editorial" fetchpriority="high">
+      <div class="home-hero-shade" aria-hidden="true"></div>
+      <div class="home-hero-caption"><p class="eyebrow">WARDa COLLECTION</p><h1>Elevated modest fashion</h1><a href="#collections">Discover the collections <span aria-hidden="true">↓</span></a></div>
+      <nav class="home-collection-nav" aria-label="Shop collections">
+        <a href="longer-styles.html"><span>01</span> Long Abaya Collection</a>
+        <a href="timeless.html"><span>02</span> Timeless Collection</a>
+        <a href="wide-tops.html"><span>03</span> Wide Tops</a>
+      </nav>
     </section>
+
     <section class="home-collections" id="collections" aria-labelledby="collections-title">
-      <header class="store-section-heading"><p class="eyebrow">Find your style</p><h2 id="collections-title">Three collections. One Warda.</h2><p>Each collection has its own character. Choose a style to explore the pieces.</p></header>
+      <header class="store-section-heading"><p class="eyebrow">Find your style</p><h2 id="collections-title">Three collections. One Warda.</h2><p>Explore graceful long silhouettes first, timeless wardrobe favourites next, and expressive wide tops to complete the edit.</p></header>
       <div class="collection-grid">
-        <a class="collection-feature collection-feature--wide" href="wide-tops.html"><img src="wide-tops-overview.jpg" alt="Printed wide-top designs"><span class="collection-feature-shade" aria-hidden="true"></span><span class="collection-feature-copy"><span class="collection-number">01 / EXPRESSIVE</span><strong>Wide Tops</strong><span>Easy, flowing shapes with a little more colour.</span><span class="collection-cta">Explore wide tops <span aria-hidden="true">↗</span></span></span></a>
-        <a class="collection-feature collection-feature--long" href="longer-styles.html"><img src="long-collection.jpg" alt="Long, graceful modest silhouettes"><span class="collection-feature-shade" aria-hidden="true"></span><span class="collection-feature-copy"><span class="collection-number">02 / GRACEFUL</span><strong>Longer Styles</strong><span>Elongated silhouettes for everyday and occasion.</span><span class="collection-cta">Explore longer styles <span aria-hidden="true">↗</span></span></span></a>
-        <a class="collection-feature collection-feature--timeless" href="timeless.html"><img src="colour-story.jpg" alt="A considered palette of timeless wardrobe colours"><span class="collection-feature-shade" aria-hidden="true"></span><span class="collection-feature-copy"><span class="collection-number">03 / TIMELESS</span><strong>Timeless Collection</strong><span>Versatile favourites to wear and return to.</span><span class="collection-cta">Explore timeless styles <span aria-hidden="true">↗</span></span></span></a>
+        <a class="collection-feature collection-feature--long" href="longer-styles.html"><img src="long-collection.jpg" alt="Long, graceful modest silhouettes"><span class="collection-feature-shade" aria-hidden="true"></span><span class="collection-feature-copy"><span class="collection-number">01 / GRACEFUL</span><strong>Long Abaya Collection</strong><span>Long, elegant silhouettes for everyday and occasion.</span><span class="collection-cta">Explore long abayas <span aria-hidden="true">↗</span></span></span></a>
+        <a class="collection-feature collection-feature--timeless" href="timeless.html"><img src="colour-story.jpg" alt="A considered palette of timeless wardrobe colours"><span class="collection-feature-shade" aria-hidden="true"></span><span class="collection-feature-copy"><span class="collection-number">02 / TIMELESS</span><strong>Timeless Collection</strong><span>Versatile favourites to wear and return to.</span><span class="collection-cta">Explore timeless styles <span aria-hidden="true">↗</span></span></span></a>
+        <a class="collection-feature collection-feature--wide" href="wide-tops.html"><img src="wide-tops-overview.jpg" alt="Printed wide-top designs"><span class="collection-feature-shade" aria-hidden="true"></span><span class="collection-feature-copy"><span class="collection-number">03 / EXPRESSIVE</span><strong>Wide Tops Collection</strong><span>Easy, flowing shapes with a little more colour.</span><span class="collection-cta">Explore wide tops <span aria-hidden="true">↗</span></span></span></a>
       </div>
     </section>
     <section class="store-section" id="designs">
