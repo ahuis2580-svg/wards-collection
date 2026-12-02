@@ -1,0 +1,10 @@
+/* Collection page layouts and filter controls */
+.collection-browser{width:min(1240px,92%);margin:0 auto 4rem}
+.collection-filterbar{display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem;margin:0 auto 2rem}
+.collection-filter{min-height:42px;padding:.65rem 1rem;border:1px solid #bdb4a6;background:transparent;color:#282620;font:inherit;font-size:.82rem;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.collection-filter:hover,.collection-filter[aria-pressed="true"]{background:#282620;border-color:#282620;color:#fff}
+.collection-results-count{text-align:center;color:#716d64;font-size:.88rem;margin:-.8rem 0 1.5rem}
+.collection-empty{grid-column:1/-1;padding:2rem;text-align:center;background:#eee9df;color:#615d55}
+.collection-back{display:inline-block;margin:0 0 1.5rem;color:#4a523b;text-underline-offset:4px}
+.collection-intro{max-width:680px;margin:0 auto;color:#716d64}
+@media(prefers-reduced-motion:reduce){.collection-filter{transition:none}}
