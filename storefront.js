@@ -9,13 +9,21 @@ async function getProducts() {
   return Array.isArray(data) ? data : [];
 }
 
+const wideTopStyles = {
+  Floral: ['WT-01', 'WT-03', 'WT-05', 'WT-13', 'WT-14', 'WT-17'],
+  Everyday: ['WT-02', 'WT-11', 'WT-12', 'WT-15'],
+  Flowing: ['WT-06', 'WT-09', 'WT-16'],
+  'Statement / Occasion': ['WT-04', 'WT-07', 'WT-08', 'WT-10']
+};
+const timelessStyles = {
+  Neutral: ['WC-001', 'WC-003', 'WC-005'],
+  Monochrome: ['WC-002', 'WC-003'],
+  'Capsule Essentials': ['WC-001', 'WC-004', 'WC-006']
+};
+
 function styleFor(product, collection) {
-  const name = product.name.toLowerCase();
   if (collection === 'wide-tops') {
-    if (/floral|bloom|garden|meadow/.test(name)) return 'Floral';
-    if (/sunshine|plum|midnight|azure|lavender|dusty blue|teal/.test(name)) return 'Statement / Occasion';
-    if (/sage breeze|mocha|oatmeal|taupe/.test(name)) return 'Everyday';
-    return 'Flowing';
+    return Object.entries(wideTopStyles).find(([, ids]) => ids.includes(product.id))?.[0] || '';
   }
   if (collection === 'longer-styles') {
     if (product.cat === 'Dresses') return 'Maxi Dresses';
@@ -25,9 +33,7 @@ function styleFor(product, collection) {
     return '';
   }
   if (collection === 'timeless') {
-    if (/chelsea|kensington/.test(name)) return 'Monochrome';
-    if (/signature|london|essential|mayfair/.test(name)) return 'Neutral';
-    return 'Capsule Essentials';
+    return Object.entries(timelessStyles).find(([, ids]) => ids.includes(product.id))?.[0] || '';
   }
   return '';
 }
@@ -50,8 +56,8 @@ function productCard(product, collection = '') {
       <p>${escapeHtml(style || product.cat || 'Warda Collection')}</p>
       <h3><a href="/product.html?id=${id}">${escapeHtml(product.name)}</a></h3>
       <p>${escapeHtml(product.desc || '')}</p>
-      <label>Colour<select data-color="${escapeHtml(product.id)}">${colors || '<option value="Not specified">Not specified</option>'}</select></label>
-      <label>Size<select data-size="${escapeHtml(product.id)}">${sizes || '<option value="Not specified">Not specified</option>'}</select></label>
+      <label>Colour<select data-color="${escapeHtml(product.id)}" aria-label="Colour for ${escapeHtml(product.name)}">${colors || '<option value="Not specified">Not specified</option>'}</select></label>
+      <label>Size<select data-size="${escapeHtml(product.id)}" aria-label="Size for ${escapeHtml(product.name)}">${sizes || '<option value="Not specified">Not specified</option>'}</select></label>
       <div class="store-card-actions"><button type="button" class="store-add" data-store-add="${escapeHtml(product.id)}">Add to bag</button><a href="/product.html?id=${id}">View design details</a></div>
       <span class="store-status" role="status" aria-live="polite"></span>
     </div>
@@ -63,8 +69,13 @@ function wireAddToBag(container, products) {
     button.addEventListener('click', () => {
       const product = products.find(item => item.id === button.dataset.storeAdd);
       if (!product) return;
-      const color = container.querySelector(`[data-color="${CSS.escape(product.id)}"]`)?.value || 'Not specified';
-      const size = container.querySelector(`[data-size="${CSS.escape(product.id)}"]`)?.value || 'Not specified';
+      const card = button.closest('.store-card');
+      const color = card?.querySelector(`[data-color="${CSS.escape(product.id)}"]`)?.value;
+      const size = card?.querySelector(`[data-size="${CSS.escape(product.id)}"]`)?.value;
+      if (!color || !size) {
+        if (card) card.querySelector('.store-status').textContent = 'Please choose a colour and size first.';
+        return;
+      }
       const bag = readBag();
       const variantId = `${product.id}|${color}|${size}`;
       const existing = bag.find(item => item.variantId === variantId);
@@ -72,7 +83,7 @@ function wireAddToBag(container, products) {
       else bag.push({ id: product.id, variantId, name: product.name, color, size, cat: product.cat, img: product.img, qty: 1 });
       try {
         localStorage.setItem('wardsBag', JSON.stringify(bag));
-        const status = button.closest('.store-card').querySelector('.store-status');
+        const status = card?.querySelector('.store-status');
         if (status) status.textContent = `${product.name} (${color}, size ${size}) added to your bag.`;
         const count = document.querySelector('#bagCount,.bag-count');
         if (count) count.textContent = bag.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
@@ -101,7 +112,14 @@ function renderCollection(products) {
   const count = section.querySelector('[data-results-count]');
   const items = productsForCollection(products, collection);
   if (!container) return;
-  const styles = collection === 'wide-tops' ? ['All styles', 'Floral', 'Everyday', 'Flowing', 'Statement / Occasion'] : collection === 'longer-styles' ? ['All styles', 'Maxi Dresses', 'Abayas', 'Long Coats', 'Tunic / Co-Ord Sets'] : ['All styles', 'Neutral', 'Monochrome', 'Capsule Essentials'];
+  if (!items.length) {
+    container.innerHTML = '<p class="collection-empty">New designs for this collection are coming soon.</p>';
+    if (filters) filters.hidden = true;
+    if (count) count.textContent = '0 designs';
+    return;
+  }
+  const possibleStyles = collection === 'wide-tops' ? Object.keys(wideTopStyles) : collection === 'longer-styles' ? ['Maxi Dresses', 'Abayas', 'Long Coats', 'Tunic / Co-Ord Sets'] : Object.keys(timelessStyles);
+  const styles = ['All styles', ...possibleStyles.filter(style => items.some(product => styleFor(product, collection) === style))];
   let selected = 'All styles';
   if (filters) {
     filters.innerHTML = styles.map((style, index) => `<button type="button" class="collection-filter" data-style-filter="${escapeHtml(style)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${escapeHtml(style)}</button>`).join('');
@@ -113,7 +131,7 @@ function renderCollection(products) {
   }
   function draw() {
     const visible = selected === 'All styles' ? items : items.filter(product => styleFor(product, collection) === selected);
-    container.innerHTML = visible.length ? visible.map(product => productCard(product, collection)).join('') : '<p class="collection-empty">No designs in this style are currently listed. Please check back as the collection grows.</p>';
+    container.innerHTML = visible.map(product => productCard(product, collection)).join('');
     if (count) count.textContent = `${visible.length} ${visible.length === 1 ? 'design' : 'designs'}`;
     wireAddToBag(container, visible);
   }
