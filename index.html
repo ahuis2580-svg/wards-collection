@@ -3,59 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore modest fashion from Warda Collection: long silhouettes, thoughtful details, and everyday elegance.">
+  <meta name="description" content="Explore three thoughtfully curated modest-fashion collections from Warda: expressive wide tops, graceful longer styles, and timeless essentials.">
   <link rel="canonical" href="https://wardacollection.com/">
   <title>Warda Collection | Modest Fashion</title>
   <link rel="stylesheet" href="styles.css?v=7">
-  <link rel="stylesheet" href="storefront.css?v=5">
-  <style>
-    .skip-link:not(:focus-visible){position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .skip-link:focus-visible{position:fixed;left:1rem;top:1rem;width:auto;height:auto;margin:0;padding:.75rem 1rem;clip:auto;overflow:visible;z-index:1000;background:#fff;color:#282620}
-    .home-banner{position:relative;width:100%;overflow:hidden;background:#eee9df}
-    .home-banner img{display:block;width:100%;height:auto;object-fit:cover}
-    .home-banner-nav{position:absolute;inset:0;pointer-events:none}
-    .home-banner-nav a,.home-banner-nav button{position:absolute;top:.5%;height:5.8%;display:block;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer}
-    .home-banner-nav a:focus-visible,.home-banner-nav button:focus-visible{outline:3px solid #9a8156;outline-offset:1px;background:rgba(255,255,255,.25)}
-    .home-banner-nav span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .banner-home{left:28.5%;width:5%}
-    .banner-collections{left:35%;width:10%}
-    .banner-new{left:46%;width:7%}
-    .banner-about{left:53%;width:8%}
-    .banner-lookbook{left:61%;width:8.5%}
-    .banner-journal{left:70%;width:8%}
-    .banner-contact{left:78%;width:7.5%}
-    .banner-bag{left:93.5%;width:5%}
-    .banner-hotspot{position:absolute;display:block;z-index:2;text-indent:-9999px;overflow:hidden}
-.banner-hotspot:focus-visible{outline:3px solid #9a8156;background:rgba(255,255,255,.2)}
-
-  </style>
+  <link rel="stylesheet" href="storefront.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <header data-site-header></header>
   <main id="main">
-    <section class="home-banner" aria-label="Warda Collection fashion banner">
-      <img src="img/IMG_0794.jpeg?v=6" alt="Wards Collection homepage featuring elevated modest fashion, long abaya and coat collections, new arrivals, a lookbook, and premium fabrics." fetchpriority="high">
-      <nav class="home-banner-nav" aria-label="Homepage image navigation">
-        <a class="banner-home" href="/" aria-label="Home"><span>Home</span></a>
-        <a class="banner-collections" href="/collections.html" aria-label="Collections"><span>Collections</span></a>
-        <a class="banner-new" href="/new-arrivals.html" aria-label="New In"><span>New In</span></a>
-        <a class="banner-about" href="/about.html" aria-label="About Us"><span>About Us</span></a>
-        <a class="banner-lookbook" href="/lookbook.html" aria-label="Lookbook"><span>Lookbook</span></a>
-        <a class="banner-journal" href="/journal.html" aria-label="Journal"><span>Journal</span></a>
-        <a class="banner-contact" href="/contact.html" aria-label="Contact"><span>Contact</span></a>
-        <button class="banner-bag" type="button" data-bag-open aria-label="Open shopping bag"><span>Shopping bag</span></button>
-      </nav> 
-      <a class="banner-hotspot" href="/collections.html" style="top:37%;left:82%;width:15%;height:3%" aria-label="View All Collections">View All Collections</a>
-<a class="banner-hotspot" href="/collections.html" style="top:40%;left:2%;width:96%;height:26%" aria-label="Browse Our Long Collections">Our Long Collections</a>
-<a class="banner-hotspot" href="/lookbook.html" style="top:68%;left:2%;width:31%;height:16%" aria-label="Explore Lookbook">Explore Lookbook</a>
-<a class="banner-hotspot" href="#designs" style="top:68%;left:34.5%;width:31%;height:16%" aria-label="Shop Colours">Shop Colours</a>
-<a class="banner-hotspot" href="/about.html" style="top:68%;left:67%;width:31%;height:16%" aria-label="Our Fabrics">Our Fabrics</a>
-
-    </section>
-      
-    <section class="store-section" id="designs">
-    <header class="store-section-heading">
+    <section class="store-hero home-hero">
+      <div class="store-hero-copy">
         <p class="eyebrow">Warda Collection</p>
+        <h1>Modest style, thoughtfully curated.</h1>
+        <p>Discover considered silhouettes, expressive prints and timeless pieces made for the way you dress.</p>
+        <a class="store-button" href="#collections">Explore the collections</a>
+      </div>
+      <img src="home-editorial.jpg" alt="An editorial view of Warda Collection's modest-fashion designs" fetchpriority="high">
+    </section>
+
+    <section class="home-collections" id="collections" aria-labelledby="collections-title">
+      <header class="store-section-heading">
+        <p class="eyebrow">Find your style</p>
+        <h2 id="collections-title">Three collections. One Warda.</h2>
+        <p>Each collection has its own character. Choose a style to explore the pieces.</p>
+      </header>
+      <div class="collection-grid">
+        <a class="collection-feature collection-feature--wide" href="wide-tops.html">
+          <img src="wide-tops-overview.jpg" alt="Printed wide-top designs">
+          <span class="collection-feature-shade" aria-hidden="true"></span>
+          <span class="collection-feature-copy"><span class="collection-number">01 / EXPRESSIVE</span><strong>Wide Tops</strong><span>Easy, flowing shapes with a little more colour.</span><span class="collection-cta">Explore wide tops <span aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="collection-feature collection-feature--long" href="longer-styles.html">
+          <img src="long-collection.jpg" alt="Long, graceful modest silhouettes">
+          <span class="collection-feature-shade" aria-hidden="true"></span>
+          <span class="collection-feature-copy"><span class="collection-number">02 / GRACEFUL</span><strong>Longer Styles</strong><span>Elongated silhouettes for everyday and occasion.</span><span class="collection-cta">Explore longer styles <span aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="collection-feature collection-feature--timeless" href="timeless.html">
+          <img src="colour-story.jpg" alt="A considered palette of timeless wardrobe colours">
+          <span class="collection-feature-shade" aria-hidden="true"></span>
+          <span class="collection-feature-copy"><span class="collection-number">03 / TIMELESS</span><strong>Timeless Collection</strong><span>Versatile favourites to wear and return to.</span><span class="collection-cta">Explore timeless styles <span aria-hidden="true">↗</span></span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="store-section" id="designs">
+      <header class="store-section-heading">
+        <p class="eyebrow">The Warda edit</p>
         <h2>Shop every design</h2>
         <p>Open a design for its details, or choose a colour and size here and add it to your bag.</p>
       </header>
@@ -70,6 +65,7 @@
     </section>
   </main>
   <footer data-site-footer></footer>
+  <div id="bagRoot"></div>
   <script src="app.js?v=9"></script>
   <script src="storefront.js?v=4"></script>
 </body>
