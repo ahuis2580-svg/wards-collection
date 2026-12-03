@@ -91,4 +91,27 @@ img{height:auto}
   .home-page .home-collection-nav a{font-size:.52rem}
 }
 
+/* Keep the mobile homepage header in its own row above the hero. The hero image
+   and caption remain contained by the hero; later sections stay in normal flow. */
+@media(max-width:767px){
+  .home-page [data-site-header]{position:relative;inset:auto;z-index:20;color:#282620;background:#fff}
+  .home-page .topbar{background:#f5f2ec;color:#4b453d;backdrop-filter:none}
+  .home-page .site-header{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"menu brand bag";align-items:center;min-height:68px;padding:.65rem 4vw;gap:.65rem;background:#fff;color:#282620;border-bottom:1px solid #e6e1d8}
+  .home-page .site-header>.logo,.home-page .site-header>.logo .logo-type,.home-page .site-header>.logo .logo-mark{color:#282620}
+  .home-page .logo-type{font-size:0}
+  .home-page .logo-type::before{content:"WARDA";font-size:.9rem}
+  .home-page .logo-type small{display:block;color:#686b50;font-size:.48rem;letter-spacing:.16em}
+  .home-page .menu-button,.home-page .bag-button{color:#282620;border-color:#aaa49a;background:#fff;backdrop-filter:none}
+  .home-page .home-hero{height:auto;min-height:max(610px,88svh);max-height:none}
+  .home-page .home-hero-caption{left:1.1rem;right:1.1rem;bottom:clamp(7.8rem,18vh,9rem);max-width:38rem}
+  .home-page .home-hero-caption h1{max-width:12ch;font-size:clamp(2.35rem,10vw,3.8rem);line-height:1;overflow-wrap:normal}
+  .home-page .home-collections{position:relative;inset:auto;transform:none;margin:0 auto;padding-block:2.75rem}
+  .home-page .home-collection-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:480px){
+  .home-page .site-header{grid-template-columns:42px minmax(0,1fr) auto;gap:.4rem;padding-inline:3.5vw}
+  .home-page .home-hero{min-height:max(610px,92svh)}
+}
+
 @media(prefers-reduced-motion:reduce){.collection-filter{scroll-behavior:auto}}
