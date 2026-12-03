@@ -5,6 +5,44 @@
   const money = price => `£${Number(price || 0).toFixed(2)}`;
   const imagePath = value => new URL(String(value || ''), document.baseURI).href;
 
+  function renderCollectionGroups() {
+    const hero = document.querySelector('.home-page .home-hero');
+    if (!hero || document.getElementById('homeCollectionGroups')) return;
+
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = new URL('home-collection-groups.css?v=1', document.baseURI).href;
+    document.head.appendChild(stylesheet);
+
+    const section = document.createElement('section');
+    section.className = 'home-collection-groups';
+    section.id = 'homeCollectionGroups';
+    section.setAttribute('aria-labelledby', 'homeCollectionGroupsTitle');
+    section.innerHTML = `
+      <header class="home-collection-groups-heading">
+        <p class="eyebrow">Explore by collection</p>
+        <h2 id="homeCollectionGroupsTitle">Collection Groups</h2>
+      </header>
+      <div class="home-collection-groups-grid">
+        <a class="home-collection-group home-collection-group--long" href="longer-styles.html">
+          <img src="${imagePath('long-collection.jpg')}" alt="Long, graceful modest silhouettes" loading="lazy">
+          <span class="home-collection-group-shade" aria-hidden="true"></span>
+          <span class="home-collection-group-copy"><span class="home-collection-group-number">01</span><strong>Long Abaya Collection</strong><span class="home-collection-group-cta">Explore collection <span aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="home-collection-group home-collection-group--timeless" href="timeless.html">
+          <img src="${imagePath('colour-story.jpg')}" alt="A considered palette of timeless wardrobe colours" loading="lazy">
+          <span class="home-collection-group-shade" aria-hidden="true"></span>
+          <span class="home-collection-group-copy"><span class="home-collection-group-number">02</span><strong>Timeless Collection</strong><span class="home-collection-group-cta">Explore collection <span aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="home-collection-group home-collection-group--wide" href="wide-tops.html">
+          <img src="${imagePath('wide-tops-overview.jpg')}" alt="Printed wide-top designs" loading="lazy">
+          <span class="home-collection-group-shade" aria-hidden="true"></span>
+          <span class="home-collection-group-copy"><span class="home-collection-group-number">03</span><strong>Wide Tops</strong><span class="home-collection-group-cta">Explore collection <span aria-hidden="true">↗</span></span></span>
+        </a>
+      </div>`;
+    hero.insertAdjacentElement('afterend', section);
+  }
+
   function renderFallback(container, products) {
     const tops = products.filter(product => product && product.cat === 'Wide Tops');
     if (!tops.length) {
@@ -29,6 +67,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    renderCollectionGroups();
     const container = document.getElementById('homeCatalog');
     if (!container) return;
     window.setTimeout(async () => {
