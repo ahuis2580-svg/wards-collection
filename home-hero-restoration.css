@@ -1,0 +1,88 @@
+/* Restored homepage hero composition and containment. */
+.home-page .home-hero{
+  position:relative;
+  isolation:isolate;
+  display:block;
+  width:100%;
+  height:min(100svh,900px);
+  min-height:680px;
+  overflow:hidden;
+  background:#39342f;
+}
+.home-page .home-hero-image,
+.home-page .home-hero-shade{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.home-page .home-hero-image{
+  z-index:-2;
+  max-width:none;
+  object-fit:cover;
+  object-position:center top;
+}
+.home-page .home-hero-shade{
+  z-index:-1;
+  background:linear-gradient(180deg,rgba(20,18,16,.12) 0%,rgba(20,18,16,.02) 42%,rgba(20,18,16,.58) 100%);
+}
+.home-page .home-hero-caption{
+  display:block!important;
+  position:absolute;
+  z-index:1;
+  left:clamp(1.25rem,7vw,6rem);
+  right:clamp(1.25rem,7vw,6rem);
+  bottom:clamp(2rem,7vh,5rem);
+  width:auto;
+  max-width:680px;
+  text-shadow:0 2px 18px rgba(0,0,0,.4);
+}
+.home-page .home-hero-caption .eyebrow{color:#f3e4c9;letter-spacing:.2em}
+.home-page .home-hero-caption h1{
+  max-width:12ch;
+  margin:.45rem 0 1rem;
+  font:400 clamp(2.5rem,7vw,6.1rem)/.98 Georgia,'Times New Roman',serif;
+  overflow-wrap:normal;
+}
+.home-page .home-hero-caption>a{
+  display:inline-flex;
+  min-height:44px;
+  gap:1rem;
+  align-items:center;
+  color:#fff;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:.75rem;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.7);
+}
+.home-page .home-collections{position:relative;inset:auto;transform:none;margin:0 auto}
+
+@media(max-width:767px){
+  .home-page .home-hero{
+    height:85svh;
+    min-height:620px;
+    max-height:900px;
+    /* The complete editorial frame is shown on phones rather than clipped. */
+    background:#39342f;
+  }
+  .home-page .home-hero-image{
+    object-fit:contain;
+    object-position:center top;
+  }
+  .home-page .home-hero-caption{
+    left:1.1rem;
+    right:1.1rem;
+    bottom:1.5rem;
+    max-width:38rem;
+  }
+  .home-page .home-hero-caption h1{
+    max-width:12ch;
+    font-size:clamp(2.25rem,9vw,3.8rem);
+    line-height:1;
+  }
+  .home-page .home-hero-caption>a{font-size:.68rem;letter-spacing:.08em}
+}
+@media(max-width:420px){
+  .home-page .home-hero{height:85svh;min-height:620px}
+}
