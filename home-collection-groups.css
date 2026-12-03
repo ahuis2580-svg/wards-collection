@@ -1,0 +1,17 @@
+/* Homepage Collection Groups section */
+.home-page .home-collection-groups{width:min(1240px,92%);margin:0 auto;padding:clamp(2.5rem,5vw,4.5rem) 0 1.25rem}
+.home-page .home-collection-groups-heading{text-align:center;margin:0 auto 1.5rem}
+.home-page .home-collection-groups-heading .eyebrow{margin:0 0 .4rem}
+.home-page .home-collection-groups-heading h2{margin:0;font:400 clamp(2rem,4vw,3rem)/1.1 Georgia,'Times New Roman',serif;color:#282620}
+.home-page .home-collection-groups-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.home-page .home-collection-group{position:relative;isolation:isolate;display:block;min-width:0;min-height:clamp(320px,38vw,470px);overflow:hidden;background:#5b554d;color:#fff;text-decoration:none}
+.home-page .home-collection-group>img,.home-page .home-collection-group-shade{position:absolute;inset:0;width:100%;height:100%}
+.home-page .home-collection-group>img{z-index:-2;object-fit:cover;object-position:center 18%;transition:transform .35s ease}
+.home-page .home-collection-group-shade{z-index:-1;background:linear-gradient(180deg,rgba(20,18,16,.04) 20%,rgba(20,18,16,.68) 100%)}
+.home-page .home-collection-group:hover>img,.home-page .home-collection-group:focus-visible>img{transform:scale(1.035)}
+.home-page .home-collection-group-copy{position:absolute;inset:auto 0 0;display:grid;gap:.45rem;padding:clamp(1rem,2vw,1.6rem)}
+.home-page .home-collection-group-number{color:#e5cda4;font-size:.7rem;letter-spacing:.16em}
+.home-page .home-collection-group-copy strong{font:400 clamp(1.4rem,2.4vw,2rem)/1.12 Georgia,'Times New Roman',serif}
+.home-page .home-collection-group-cta{display:flex;align-items:center;justify-content:space-between;margin-top:.35rem;padding-top:.65rem;border-top:1px solid rgba(255,255,255,.55);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:720px){.home-page .home-collection-groups{width:min(92%,620px);padding:2.5rem 0 1rem}.home-page .home-collection-groups-grid{grid-template-columns:1fr;gap:.8rem}.home-page .home-collection-group{min-height:clamp(260px,78vw,360px)}.home-page .home-collection-group-copy strong{font-size:clamp(1.6rem,7vw,2rem)}}
+@media(prefers-reduced-motion:reduce){.home-page .home-collection-group>img{transition:none}}
