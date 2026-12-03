@@ -1,0 +1,41 @@
+/* Replace the legacy dark/topbar shell with the single requested cream navigation. */
+.home-page .site-header.home-clean-header{
+  position:relative;
+  z-index:40;
+  display:flex;
+  min-height:78px;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.1rem;
+  padding:.75rem clamp(1rem,4vw,3.5rem);
+  border-bottom:1px solid #ded5c9;
+  background:#f6f2eb;
+  color:#282620;
+}
+.home-page .home-clean-header .home-clean-brand{display:flex;align-items:center;gap:.45rem;white-space:nowrap;text-decoration:none;color:#282620}
+.home-page .home-clean-header .home-clean-brand-mark{font:2rem Georgia,serif;color:#9a8156}
+.home-page .home-clean-header .home-clean-brand-name{font:1rem Georgia,serif;letter-spacing:.11em}
+.home-page .home-clean-header .home-clean-brand-name small{display:block;font: .52rem Arial,sans-serif;letter-spacing:.22em}
+.home-page .home-clean-nav{display:flex;align-items:center;justify-content:center;gap:clamp(.65rem,1.4vw,1.4rem);flex-wrap:wrap}
+.home-page .home-clean-nav a{color:#282620;text-decoration:none;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.home-page .home-clean-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.home-page .home-clean-actions{display:flex;align-items:center;justify-content:flex-end;gap:.55rem;white-space:nowrap}
+.home-page .home-clean-actions a{color:#282620;text-decoration:none;font-size:.85rem}
+.home-page .home-clean-actions select{min-height:40px;padding:.35rem;border:1px solid #bdb4a6;background:#f6f2eb;color:#282620;font: .78rem Arial,sans-serif}
+.home-page .home-clean-bag{min-height:42px;padding:.5rem .75rem;border:1px solid #9a8156;background:transparent;color:#282620;font:inherit;cursor:pointer}
+.home-page .home-clean-menu{display:none;min-height:42px;padding:.4rem .65rem;border:1px solid #bdb4a6;background:transparent;color:#282620;font:inherit}
+@media(max-width:900px){
+ .home-page .site-header.home-clean-header{gap:.65rem;padding-inline:1rem}
+ .home-page .home-clean-nav{gap:.55rem}
+ .home-page .home-clean-nav a{font-size:.62rem}
+}
+@media(max-width:720px){
+ .home-page .site-header.home-clean-header{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"menu brand actions";gap:.45rem;padding:.55rem 4vw}
+ .home-page .home-clean-menu{display:block;grid-area:menu}
+ .home-page .home-clean-brand{grid-area:brand;justify-self:center}
+ .home-page .home-clean-nav{display:none;grid-column:1/-1;align-items:flex-start;justify-content:flex-start;padding:.6rem 0 .25rem}
+ .home-page .site-header.home-clean-header.home-nav-open .home-clean-nav{display:flex}
+ .home-page .home-clean-actions{grid-area:actions;gap:.35rem}
+ .home-page .home-clean-actions>a{display:none}
+ .home-page .home-clean-actions select{max-width:96px;font-size:.67rem}
+}
