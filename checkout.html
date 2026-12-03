@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Complete your Warda Collection order securely with PayPal or an eligible debit or credit card.">
+  <meta name="paypal-client-id" content="sb">
+  <title>Checkout | Warda Collection</title>
+  <link rel="stylesheet" href="styles.css?v=7"><link rel="stylesheet" href="storefront.css?v=6"><link rel="stylesheet" href="bag.css?v=2"><link rel="stylesheet" href="ecommerce.css?v=1">
+</head>
+<body><a class="skip-link" href="#checkoutPanel">Skip to checkout</a><header data-site-header></header>
+<main>
+  <section id="checkoutPanel">
+    <form class="checkout-form" id="checkoutForm">
+      <p class="eyebrow">Secure checkout</p><h1>Delivery details</h1>
+      <label for="shippingName">Full name<input id="shippingName" name="name" autocomplete="name" required maxlength="100"></label>
+      <label for="shippingEmail">Email address<input id="shippingEmail" name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <div class="checkout-two"><label for="shippingCountry">Country<select id="shippingCountry" name="country" autocomplete="country" required><option value="">Choose country</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="IE">Ireland</option><option value="FR">France</option><option value="DE">Germany</option><option value="ES">Spain</option><option value="IT">Italy</option><option value="NL">Netherlands</option><option value="AE">United Arab Emirates</option><option value="SA">Saudi Arabia</option><option value="CA">Canada</option><option value="AU">Australia</option></select></label><label for="shippingCity">Town / city<input id="shippingCity" name="city" autocomplete="address-level2" required maxlength="100"></label></div>
+      <label for="shippingAddress">Address<input id="shippingAddress" name="address" autocomplete="street-address" required maxlength="200"></label>
+      <label for="shippingPostcode">Postcode / ZIP<input id="shippingPostcode" name="postcode" autocomplete="postal-code" required maxlength="24"></label>
+      <p class="payment-note">Pay with PayPal or, where available, choose debit or credit card for guest checkout. Payment options are provided by PayPal.</p>
+      <p id="paymentError" class="payment-error" role="alert" aria-live="polite"></p><div id="paypalButtons"></div>
+    </form>
+    <aside class="checkout-summary"><h2>Your order</h2><label class="checkout-currency" for="checkoutCurrency">Currency <select id="checkoutCurrency" aria-label="Checkout currency"><option value="GBP">GBP £</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="AED">AED د.إ</option><option value="SAR">SAR ﷼</option><option value="CAD">CAD C$</option><option value="AUD">AUD A$</option></select></label><div id="checkoutItems"></div><div class="checkout-totals"><p><span>Subtotal</span><strong data-checkout-subtotal></strong></p><p><span>Shipping</span><strong data-checkout-shipping></strong></p><p><strong>Total</strong><strong data-checkout-total></strong></p></div><a href="/shop.html">Continue shopping</a></aside>
+  </section>
+  <section id="orderConfirmation" class="order-confirmation" hidden><p class="eyebrow">Order confirmed</p><h1>Thank you, <span data-confirmation-name></span>.</h1><p>Your payment was captured successfully. Your order reference is <strong data-confirmation-id></strong>.</p><p>We’ll use the email address supplied at checkout to send your order update.</p><a class="store-button" href="/shop.html">Continue shopping</a></section>
+</main><footer data-site-footer></footer><div id="bagRoot"></div>
+<script>window.PAYPAL_CLIENT_ID = document.querySelector('meta[name="paypal-client-id"]').content || 'sb';</script>
+<script src="app.js?v=9"></script><script src="storefront.js?v=9"></script><script src="bag.js?v=2"></script>
+</body></html>
