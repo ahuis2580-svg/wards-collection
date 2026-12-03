@@ -114,4 +114,17 @@ img{height:auto}
   .home-page .home-hero{min-height:max(610px,92svh)}
 }
 
+/* Mobile cleanup for the duplicate legacy navigation and hero overlay. */
+@media(max-width:768px){
+  /* Keep the compact menu/brand/bag controls, but suppress desktop nav/header copies. */
+  .home-page .main-nav{display:none!important}
+  .home-page header.site-header:not([data-site-header]){display:none!important}
+
+  /* A separate storefront hero already leads this mobile page; don't let the
+     decorative homepage caption or its navigation overlay the collection cards. */
+  .home-page .home-hero-caption{display:none!important}
+  .home-page .home-collection-nav{position:static;inset:auto;}
+  .home-page .home-hero{height:auto;min-height:0;max-height:none;overflow:visible}
+}
+
 @media(prefers-reduced-motion:reduce){.collection-filter{scroll-behavior:auto}}
