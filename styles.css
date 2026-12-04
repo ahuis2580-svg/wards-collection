@@ -41,3 +41,35 @@ img{display:block;max-width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 .footer-links{flex-direction:column;align-items:flex-start;gap:.55rem}
 #bagRoot .drawer:not(.open):not(.is-open),[hidden]{display:none!important}
+/* Fix product cards so text sits cleanly below images with zero overlap */
+.tile, .product-card, .store-card, .grid > article, .tiles > article {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  background: #FAF6F0 !important;
+  overflow: hidden !important;
+}
+
+.tile img, .product-card img, .store-card img, .grid > article img, .tiles > article img {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover !important;
+}
+
+.tile > div, .product-card > div, .store-card > div, .grid > article > div, .tiles > article > div {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  margin-top: 0 !important;
+  background: #FAF6F0 !important;
+}
+
+/* Hide duplicate desktop navigation bar on mobile screens */
+@media (max-width: 768px) {
+  .main-nav, .nav {
+    display: none !important;
+  }
+}
