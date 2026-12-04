@@ -8,3 +8,53 @@
 .collection-back{display:inline-block;margin:0 0 1.5rem;color:#4a523b;text-underline-offset:4px}
 .collection-intro{max-width:680px;margin:0 auto;color:#716d64}
 @media(prefers-reduced-motion:reduce){.collection-filter{transition:none}}
+/* Stack every collection and product card vertically with zero text over images */
+.collection-card,
+.design-card,
+.product-card,
+.store-card,
+[class*="collection"] article,
+[class*="grid"] article,
+[class*="designs"] article {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  background: #FAF6F0 !important;
+  overflow: hidden !important;
+  grid-template-columns: 1fr !important;
+}
+
+.collection-card img,
+.design-card img,
+.product-card img,
+.store-card img,
+[class*="collection"] article img,
+[class*="grid"] article img,
+[class*="designs"] article img {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+.collection-card > div,
+.design-card > div,
+.product-card > div,
+.store-card > div,
+[class*="collection"] article > div,
+[class*="grid"] article > div,
+[class*="designs"] article > div {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  margin-top: 0 !important;
+  padding: 16px !important;
+  background: #FAF6F0 !important;
+  color: #1C1C1C !important;
+  width: 100% !important;
+}
