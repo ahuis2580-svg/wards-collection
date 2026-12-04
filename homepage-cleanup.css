@@ -39,3 +39,54 @@
  .home-page .home-clean-actions>a{display:none}
  .home-page .home-clean-actions select{max-width:96px;font-size:.67rem}
 }
+/* Force all homepage & Wide Tops cards to stack image above text with zero overlap */
+.home-product-grid,
+.store-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 24px !important;
+}
+
+.store-card {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  background: #FAF6F0 !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  overflow: hidden !important;
+}
+
+.store-card-image {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: hidden !important;
+}
+
+.store-card-image img {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 3 / 4 !important;
+  object-fit: cover !important;
+}
+
+.store-card-copy,
+.product-info,
+.product-options,
+.product-actions {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  background: #FAF6F0 !important;
+  color: #1C1C1C !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
