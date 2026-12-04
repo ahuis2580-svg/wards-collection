@@ -90,3 +90,4 @@
   width: 100% !important;
   box-sizing: border-box !important;
 }
+.store-card, [data-product-card] { cursor: pointer !important; }
