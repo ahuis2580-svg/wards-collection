@@ -11,7 +11,7 @@
 
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = new URL('home-collection-groups.css?v=1', document.baseURI).href;
+    stylesheet.href = new URL('home-collection-groups.css?v=2', document.baseURI).href;
     document.head.appendChild(stylesheet);
 
     const section = document.createElement('section');
