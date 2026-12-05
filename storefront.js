@@ -3,6 +3,47 @@
 (() => {
   'use strict';
 
+  const COLOR_HEX = {
+    Aqua: '#7da8ae',
+    Black: '#1b1b1b',
+    'Black & Gold': '#161616',
+    Blue: '#3b6487',
+    Blush: '#dfb6bd',
+    Burgundy: '#521c26',
+    Camel: '#b49474',
+    Charcoal: '#3f4246',
+    Chocolate: '#4a3328',
+    Cream: '#dccab4',
+    'Dusty Blue': '#7490a7',
+    'Dusty Pink': '#c29596',
+    Espresso: '#4b3a2e',
+    Grey: '#9a9b99',
+    Ivory: '#ede6db',
+    Lavender: '#b3a3c2',
+    'Light Grey': '#aeafad',
+    Lilac: '#b99fc0',
+    Mauve: '#8f606d',
+    'Midnight Navy': '#182538',
+    Mocha: '#6c5344',
+    Mustard: '#b97e24',
+    Navy: '#192234',
+    Oat: '#d8cfc2',
+    Oatmeal: '#cfc4b4',
+    Olive: '#525736',
+    Plum: '#542334',
+    Rose: '#c66a7b',
+    Rosewood: '#9e6e6c',
+    Sage: '#8fa08b',
+    Sand: '#d8c9b5',
+    'Slate Blue': '#60738a',
+    Stone: '#d8ccbd',
+    'Stone Grey': '#b4b4b0',
+    Taupe: '#9a887b',
+    Teal: '#164b52'
+  };
+
+  const colorHexFor = name => COLOR_HEX[name] || '#c8beb0';
+
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;',
     '<': '&lt;',
@@ -37,14 +78,14 @@
 
   const longerStylesMap = {
     'Maxi Dresses': ['LA-01', 'LA-05'],
-    'Abayas': ['LA-03', 'LA-04', 'LA-06'],
+    Abayas: ['LA-03', 'LA-04', 'LA-06'],
     'Long Coats': ['LA-02']
   };
 
   const timelessStyles = {
     'Co-Ord Sets': ['TC-01', 'TC-03', 'TC-05'],
     'Abayas & Dresses': ['TC-02', 'TC-06'],
-    'Outerwear': ['TC-04']
+    Outerwear: ['TC-04']
   };
 
   function styleFor(product, collection) {
@@ -85,8 +126,16 @@
 
   function productCard(product, collection = '') {
     const id = encodeURIComponent(product.id);
-    const colors = (Array.isArray(product.colors) ? product.colors : [])
+    const colorList = Array.isArray(product.colors) && product.colors.length
+      ? product.colors
+      : ['Not specified'];
+    const firstColor = colorList[0];
+    const firstHex = colorHexFor(firstColor);
+
+    const colors = colorList
       .map(color => `<option value="${escapeHtml(color)}">${escapeHtml(color)}</option>`).join('');
+    const swatches = colorList
+      .map((color, index) => `<button type="button" class="store-swatch-btn" data-swatch="${escapeHtml(color)}" aria-label="Select ${escapeHtml(color)} shade" aria-pressed="${index === 0 ? 'true' : 'false'}" style="background:${colorHexFor(color)}"></button>`).join('');
     const sizes = (Array.isArray(product.sizes) ? product.sizes : [])
       .map(size => `<option value="${escapeHtml(size)}">${escapeHtml(size)}</option>`).join('');
     const style = collection ? styleFor(product, collection) : '';
@@ -95,19 +144,72 @@
       : (style || product.cat || 'Warda Collection');
     const price = formatPrice(product.price);
 
-    return `<article class="store-card" data-product-card data-style="${escapeHtml(style)}">
+    return `<article class="store-card" data-product-card data-default-color="${escapeHtml(firstColor)}" data-style="${escapeHtml(style)}">
       <a class="store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}"><img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy"></a>
+      <div class="store-shade-stripe" style="background:${firstHex}" aria-hidden="true"></div>
+      <div class="store-shade-bar">
+        <div class="store-shade-info">
+          <span class="store-shade-swatch" style="background:${firstHex}" aria-hidden="true"></span>
+          <div class="store-shade-text">
+            <span class="store-shade-name">${escapeHtml(firstColor)}</span>
+            <span class="store-shade-note">Color shown in photo</span>
+          </div>
+        </div>
+        <button type="button" class="store-shade-reset" hidden>Reset</button>
+      </div>
       <div class="store-card-copy">
         <p>${escapeHtml(eyebrow)}</p>
         <h3><a href="/product.html?id=${id}">${escapeHtml(product.name)}</a></h3>
         ${price ? `<p class="store-card-price">${price}</p>` : ''}
         <p>${escapeHtml(product.desc || '')}</p>
-        <label>Colour<select data-color="${escapeHtml(product.id)}" aria-label="Colour for ${escapeHtml(product.name)}">${colors || '<option value="Not specified">Not specified</option>'}</select></label>
+        <div class="store-swatch-row" role="group" aria-label="Shade preview for ${escapeHtml(product.name)}">${swatches}</div>
+        <label>Colour<select data-color="${escapeHtml(product.id)}" aria-label="Colour for ${escapeHtml(product.name)}">${colors}</select></label>
         <label>Size<select data-size="${escapeHtml(product.id)}" aria-label="Size for ${escapeHtml(product.name)}">${sizes || '<option value="Not specified">Not specified</option>'}</select></label>
         <div class="store-card-actions"><button type="button" class="store-add" data-store-add="${escapeHtml(product.id)}">Add to bag</button><a href="/product.html?id=${id}">View design details</a></div>
         <span class="store-status" role="status" aria-live="polite"></span>
       </div>
     </article>`;
+  }
+
+  function wireColorPreviews(container) {
+    container.querySelectorAll('.store-card').forEach(card => {
+      const defaultColor = card.dataset.defaultColor || '';
+      const select = card.querySelector('select[data-color]');
+      const stripe = card.querySelector('.store-shade-stripe');
+      const swatchBox = card.querySelector('.store-shade-swatch');
+      const shadeName = card.querySelector('.store-shade-name');
+      const shadeNote = card.querySelector('.store-shade-note');
+      const resetBtn = card.querySelector('.store-shade-reset');
+      const swatchBtns = card.querySelectorAll('.store-swatch-btn');
+
+      const updateShade = chosen => {
+        const hex = colorHexFor(chosen);
+        const isDefault = chosen === defaultColor;
+        if (select && select.value !== chosen) select.value = chosen;
+        if (stripe) stripe.style.backgroundColor = hex;
+        if (swatchBox) swatchBox.style.backgroundColor = hex;
+        if (shadeName) shadeName.textContent = chosen;
+        if (shadeNote) {
+          shadeNote.textContent = isDefault
+            ? 'Color shown in photo'
+            : `Shade preview · Photo shows ${defaultColor}`;
+        }
+        if (resetBtn) resetBtn.hidden = isDefault;
+        swatchBtns.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.swatch === chosen));
+        });
+      };
+
+      swatchBtns.forEach(btn => {
+        btn.addEventListener('click', () => updateShade(btn.dataset.swatch));
+      });
+      if (select) {
+        select.addEventListener('change', () => updateShade(select.value));
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => updateShade(defaultColor));
+      }
+    });
   }
 
   function wireCardImages(container) {
@@ -161,6 +263,7 @@
     }
     container.innerHTML = wideTops.map(product => productCard(product)).join('');
     wireCardImages(container);
+    wireColorPreviews(container);
     wireAddToBag(container, wideTops);
   }
 
@@ -206,6 +309,7 @@
         : '<p class="collection-empty">No products match this style yet.</p>';
       if (count) count.textContent = `${visible.length} ${visible.length === 1 ? 'design' : 'designs'}`;
       wireCardImages(container);
+      wireColorPreviews(container);
       wireAddToBag(container, visible);
     }
 
