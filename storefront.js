@@ -3,12 +3,21 @@
 (() => {
   'use strict';
 
-  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+
   const readBag = () => {
     try {
       const parsed = JSON.parse(localStorage.getItem('wardsBag') || '[]');
       return Array.isArray(parsed) ? parsed : [];
-    } catch { return []; }
+    } catch {
+      return [];
+    }
   };
 
   async function getProducts() {
@@ -25,28 +34,46 @@
     Flowing: ['WT-06', 'WT-09', 'WT-16'],
     'Statement / Occasion': ['WT-04', 'WT-07', 'WT-08', 'WT-10']
   };
+
+  const longerStylesMap = {
+    'Maxi Dresses': ['LA-01', 'LA-05'],
+    'Abayas': ['LA-03', 'LA-04', 'LA-06'],
+    'Long Coats': ['LA-02']
+  };
+
   const timelessStyles = {
-    Neutral: ['WC-001', 'WC-003', 'WC-005'],
-    Monochrome: ['WC-002', 'WC-003'],
-    'Capsule Essentials': ['WC-001', 'WC-004', 'WC-006']
+    'Co-Ord Sets': ['TC-01', 'TC-03', 'TC-05'],
+    'Abayas & Dresses': ['TC-02', 'TC-06'],
+    'Outerwear': ['TC-04']
   };
 
   function styleFor(product, collection) {
-    if (collection === 'wide-tops') return Object.entries(wideTopStyles).find(([, ids]) => ids.includes(product.id))?.[0] || '';
-    if (collection === 'longer-styles') {
-      if (product.cat === 'Dresses') return 'Maxi Dresses';
-      if (product.cat === 'Abayas') return 'Abayas';
-      if (product.cat === 'Outerwear') return 'Long Coats';
-      if (product.cat === 'Co-Ords') return 'Tunic / Co-Ord Sets';
+    if (collection === 'wide-tops') {
+      return Object.entries(wideTopStyles).find(([, ids]) => ids.includes(product.id))?.[0] || '';
     }
-    if (collection === 'timeless') return Object.entries(timelessStyles).find(([, ids]) => ids.includes(product.id))?.[0] || '';
+    if (collection === 'longer-styles') {
+      return Object.entries(longerStylesMap).find(([, ids]) => ids.includes(product.id))?.[0] || '';
+    }
+    if (collection === 'timeless') {
+      return Object.entries(timelessStyles).find(([, ids]) => ids.includes(product.id))?.[0] || '';
+    }
     return '';
   }
 
+  function sortByOrder(items) {
+    return items.slice().sort((a, b) => Number(a.order || 999) - Number(b.order || 999));
+  }
+
   function productsForCollection(products, collection) {
-    if (collection === 'wide-tops') return products.filter(product => product.cat === 'Wide Tops');
-    if (collection === 'longer-styles') return products.filter(product => ['Dresses', 'Abayas', 'Outerwear', 'Co-Ords'].includes(product.cat));
-    if (collection === 'timeless') return products.filter(product => ['WC-001', 'WC-002', 'WC-003', 'WC-004', 'WC-005', 'WC-006'].includes(product.id));
+    if (collection === 'wide-tops') {
+      return sortByOrder(products.filter(product => product.cat === 'Wide Tops'));
+    }
+    if (collection === 'longer-styles') {
+      return sortByOrder(products.filter(product => product.cat === 'Long Abayas'));
+    }
+    if (collection === 'timeless') {
+      return sortByOrder(products.filter(product => product.cat === 'Timeless'));
+    }
     return [];
   }
 
@@ -58,14 +85,20 @@
 
   function productCard(product, collection = '') {
     const id = encodeURIComponent(product.id);
-    const colors = (Array.isArray(product.colors) ? product.colors : []).map(color => `<option value="${escapeHtml(color)}">${escapeHtml(color)}</option>`).join('');
-    const sizes = (Array.isArray(product.sizes) ? product.sizes : []).map(size => `<option value="${escapeHtml(size)}">${escapeHtml(size)}</option>`).join('');
+    const colors = (Array.isArray(product.colors) ? product.colors : [])
+      .map(color => `<option value="${escapeHtml(color)}">${escapeHtml(color)}</option>`).join('');
+    const sizes = (Array.isArray(product.sizes) ? product.sizes : [])
+      .map(size => `<option value="${escapeHtml(size)}">${escapeHtml(size)}</option>`).join('');
     const style = collection ? styleFor(product, collection) : '';
+    const eyebrow = product.order
+      ? `${product.order} · ${style || product.cat || 'Warda Collection'}`
+      : (style || product.cat || 'Warda Collection');
     const price = formatPrice(product.price);
+
     return `<article class="store-card" data-product-card data-style="${escapeHtml(style)}">
       <a class="store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}"><img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy"></a>
       <div class="store-card-copy">
-        <p>${escapeHtml(style || product.cat || 'Warda Collection')}</p>
+        <p>${escapeHtml(eyebrow)}</p>
         <h3><a href="/product.html?id=${id}">${escapeHtml(product.name)}</a></h3>
         ${price ? `<p class="store-card-price">${price}</p>` : ''}
         <p>${escapeHtml(product.desc || '')}</p>
@@ -111,7 +144,9 @@
           if (count) count.textContent = bag.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
           sessionStorage.setItem('openWardsBag', 'yes');
           window.setTimeout(() => window.location.reload(), 350);
-        } catch { alert('Your browser could not save the bag. Please check your storage settings and try again.'); }
+        } catch {
+          alert('Your browser could not save the bag. Please check your storage settings and try again.');
+        }
       });
     });
   }
@@ -119,8 +154,11 @@
   function renderCatalog(products) {
     const container = document.getElementById('homeCatalog');
     if (!container) return;
-    const wideTops = products.filter(product => product.cat === 'Wide Tops');
-    if (!wideTops.length) { container.innerHTML = '<p>No Wide Tops are available right now. Please check back soon.</p>'; return; }
+    const wideTops = sortByOrder(products.filter(product => product.cat === 'Wide Tops'));
+    if (!wideTops.length) {
+      container.innerHTML = '<p>No Wide Tops are available right now. Please check back soon.</p>';
+      return;
+    }
     container.innerHTML = wideTops.map(product => productCard(product)).join('');
     wireCardImages(container);
     wireAddToBag(container, wideTops);
@@ -143,9 +181,15 @@
       return;
     }
 
-    const possibleStyles = collection === 'wide-tops' ? Object.keys(wideTopStyles) : collection === 'longer-styles' ? ['Maxi Dresses', 'Abayas', 'Long Coats', 'Tunic / Co-Ord Sets'] : Object.keys(timelessStyles);
+    const possibleStyles = collection === 'wide-tops'
+      ? Object.keys(wideTopStyles)
+      : collection === 'longer-styles'
+        ? Object.keys(longerStylesMap)
+        : Object.keys(timelessStyles);
+
     const styles = ['All styles', ...possibleStyles.filter(style => items.some(product => styleFor(product, collection) === style))];
     let selected = 'All styles';
+
     if (filters) {
       filters.innerHTML = styles.map((style, index) => `<button type="button" class="collection-filter" data-style-filter="${escapeHtml(style)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${escapeHtml(style)}</button>`).join('');
       filters.querySelectorAll('[data-style-filter]').forEach(button => button.addEventListener('click', () => {
@@ -154,19 +198,25 @@
         draw();
       }));
     }
+
     function draw() {
       const visible = selected === 'All styles' ? items : items.filter(product => styleFor(product, collection) === selected);
-      container.innerHTML = visible.length ? visible.map(product => productCard(product, collection)).join('') : '<p class="collection-empty">No products match this style yet.</p>';
+      container.innerHTML = visible.length
+        ? visible.map(product => productCard(product, collection)).join('')
+        : '<p class="collection-empty">No products match this style yet.</p>';
       if (count) count.textContent = `${visible.length} ${visible.length === 1 ? 'design' : 'designs'}`;
       wireCardImages(container);
       wireAddToBag(container, visible);
     }
+
     draw();
   }
 
   function buildProductSitemap(products) {
     const list = document.querySelector('[data-product-sitemap]');
-    if (list) list.innerHTML = products.map(product => `<li><a href="/product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a> — ${escapeHtml(product.cat || 'Collection')}</li>`).join('');
+    if (list) {
+      list.innerHTML = products.map(product => `<li><a href="/product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a> — ${escapeHtml(product.cat || 'Collection')}</li>`).join('');
+    }
   }
 
   function showLoadError(error) {
@@ -199,6 +249,8 @@
         sessionStorage.removeItem('openWardsBag');
         document.querySelector('[data-bag-open]')?.click();
       }
-    } catch { /* Storage may be disabled; product browsing still works. */ }
+    } catch {
+      /* Storage may be disabled; product browsing still works. */
+    }
   });
 })();
