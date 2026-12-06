@@ -91,3 +91,19 @@
   box-sizing: border-box !important;
 }
 .store-card, [data-product-card] { cursor: pointer !important; }
+/* Crop out the fake top navbar and bottom mini-footer from home-editorial.jpg ONLY */
+.home-hero {
+  overflow: hidden !important;
+  position: relative !important;
+  aspect-ratio: 16 / 9 !important;
+  max-height: 520px !important;
+}
+
+.home-hero-image {
+  width: 100% !important;
+  height: 195% !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+  margin-top: -13% !important;
+  display: block !important;
+}
