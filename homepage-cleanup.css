@@ -92,18 +92,20 @@
 }
 .store-card, [data-product-card] { cursor: pointer !important; }
 /* Crop out the fake top navbar and bottom mini-footer from home-editorial.jpg ONLY */
+/* Slice off ONLY the top fake navbar and bottom fake mini-footer while keeping full width */
 .home-hero {
   overflow: hidden !important;
   position: relative !important;
-  aspect-ratio: 16 / 9 !important;
-  max-height: 520px !important;
+  aspect-ratio: auto !important;
+  max-height: none !important;
 }
 
 .home-hero-image {
   width: 100% !important;
-  height: 195% !important;
-  object-fit: cover !important;
-  object-position: center 22% !important;
-  margin-top: -13% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin-top: -14% !important;
+  margin-bottom: -48% !important;
+  clip-path: inset(14% 0% 48% 0%) !important;
   display: block !important;
 }
