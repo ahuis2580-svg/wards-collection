@@ -175,3 +175,53 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('availabilityBtn')?.addEventListener('click', () => { window.location.href = 'mailto:wardsugc@gmail.com?subject=' + encodeURIComponent('Wards Collection availability enquiry') + '&body=' + encodeURIComponent('Please confirm availability:\n\n' + bag.map(item => `${item.name} (${item.id}) · ${item.color || ''} · Size ${item.size || ''} × ${item.qty || 1}`).join('\n')); });
   initContactForm(); initShop(); initHome(); initCollections(); initProduct();
 });
+// 1. Mobile Menu Drawer Toggle & Navigation Links
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.getElementById('wards-mobile-drawer')) {
+    const drawer = document.createElement('div');
+    drawer.id = 'wards-mobile-drawer';
+    drawer.innerHTML = `
+      <div class="drawer-panel" role="dialog" aria-label="Site Navigation">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,0,0,0.12);padding-bottom:12px;">
+          <strong style="letter-spacing:0.12em;text-transform:uppercase;font-size:14px;">Warda Collection</strong>
+          <button type="button" id="wards-drawer-close" aria-label="Close menu" style="background:none;border:none;font-size:22px;cursor:pointer;color:#1C1C1C;">✕</button>
+        </div>
+        <nav id="mobile-drawer-nav" style="display:flex;flex-direction:column;">
+          <a href="index.html">Home</a>
+          <a href="collections.html">Collections</a>
+          <a href="longer-styles.html">Long Abaya Collection</a>
+          <a href="timeless.html">Timeless Collection</a>
+          <a href="wide-tops.html">Wide Tops</a>
+          <a href="index.html#checkout-info">About &amp; Contact</a>
+        </nav>
+      </div>
+    `;
+    document.body.appendChild(drawer);
+
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer || e.target.id === 'wards-drawer-close') {
+        drawer.classList.remove('is-open');
+      }
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const menuBtn = e.target.closest('button, a, [role="button"]');
+    if (!menuBtn) return;
+    const label = (menuBtn.textContent || menuBtn.getAttribute('aria-label') || '').trim().toLowerCase();
+    if (label === 'menu' || label === 'open menu' || label === '☰') {
+      e.preventDefault();
+      const drawer = document.getElementById('wards-mobile-drawer');
+      if (drawer) drawer.classList.toggle('is-open');
+    }
+  });
+
+  // 2. Replace embedded full-page website screenshots in Collection Groups with clean editorial photos
+  document.querySelectorAll('a[href*="longer-styles.html"] img').forEach(img => {
+    img.src = 'signature-dress.jpg';
+  });
+  document.querySelectorAll('a[href*="timeless.html"] img').forEach(img => {
+    img.src = 'mayfair-coord.jpg';
+  });
+});
+
