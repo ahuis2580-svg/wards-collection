@@ -97,15 +97,19 @@
   overflow: hidden !important;
   position: relative !important;
   aspect-ratio: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
   max-height: none !important;
+  background: transparent !important;
 }
 
 .home-hero-image {
   width: 100% !important;
   height: auto !important;
   object-fit: contain !important;
-  margin-top: -14% !important;
-  margin-bottom: -48% !important;
-  clip-path: inset(14% 0% 48% 0%) !important;
+  margin-top: -10% !important;
+  margin-bottom: -57% !important;
+  clip-path: inset(10% 0% 57% 0%) !important;
   display: block !important;
 }
+
