@@ -58,3 +58,33 @@
   color: #1C1C1C !important;
   width: 100% !important;
 }
+/* Show full head-to-toe vertical studio portraits without cropping heads or shoes */
+.store-card-image,
+.collection-card-image,
+.design-card-image,
+.product-card-image,
+.store-card a:first-child,
+.design-card a:first-child {
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  overflow: visible !important;
+  background: #EFE9E0 !important;
+}
+
+.store-card-image img,
+.collection-card-image img,
+.design-card-image img,
+.product-card img,
+.store-card img,
+.design-card img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 620px !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: top center !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
