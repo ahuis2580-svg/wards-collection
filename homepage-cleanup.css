@@ -112,4 +112,27 @@
   clip-path: inset(10% 0% 57% 0%) !important;
   display: block !important;
 }
+/* Slice off ONLY the fake navbar and fake mini-footer from Collection Groups images on main page */
+.home-collections .collection-feature,
+.home-collections figure,
+.home-collections a[href*="longer-styles"],
+.home-collections a[href*="timeless"],
+.home-collections a[href*="wide-tops"] {
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+.home-collections img[src*="long-collection"],
+.home-collections img[src*="colour-story"],
+.home-collections img[src*="wide-tops-overview"],
+.collection-feature img {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin-top: -11% !important;
+  margin-bottom: -55% !important;
+  clip-path: inset(11% 0% 55% 0%) !important;
+  display: block !important;
+}
+
 
