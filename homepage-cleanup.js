@@ -51,92 +51,107 @@ document.addEventListener('click', (e) => {
     window.location.href = link.href;
   }
 });
-// Fix mobile Menu button on homepage ONLY
+// Clean mobile Menu button & slide-out drawer (hidden at bottom, opens on tap)
 (function () {
-  function initMenuDrawer() {
-    if (!document.getElementById('wards-mobile-drawer')) {
-      const style = document.createElement('style');
-      style.textContent = `
-        [data-site-header] button, .menu-toggle, [aria-label*="Menu" i] {
-          position: relative !important;
-          z-index: 10000 !important;
-          pointer-events: auto !important;
-          cursor: pointer !important;
-        }
-        #wards-mobile-drawer {
-          position: fixed;
-          inset: 0;
-          z-index: 10001;
-          display: none;
-          background: rgba(0, 0, 0, 0.45);
-        }
-        #wards-mobile-drawer.is-open { display: flex; }
-        #wards-mobile-drawer .drawer-panel {
-          width: 280px;
-          max-width: 82vw;
-          height: 100%;
-          background: #FAF6F0;
-          color: #1C1C1C;
-          padding: 24px 20px;
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-          box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
-        }
-        #wards-mobile-drawer a {
-          color: #1C1C1C;
-          text-decoration: none;
-          font-size: 15px;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          padding: 10px 0;
-          border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-        }
-      `;
-      document.head.appendChild(style);
+  function initCleanMenu() {
+    // Remove any duplicate drawer elements from earlier pastes
+    document.querySelectorAll('#wards-mobile-drawer').forEach((el) => el.remove());
 
-      const drawer = document.createElement('div');
-      drawer.id = 'wards-mobile-drawer';
-      drawer.innerHTML = `
-        <div class="drawer-panel" role="dialog" aria-label="Menu">
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,0,0,0.12);padding-bottom:12px;">
-            <strong style="letter-spacing:0.12em;text-transform:uppercase;font-size:14px;">Warda Collection</strong>
-            <button type="button" id="wards-drawer-close" aria-label="Close menu" style="background:none;border:none;font-size:22px;cursor:pointer;color:#1C1C1C;">✕</button>
-          </div>
-          <nav style="display:flex;flex-direction:column;">
-            <a href="index.html">Home</a>
-            <a href="collections.html">Collections</a>
-            <a href="longer-styles.html">Long Abaya Collection</a>
-            <a href="timeless.html">Timeless Collection</a>
-            <a href="wide-tops.html">Wide Tops</a>
-            <a href="index.html#checkout-info">About &amp; Contact</a>
-          </nav>
+    const style = document.createElement('style');
+    style.textContent = `
+      #wards-mobile-drawer {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        z-index: 99999 !important;
+        background: rgba(0, 0, 0, 0.5) !important;
+        display: none !important;
+      }
+      #wards-mobile-drawer.is-open {
+        display: flex !important;
+      }
+      #wards-mobile-drawer .drawer-panel {
+        width: 280px !important;
+        max-width: 82vw !important;
+        height: 100% !important;
+        background: #FAF6F0 !important;
+        color: #1C1C1C !important;
+        padding: 24px 20px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25) !important;
+        overflow-y: auto !important;
+      }
+      #wards-mobile-drawer a {
+        color: #1C1C1C !important;
+        text-decoration: none !important;
+        font-size: 15px !important;
+        letter-spacing: 0.06em !important;
+        text-transform: uppercase !important;
+        padding: 10px 0 !important;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+        display: block !important;
+      }
+      [data-site-header] button,
+      header button,
+      .menu-toggle {
+        position: relative !important;
+        z-index: 99998 !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+      }
+    `;
+    document.head.appendChild(style);
+
+    const drawer = document.createElement('div');
+    drawer.id = 'wards-mobile-drawer';
+    drawer.innerHTML = `
+      <div class="drawer-panel" role="dialog" aria-label="Menu">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,0,0,0.12);padding-bottom:12px;">
+          <strong style="letter-spacing:0.12em;text-transform:uppercase;font-size:14px;">Warda Collection</strong>
+          <button type="button" id="wards-drawer-close" aria-label="Close menu" style="background:none;border:none;font-size:22px;cursor:pointer;color:#1C1C1C;padding:4px 8px;">✕</button>
         </div>
-      `;
-      document.body.appendChild(drawer);
+        <nav style="display:flex;flex-direction:column;">
+          <a href="index.html">Home</a>
+          <a href="collections.html">Collections</a>
+          <a href="longer-styles.html">Long Abaya Collection</a>
+          <a href="timeless.html">Timeless Collection</a>
+          <a href="wide-tops.html">Wide Tops</a>
+          <a href="index.html#checkout-info">About &amp; Contact</a>
+        </nav>
+      </div>
+    `;
+    document.body.appendChild(drawer);
 
-      drawer.addEventListener('click', function (e) {
-        if (e.target === drawer || e.target.id === 'wards-drawer-close') {
-          drawer.classList.remove('is-open');
-        }
-      });
-    }
+    drawer.addEventListener('click', function (e) {
+      if (e.target === drawer || e.target.id === 'wards-drawer-close') {
+        drawer.classList.remove('is-open');
+      }
+    });
 
+    // Capture taps on the top-left Menu button before any other script
     document.addEventListener('click', function (e) {
-      const btn = e.target.closest('button, a, [role="button"]');
-      if (!btn || btn.closest('#wards-mobile-drawer')) return;
-      const label = (btn.textContent || btn.getAttribute('aria-label') || '').trim().toLowerCase();
-      if (label === 'menu' || label === 'open menu' || label === '☰') {
+      const target = e.target.closest('button, a, [role="button"], span, div');
+      if (!target || target.closest('#wards-mobile-drawer')) return;
+      const text = (target.textContent || '').trim().toLowerCase();
+      const aria = (target.getAttribute('aria-label') || '').trim().toLowerCase();
+      if (text === 'menu' || aria === 'menu' || aria === 'open menu' || text === '☰') {
         e.preventDefault();
+        e.stopPropagation();
         e.stopImmediatePropagation();
-        document.getElementById('wards-mobile-drawer').classList.toggle('is-open');
+        drawer.classList.toggle('is-open');
       }
     }, true);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMenuDrawer);
+    document.addEventListener('DOMContentLoaded', initCleanMenu);
   } else {
-    initMenuDrawer();
+    initCleanMenu();
   }
 })();
