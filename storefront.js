@@ -131,6 +131,7 @@
       : ['Not specified'];
     const firstColor = colorList[0];
     const firstHex = colorHexFor(firstColor);
+    const colorImagesJson = escapeHtml(JSON.stringify(product.colorImages || {}));
 
     const colors = colorList
       .map(color => `<option value="${escapeHtml(color)}">${escapeHtml(color)}</option>`).join('');
@@ -144,7 +145,7 @@
       : (style || product.cat || 'Warda Collection');
     const price = formatPrice(product.price);
 
-    return `<article class="store-card" data-product-card data-default-color="${escapeHtml(firstColor)}" data-style="${escapeHtml(style)}">
+    return `<article class="store-card" data-product-card data-default-color="${escapeHtml(firstColor)}" data-default-img="${escapeHtml(product.img)}" data-color-images="${colorImagesJson}" data-style="${escapeHtml(style)}">
       <a class="store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}"><img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy"></a>
       <div class="store-shade-stripe" style="background:${firstHex}" aria-hidden="true"></div>
       <div class="store-shade-bar">
@@ -174,6 +175,14 @@
   function wireColorPreviews(container) {
     container.querySelectorAll('.store-card').forEach(card => {
       const defaultColor = card.dataset.defaultColor || '';
+      const defaultImg = card.dataset.defaultImg || '';
+      let colorImages = {};
+      try {
+        colorImages = JSON.parse(card.dataset.colorImages || '{}') || {};
+      } catch {
+        colorImages = {};
+      }
+      const cardImg = card.querySelector('.store-card-image img');
       const select = card.querySelector('select[data-color]');
       const stripe = card.querySelector('.store-shade-stripe');
       const swatchBox = card.querySelector('.store-shade-swatch');
@@ -185,12 +194,19 @@
       const updateShade = chosen => {
         const hex = colorHexFor(chosen);
         const isDefault = chosen === defaultColor;
+        const matchedImg = colorImages[chosen] || '';
+        if (cardImg) {
+          const nextSrc = '/' + (matchedImg || defaultImg).replace(/^\/+/, '');
+          if (cardImg.getAttribute('src') !== nextSrc) {
+            cardImg.src = nextSrc;
+          }
+        }
         if (select && select.value !== chosen) select.value = chosen;
         if (stripe) stripe.style.backgroundColor = hex;
         if (swatchBox) swatchBox.style.backgroundColor = hex;
         if (shadeName) shadeName.textContent = chosen;
         if (shadeNote) {
-          shadeNote.textContent = isDefault
+          shadeNote.textContent = isDefault || matchedImg
             ? 'Color shown in photo'
             : `Shade preview · Photo shows ${defaultColor}`;
         }
@@ -236,9 +252,10 @@
         }
         const bag = readBag();
         const variantId = `${product.id}|${color}|${size}`;
+        const variantImg = (product.colorImages && product.colorImages[color]) || product.img;
         const existing = bag.find(item => item.variantId === variantId);
         if (existing) existing.qty = (Number(existing.qty) || 1) + 1;
-        else bag.push({ id: product.id, variantId, name: product.name, color, size, cat: product.cat, img: product.img, qty: 1 });
+        else bag.push({ id: product.id, variantId, name: product.name, color, size, cat: product.cat, img: variantImg, qty: 1 });
         try {
           localStorage.setItem('wardsBag', JSON.stringify(bag));
           if (status) status.textContent = `${product.name} (${color}, size ${size}) added to your bag.`;
