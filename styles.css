@@ -40,7 +40,9 @@ img{display:block;max-width:100%}
 @media(max-width:420px){.store-grid{grid-template-columns:1fr}.store-benefits{gap:.5rem}.site-header{padding:1rem 5vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 .footer-links{flex-direction:column;align-items:flex-start;gap:.55rem}
-#bagRoot .drawer:not(.open):not(.is-open),[hidden]{display:none!/* Fix product cards so image sits on top and all text sits cleanly below */
+#bagRoot .drawer:not(.open):not(.is-open),[hidden]{display:none!important;}
+
+/* Fix product cards so image sits on top and all text sits cleanly below */
 .product-card {
   display: flex !important;
   flex-direction: column !important;
@@ -102,6 +104,7 @@ img{display:block;max-width:100%}
     display: none !important;
   }
 }
+
 /* 1. Fix cropped model heads across all cards, hero, and product pages */
 .store-card-image img,
 .product-card img,
