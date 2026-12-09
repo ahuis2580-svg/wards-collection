@@ -90,28 +90,33 @@
   width: 100% !important;
   box-sizing: border-box !important;
 }
-.store-card, [data-product-card] { cursor: pointer !important; }
-/* Crop out the fake top navbar and bottom mini-footer from home-editorial.jpg ONLY */
-/* Slice off ONLY the top fake navbar and bottom fake mini-footer while keeping full width */
-.home-hero {
-  overflow: hidden !important;
+.store-card, [data-product-card] { cursor: pointer !
+/* Show full clean hero banner without clipping text or models on mobile */
+.home-page .home-hero {
   position: relative !important;
-  aspect-ratio: auto !important;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
-  background: transparent !important;
+  overflow: hidden !important;
+  background: #FAF8F4 !important;
 }
 
-.home-hero-image {
+.home-page .home-hero-image {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 0 !important;
   width: 100% !important;
   height: auto !important;
+  min-height: 0 !important;
   object-fit: contain !important;
-  margin-top: -10% !important;
-  margin-bottom: -57% !important;
-  clip-path: inset(10% 0% 57% 0%) !important;
+  margin: 0 !important;
+  clip-path: none !important;
   display: block !important;
 }
+
+.home-page .home-hero-shade {
+  display: none !important;
+}                                
 /* Slice off ONLY the fake navbar and fake mini-footer from Collection Groups images on main page */
 .home-collections .collection-feature,
 .home-collections figure,
