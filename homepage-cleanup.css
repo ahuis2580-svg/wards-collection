@@ -91,32 +91,124 @@
   box-sizing: border-box !important;
 }
 .store-card, [data-product-card] { cursor: pointer !important; }
-/* Show full clean hero banner without clipping text or models on mobile */
+ /* Full AI Studio Editorial Split Hero */
 .home-page .home-hero {
   position: relative !important;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
   overflow: hidden !important;
-  background: #FAF8F4 !important;
+  background: #F3ECE2 !important;
+  color: #3B2416 !important;
+  border-bottom: 1px solid #E7DDD0 !important;
 }
 
-.home-page .home-hero-image {
-  position: relative !important;
-  inset: auto !important;
-  z-index: 0 !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  object-fit: contain !important;
-  margin: 0 !important;
-  clip-path: none !important;
-  display: block !important;
+.wc-hero-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
 }
 
-.home-page .home-hero-shade {
-  display: none !important;
-}                                
+.wc-hero-copy {
+  padding: 44px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.wc-hero-eyebrow {
+  margin: 0 0 12px !important;
+  font-size: 12px !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: #7A5630 !important;
+  font-weight: 500 !important;
+}
+
+.wc-hero-title {
+  margin: 0 0 18px !important;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(36px, 9vw, 58px) !important;
+  font-weight: 400 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.01em !important;
+  color: #3B2416 !important;
+}
+
+.wc-hero-desc {
+  margin: 0 0 28px !important;
+  max-width: 500px;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  color: #5C4D41 !important;
+}
+
+.wc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.wc-hero-btn-primary,
+.wc-hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.wc-hero-btn-primary {
+  background: #7A5630 !important;
+  color: #FFFFFF !important;
+}
+
+.wc-hero-btn-secondary {
+  border: 1px solid #7A5630 !important;
+  color: #3B2416 !important;
+  background: transparent !important;
+}
+
+.wc-hero-media {
+  position: relative;
+  min-height: 360px;
+  background: #E7DDD0;
+}
+
+.wc-hero-img {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  max-height: 520px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .wc-hero-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wc-hero-copy {
+    padding: 80px 56px;
+  }
+  .wc-hero-media {
+    min-height: 600px;
+  }
+  .wc-hero-img {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+  }
+}              
 /* Slice off ONLY the fake navbar and fake mini-footer from Collection Groups images on main page */
 .home-collections .collection-feature,
 .home-collections figure,
