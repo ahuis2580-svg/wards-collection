@@ -90,7 +90,7 @@
   width: 100% !important;
   box-sizing: border-box !important;
 }
-.store-card, [data-product-card] { cursor: pointer !
+.store-card, [data-product-card] { cursor: pointer !important; }
 /* Show full clean hero banner without clipping text or models on mobile */
 .home-page .home-hero {
   position: relative !important;
