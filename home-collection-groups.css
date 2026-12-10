@@ -58,19 +58,30 @@
 }
 
 .home-page .home-collection-group > img {
-  position: static;
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
   background: #F4EFE7;
-  padding: 10px;
-  box-sizing: border-box;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .home-page .home-collection-group:hover > img {
-  transform: scale(1.015);
+  transform: scale(1.025);
+}
+
+.home-page .home-collection-group--wide > img {
+  object-position: left top;
+  transform: scale(1.75);
+  transform-origin: 0% 8%;
+}
+
+.home-page .home-collection-group--wide:hover > img {
+  transform: scale(1.78);
 }
 
 .home-page .home-collection-group-shade {
@@ -78,13 +89,14 @@
 }
 
 .home-page .home-collection-group-copy {
-  position: static;
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
   gap: 0.45rem;
   padding: 1.25rem 0.15rem 1.35rem;
-  background: transparent;
+  background: var(--paper, #f6f2eb);
   border-top: 0;
 }
 
