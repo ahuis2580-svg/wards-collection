@@ -30,7 +30,7 @@
           <span class="home-collection-group-copy"><span class="home-collection-group-number">01</span><strong>Long Abaya Collection</strong><span class="home-collection-group-cta">Explore collection <span aria-hidden="true">↗</span></span></span>
         </a>
         <a class="home-collection-group home-collection-group--timeless" href="timeless.html">
-          <img src="${imagePath('colour-story.jpg')}" alt="A considered palette of timeless wardrobe colours" loading="lazy">
+          <img src="${imagePath('timeless-03-cream.jpg')}" alt="A considered palette of timeless wardrobe colours" loading="lazy">
           <span class="home-collection-group-shade" aria-hidden="true"></span>
           <span class="home-collection-group-copy"><span class="home-collection-group-number">02</span><strong>Timeless Collection</strong><span class="home-collection-group-cta">Explore collection <span aria-hidden="true">↗</span></span></span>
         </a>
