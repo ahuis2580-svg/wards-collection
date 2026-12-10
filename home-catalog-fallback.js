@@ -35,7 +35,7 @@
           <span class="home-collection-group-copy"><span class="home-collection-group-number">02</span><strong>Timeless Collection</strong><span class="home-collection-group-cta">Explore collection <span aria-hidden="true">↗</span></span></span>
         </a>
         <a class="home-collection-group home-collection-group--wide" href="wide-tops.html">
-          <img src="${imagePath('wide-tops-overview.jpg')}" alt="Printed wide-top designs" loading="lazy">
+          <img src="${imagePath('sage-breeze.jpg')}" alt="Printed wide-top designs" loading="lazy">
           <span class="home-collection-group-shade" aria-hidden="true"></span>
           <span class="home-collection-group-copy"><span class="home-collection-group-number">03</span><strong>Wide Tops</strong><span class="home-collection-group-cta">Explore collection <span aria-hidden="true">↗</span></span></span>
         </a>
