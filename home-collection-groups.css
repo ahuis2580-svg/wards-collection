@@ -1,42 +1,60 @@
+/* Airy, minimal editorial styling for homepage Collection Groups (CSS-only) */
 .home-page .home-collection-groups {
-  width: min(1240px, 92%);
+  width: min(1320px, 90%);
   margin: 0 auto;
-  padding: clamp(2.5rem, 5vw, 4.5rem) 0 1.25rem;
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem);
+  background: transparent;
 }
 
 .home-page .home-collection-groups-heading {
   text-align: center;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+}
+
+.home-page .home-collection-groups-heading .eyebrow {
+  margin: 0 0 0.65rem;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7A5630;
 }
 
 .home-page .home-collection-groups-heading h2 {
   margin: 0;
-  font: 400 clamp(1.5rem, 3.5vw, 2.75rem)/1.15 Georgia, 'Times New Roman', serif;
-  color: #1f1c19;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #2D1E14;
 }
 
 .home-page .home-collection-groups-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.25rem, 3vw, 2rem);
+  gap: 2.75rem;
 }
 
 @media (min-width: 720px) {
   .home-page .home-collection-groups-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
   }
 }
 
 .home-page .home-collection-group {
-  position: static;
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background: #ffffff;
-  border: 1px solid #ddd6cc;
-  color: #1f1c19;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #EAE2D6;
+  color: #2D1E14;
   text-decoration: none;
   overflow: hidden;
+  transition: opacity 0.25s ease;
 }
 
 .home-page .home-collection-group > img {
@@ -45,15 +63,14 @@
   width: 100%;
   height: auto;
   object-fit: contain;
-  background: #efece6;
+  background: #F4EFE7;
+  padding: 10px;
+  box-sizing: border-box;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (min-width: 720px) {
-  .home-page .home-collection-group > img {
-    aspect-ratio: 4 / 5;
-    height: 100%;
-    object-fit: contain;
-  }
+.home-page .home-collection-group:hover > img {
+  transform: scale(1.015);
 }
 
 .home-page .home-collection-group-shade {
@@ -65,20 +82,26 @@
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  gap: 0.5rem;
-  padding: clamp(1rem, 2.5vw, 1.5rem);
-  border-top: 1px solid #ddd6cc;
+  gap: 0.45rem;
+  padding: 1.25rem 0.15rem 1.35rem;
+  background: transparent;
+  border-top: 0;
 }
 
 .home-page .home-collection-group-number {
-  color: #5a1e28;
-  font-size: clamp(0.6875rem, 0.8vw + 0.45rem, 0.75rem);
-  letter-spacing: 0.12em;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #7A5630;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
 }
 
 .home-page .home-collection-group-copy strong {
-  font: 500 clamp(1.25rem, 3.2vw + 0.35rem, 2rem)/1.2 Georgia, 'Times New Roman', serif;
-  color: #1f1c19;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #2D1E14;
 }
 
 .home-page .home-collection-group-cta {
@@ -86,11 +109,13 @@
   align-items: center;
   justify-content: space-between;
   margin-top: auto;
-  padding-top: 0.75rem;
-  min-height: 44px;
-  border-top: 1px solid #ece6dd;
-  font-size: clamp(0.75rem, 0.65vw + 0.52rem, 0.84375rem);
-  letter-spacing: 0.08em;
+  padding-top: 0.85rem;
+  min-height: 40px;
+  border-top: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #1f1c19;
+  color: #5C4D41;
 }
