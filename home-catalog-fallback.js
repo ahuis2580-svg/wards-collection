@@ -11,7 +11,7 @@
 
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = new URL('home-collection-groups.css?v=2', document.baseURI).href;
+    stylesheet.href = new URL('home-collection-groups.css?v=3', document.baseURI).href;
     document.head.appendChild(stylesheet);
 
     const section = document.createElement('section');
@@ -25,7 +25,7 @@
       </header>
       <div class="home-collection-groups-grid">
         <a class="home-collection-group home-collection-group--long" href="longer-styles.html">
-          <img src="${imagePath('long-collection.jpg')}" alt="Long, graceful modest silhouettes" loading="lazy">
+          <img src="${imagePath(''abaya-01-sand.jpg')}" alt="Long, graceful modest silhouettes" loading="lazy">
           <span class="home-collection-group-shade" aria-hidden="true"></span>
           <span class="home-collection-group-copy"><span class="home-collection-group-number">01</span><strong>Long Abaya Collection</strong><span class="home-collection-group-cta">Explore collection <span aria-hidden="true">↗</span></span></span>
         </a>
