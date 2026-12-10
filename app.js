@@ -123,11 +123,12 @@ function injectMenuStyles() {
       color: #181715 !important;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
     }
-    .wc-header-inner {
+   .wc-header-inner {
+      position: relative;
       max-width: 1440px;
       margin: 0 auto;
       padding: 0 16px;
-      height: 64px;
+      height: 80px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -158,14 +159,29 @@ function injectMenuStyles() {
     .wc-icon-btn:hover { background: #F3EFE7; }
     .wc-menu-btn { margin-left: -6px; width: 44px; height: 44px; }
     .wc-brand {
-      font-family: 'Cormorant Garamond', Georgia, serif !important;
-      font-size: 24px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: #181715;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
-      white-space: nowrap;
       line-height: 1;
+    }
+    .wc-brand-logo {
+      display: block;
+      height: 58px;
+      width: auto;
+      max-width: 165px;
+      object-fit: contain;
+    }
+    @media (max-width: 1023px) {
+      .wc-brand {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .wc-brand-logo {
+        height: 60px;
+        max-width: 155px;
+      }
     }
     .wc-nav {
       display: none;
