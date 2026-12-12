@@ -95,9 +95,20 @@
         flex-direction: column !important;
       }
       main .collection-browser .store-card.has-editorial .store-card-image {
-        aspect-ratio: 3 / 4.3 !important;
-        min-height: 0 !important;
-        height: auto !important;
+        padding: 0 !important;
+        aspect-ratio: auto !important;
+        min-height: 320px !important;
+        height: 100% !important;
+        display: block !important;
+        background: #ede6db !important;
+      }
+      main .collection-browser .store-card.has-editorial .store-card-image img {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: none !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        display: block !important;
       }
       .store-ed-board {
         background: #f5efe6;
@@ -107,8 +118,24 @@
       }
       .store-ed-top {
         display: grid;
-        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.55fr);
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
         border-bottom: 1px solid #dfd5c7;
+        align-items: stretch;
+      }
+      .store-ed-hero {
+        position: relative;
+        display: block;
+        border-right: 1px solid #dfd5c7;
+        overflow: hidden;
+        height: 100%;
+        min-height: 320px;
+        background: #ede6db;
+      }
+      .store-ed-right {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #f6f2eb;
       }
       .store-ed-brandcol {
         padding: 12px 10px;
@@ -116,10 +143,9 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        justify-content: space-between;
-        gap: 8px;
-        background: #f6f2eb;
-        border-right: 1px solid #dfd5c7;
+        gap: 7px;
+        flex: 1;
+        justify-content: center;
       }
       .store-ed-w {
         font-size: 20px;
@@ -127,7 +153,7 @@
         line-height: 1;
       }
       .store-ed-brandname {
-        font-size: 8px;
+        font-size: 7.5px;
         letter-spacing: 0.16em;
         text-transform: uppercase;
         font-family: Arial, sans-serif;
@@ -150,7 +176,7 @@
       .store-ed-sub {
         font-family: Arial, sans-serif;
         font-size: 7px;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
         color: #71675d;
       }
@@ -184,41 +210,23 @@
         padding: 5px 4px;
         box-sizing: border-box;
       }
-      .store-ed-media {
-        display: grid;
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-        background: #ede6db;
-      }
-      .store-ed-hero {
-        position: relative;
-        display: block;
-        border-right: 1px solid #dfd5c7;
-        overflow: hidden;
-        aspect-ratio: 3 / 4.3;
-      }
-      .store-ed-hero img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center top;
-        display: block;
-      }
       .store-ed-views {
         display: grid;
-        grid-template-rows: 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
+        border-top: 1px solid #dfd5c7;
       }
       .store-ed-viewbtn {
         position: relative;
         padding: 0;
         border: 0;
-        border-bottom: 1px solid #dfd5c7;
+        border-right: 1px solid #dfd5c7;
         background: #ede6db;
         cursor: pointer;
         overflow: hidden;
         display: flex;
         flex-direction: column;
       }
-      .store-ed-viewbtn:last-child { border-bottom: 0; }
+      .store-ed-viewbtn:last-child { border-right: 0; }
       .store-ed-viewbtn.is-active {
         outline: 2px solid #9a8156;
         outline-offset: -2px;
@@ -227,18 +235,16 @@
         background: #f5efe6;
         color: #282620;
         font-family: Arial, sans-serif;
-        font-size: 7.5px;
-        letter-spacing: 0.1em;
+        font-size: 7px;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        padding: 3px 4px;
+        padding: 3px 2px;
         text-align: center;
         border-bottom: 1px solid #e5ddd1;
       }
       .store-ed-viewbtn img {
         width: 100%;
-        height: 100%;
-        min-height: 0;
-        flex: 1;
+        aspect-ratio: 3 / 4;
         object-fit: cover;
         object-position: center top;
         display: block;
@@ -251,6 +257,9 @@
       .store-ed-colbox {
         padding: 8px;
         border-right: 1px solid #dfd5c7;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
       }
       .store-ed-boxhead {
         font-family: Arial, sans-serif;
@@ -263,11 +272,13 @@
         font-weight: 700;
       }
       .store-ed-colgrid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 4px;
+        display: flex;
+        justify-content: center;
+        gap: 5px;
       }
       .store-ed-colbtn {
+        flex: 1 1 0;
+        max-width: 78px;
         padding: 0;
         border: 1px solid #dfd5c7;
         background: #fff;
@@ -384,7 +395,8 @@
 
   const newArrivalsStyles = {
     'Ivory Empress': ['NA-01'],
-    '2-Piece Sets': ['NA-02']
+    'Signature Grace': ['NA-02'],
+    '2-Piece Sets': ['NA-03']
   };
 
   function styleFor(product, collection) {
@@ -459,33 +471,38 @@
       : '';
     const renderBoard = product.layout === 'editorial';
     const highlights = Array.isArray(product.highlights) ? product.highlights : [];
+    const viewsList = Array.isArray(product.views) ? product.views.slice(0, 2) : [];
+    const mainIsGif = /\.gif$/i.test(product.img || '');
     const boardHtml = renderBoard
       ? `<div class="store-ed-board">
           <div class="store-ed-top">
-            <div class="store-ed-brandcol">
-              <div>
-                <div class="store-ed-w">W</div>
-                <div class="store-ed-brandname">Wards Collection</div>
+            <a class="store-ed-hero store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}">
+              <img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy">
+              ${mainIsGif ? '<span class="store-thumb-gif">GIF</span>' : ''}
+            </a>
+            <div class="store-ed-right">
+              <div class="store-ed-brandcol">
+                <div>
+                  <div class="store-ed-w">W</div>
+                  <div class="store-ed-brandname">Wards Collection</div>
+                </div>
+                <div>
+                  <h4 class="store-ed-title">${escapeHtml(product.name.replace(/^\d+\s*·\s*/, ''))}</h4>
+                  <div class="store-ed-divider"></div>
+                  <div class="store-ed-sub">${escapeHtml(product.subtitle || 'Elegance in every detail')}</div>
+                </div>
+                <p class="store-ed-copy">${escapeHtml(product.desc || '')}</p>
+                ${highlights.length && !viewsList.length ? `<div class="store-ed-points">${highlights.slice(0, 3).map(h => `<span>• ${escapeHtml(h)}</span>`).join('')}</div>` : ''}
+                <div class="store-ed-uk">Designed in the UK</div>
               </div>
-              <div>
-                <h4 class="store-ed-title">${escapeHtml(product.name.replace(/^\d+\s*·\s*/, ''))}</h4>
-                <div class="store-ed-divider"></div>
-                <div class="store-ed-sub">${escapeHtml(product.subtitle || 'Elegance in every detail')}</div>
-              </div>
-              <p class="store-ed-copy">${escapeHtml(product.desc || '')}</p>
-              ${highlights.length ? `<div class="store-ed-points">${highlights.slice(0, 3).map(h => `<span>• ${escapeHtml(h)}</span>`).join('')}</div>` : ''}
-              <div class="store-ed-uk">Designed in the UK</div>
-            </div>
-            <div class="store-ed-media">
-              <a class="store-ed-hero store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}"><img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy"></a>
-              <div class="store-ed-views">
-                ${(Array.isArray(product.views) ? product.views.slice(1, 3) : []).map((v) => `
+              ${viewsList.length ? `<div class="store-ed-views">
+                ${viewsList.map((v) => `
                   <button type="button" class="store-ed-viewbtn" data-thumb-src="${escapeHtml(v.src)}" aria-label="View ${escapeHtml(v.label)}">
                     <span class="store-ed-viewcap">${escapeHtml(v.label)}</span>
                     <img src="/${escapeHtml(v.src)}" alt="" loading="lazy">
                     ${v.gif ? '<span class="store-thumb-gif">GIF</span>' : ''}
                   </button>`).join('')}
-              </div>
+              </div>` : ''}
             </div>
           </div>
           <div class="store-ed-bottom">
@@ -622,7 +639,10 @@
         });
       });
       if (resetBtn) {
-        resetBtn.addEventListener('click', () => updateShade(defaultColor));
+        resetBtn.addEventListener('click', () => {
+          updateShade(defaultColor);
+          if (cardImg) cardImg.src = '/' + defaultImg.replace(/^\/+/, '');
+        });
       }
     });
   }
