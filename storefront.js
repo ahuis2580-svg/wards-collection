@@ -42,6 +42,54 @@
     Teal: '#164b52'
   };
 
+  function ensureGalleryStyles() {
+    if (document.getElementById('store-gallery-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'store-gallery-styles';
+    style.textContent = `
+      .store-gallery-thumbs {
+        display: flex;
+        gap: 8px;
+        padding: 10px 14px 4px;
+        background: #FAF6F0;
+        overflow-x: auto;
+      }
+      .store-thumb-btn {
+        position: relative;
+        flex: 0 0 52px;
+        width: 52px;
+        height: 66px;
+        padding: 0;
+        border: 1px solid #d5cab9;
+        background: #efe9e0;
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .store-thumb-btn.is-active {
+        border: 2px solid #9a8156;
+      }
+      .store-thumb-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .store-thumb-gif {
+        position: absolute;
+        right: 3px;
+        bottom: 3px;
+        background: rgba(31, 27, 24, 0.85);
+        color: #f6f2eb;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        padding: 2px 4px;
+        line-height: 1;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
   const colorHexFor = name => COLOR_HEX[name] || '#c8beb0';
 
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -90,7 +138,7 @@
 
   const newArrivalsStyles = {
     Abayas: ['NA-01', 'NA-02'],
-    'Two-Piece Sets': ['NA-03', 'NA-04']
+    'Two-Piece Sets': ['NA-03']
   };
 
   function styleFor(product, collection) {
@@ -154,8 +202,18 @@
       ? `${product.order} · ${style || product.cat || 'Warda Collection'}`
       : (style || product.cat || 'Warda Collection');
     const price = formatPrice(product.price);
+    const galleryList = Array.isArray(product.gallery) && product.gallery.length
+      ? product.gallery
+      : Array.from(new Set([product.img, ...Object.values(product.colorImages || {})].filter(Boolean)));
+    const galleryHtml = galleryList.length > 1
+      ? `<div class="store-gallery-thumbs" role="group" aria-label="Image group for ${escapeHtml(product.name)}">${galleryList.map((src, idx) => {
+          const isGif = /\.gif$/i.test(src);
+          return `<button type="button" class="store-thumb-btn${idx === 0 ? ' is-active' : ''}" data-thumb-src="${escapeHtml(src)}" aria-label="View image ${idx + 1}${isGif ? ' (GIF)' : ''}"><img src="/${escapeHtml(src)}" alt="" loading="lazy">${isGif ? '<span class="store-thumb-gif">GIF</span>' : ''}</button>`;
+        }).join('')}</div>`
+      : '';
     return `<article class="store-card" data-product-card data-default-color="${escapeHtml(firstColor)}" data-default-img="${escapeHtml(product.img)}" data-color-images="${colorImagesJson}" data-style="${escapeHtml(style)}">
       <a class="store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}"><img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy"></a>
+      ${galleryHtml}
       <div class="store-shade-stripe" style="background:${firstHex}" aria-hidden="true"></div>
       <div class="store-shade-bar">
         <div class="store-shade-info">
@@ -203,12 +261,15 @@
         const hex = colorHexFor(chosen);
         const isDefault = chosen === defaultColor;
         const matchedImg = colorImages[chosen] || '';
-        if (cardImg) {
-          const nextSrc = '/' + (matchedImg || defaultImg).replace(/^\/+/, '');
-          if (cardImg.getAttribute('src') !== nextSrc) {
-            cardImg.src = nextSrc;
-          }
+        const targetRel = matchedImg || defaultImg;
+        const nextSrc = '/' + targetRel.replace(/^\/+/, '');
+        if (cardImg && cardImg.getAttribute('src') !== nextSrc) {
+          cardImg.src = nextSrc;
         }
+        card.querySelectorAll('.store-thumb-btn').forEach(tb => {
+          const tbClean = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
+          tb.classList.toggle('is-active', tbClean === nextSrc);
+        });
         if (select && select.value !== chosen) select.value = chosen;
         if (stripe) stripe.style.backgroundColor = hex;
         if (swatchBox) swatchBox.style.backgroundColor = hex;
@@ -229,6 +290,21 @@
       if (select) {
         select.addEventListener('change', () => updateShade(select.value));
       }
+      const thumbBtns = card.querySelectorAll('.store-thumb-btn');
+      const syncActiveThumb = (srcPath) => {
+        const clean = '/' + String(srcPath || '').replace(/^\/+/, '');
+        thumbBtns.forEach(tb => {
+          const tbClean = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
+          tb.classList.toggle('is-active', tbClean === clean);
+        });
+      };
+      thumbBtns.forEach(tb => {
+        tb.addEventListener('click', () => {
+          const nextSrc = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
+          if (cardImg) cardImg.src = nextSrc;
+          syncActiveThumb(nextSrc);
+        });
+      });
       if (resetBtn) {
         resetBtn.addEventListener('click', () => updateShade(defaultColor));
       }
@@ -360,6 +436,7 @@
       link.textContent = 'Sitemap';
       footer.appendChild(link);
     }
+    ensureGalleryStyles();
     try {
       const products = await getProducts();
       renderCatalog(products);
