@@ -86,6 +86,252 @@
         padding: 2px 4px;
         line-height: 1;
       }
+      [data-collection-page="new-arrivals"] .store-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) !important;
+        gap: 28px !important;
+      }
+      main .collection-browser .store-card.has-editorial {
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      main .collection-browser .store-card.has-editorial .store-card-image {
+        aspect-ratio: 3 / 4.3 !important;
+        min-height: 0 !important;
+        height: auto !important;
+      }
+      .store-ed-board {
+        background: #f5efe6;
+        color: #282620;
+        border-bottom: 1px solid #dfd5c7;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      .store-ed-top {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.55fr);
+        border-bottom: 1px solid #dfd5c7;
+      }
+      .store-ed-brandcol {
+        padding: 12px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: #f6f2eb;
+        border-right: 1px solid #dfd5c7;
+      }
+      .store-ed-w {
+        font-size: 20px;
+        color: #9a8156;
+        line-height: 1;
+      }
+      .store-ed-brandname {
+        font-size: 8px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-family: Arial, sans-serif;
+        color: #282620;
+      }
+      .store-ed-title {
+        font-size: 13px;
+        line-height: 1.2;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin: 2px 0;
+        font-weight: 400;
+      }
+      .store-ed-divider {
+        width: 72%;
+        height: 1px;
+        background: #cbb894;
+        margin: 2px auto;
+      }
+      .store-ed-sub {
+        font-family: Arial, sans-serif;
+        font-size: 7px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #71675d;
+      }
+      .store-ed-copy {
+        font-family: Arial, sans-serif;
+        font-size: 9px;
+        line-height: 1.4;
+        color: #4b453d;
+        margin: 0;
+      }
+      .store-ed-points {
+        width: 100%;
+        text-align: left;
+        font-family: Arial, sans-serif;
+        font-size: 8px;
+        line-height: 1.35;
+        color: #4b453d;
+        display: grid;
+        gap: 4px;
+        border-top: 1px solid #e5ddd1;
+        padding-top: 6px;
+      }
+      .store-ed-uk {
+        width: 100%;
+        background: #282620;
+        color: #f6f2eb;
+        font-family: Arial, sans-serif;
+        font-size: 7.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 5px 4px;
+        box-sizing: border-box;
+      }
+      .store-ed-media {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        background: #ede6db;
+      }
+      .store-ed-hero {
+        position: relative;
+        display: block;
+        border-right: 1px solid #dfd5c7;
+        overflow: hidden;
+        aspect-ratio: 3 / 4.3;
+      }
+      .store-ed-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+      }
+      .store-ed-views {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+      }
+      .store-ed-viewbtn {
+        position: relative;
+        padding: 0;
+        border: 0;
+        border-bottom: 1px solid #dfd5c7;
+        background: #ede6db;
+        cursor: pointer;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .store-ed-viewbtn:last-child { border-bottom: 0; }
+      .store-ed-viewbtn.is-active {
+        outline: 2px solid #9a8156;
+        outline-offset: -2px;
+      }
+      .store-ed-viewcap {
+        background: #f5efe6;
+        color: #282620;
+        font-family: Arial, sans-serif;
+        font-size: 7.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 3px 4px;
+        text-align: center;
+        border-bottom: 1px solid #e5ddd1;
+      }
+      .store-ed-viewbtn img {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        flex: 1;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+      }
+      .store-ed-bottom {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+        background: #f6f2eb;
+      }
+      .store-ed-colbox {
+        padding: 8px;
+        border-right: 1px solid #dfd5c7;
+      }
+      .store-ed-boxhead {
+        font-family: Arial, sans-serif;
+        font-size: 8px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-align: center;
+        color: #282620;
+        margin: 0 0 6px;
+        font-weight: 700;
+      }
+      .store-ed-colgrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .store-ed-colbtn {
+        padding: 0;
+        border: 1px solid #dfd5c7;
+        background: #fff;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .store-ed-colbtn.is-active {
+        border: 2px solid #9a8156;
+      }
+      .store-ed-colbtn img {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+      }
+      .store-ed-colbtn span {
+        font-family: Arial, sans-serif;
+        font-size: 7px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #282620;
+        padding: 3px 2px;
+        text-align: center;
+        background: #f5efe6;
+      }
+      .store-ed-infobox {
+        padding: 8px;
+        font-family: Arial, sans-serif;
+      }
+      .store-ed-infolist {
+        margin: 0 0 6px;
+        padding-left: 12px;
+        font-size: 8px;
+        line-height: 1.35;
+        color: #4b453d;
+      }
+      .store-ed-sizehead {
+        font-size: 7.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-align: center;
+        color: #282620;
+        margin: 4px 0 3px;
+        font-weight: 700;
+      }
+      .store-ed-sizetable {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 7.5px;
+        text-align: center;
+        color: #282620;
+      }
+      .store-ed-sizetable th,
+      .store-ed-sizetable td {
+        border-bottom: 1px solid #e2d9cb;
+        padding: 2px 1px;
+      }
+      .store-ed-sizetable th {
+        font-weight: 700;
+        color: #5b5349;
+      }
     `;
     document.head.appendChild(style);
   }
@@ -137,8 +383,8 @@
   };
 
   const newArrivalsStyles = {
-    Abayas: ['NA-01', 'NA-02'],
-    'Two-Piece Sets': ['NA-03']
+    'Ivory Empress': ['NA-01'],
+    '2-Piece Sets': ['NA-02']
   };
 
   function styleFor(product, collection) {
@@ -211,9 +457,73 @@
           return `<button type="button" class="store-thumb-btn${idx === 0 ? ' is-active' : ''}" data-thumb-src="${escapeHtml(src)}" aria-label="View image ${idx + 1}${isGif ? ' (GIF)' : ''}"><img src="/${escapeHtml(src)}" alt="" loading="lazy">${isGif ? '<span class="store-thumb-gif">GIF</span>' : ''}</button>`;
         }).join('')}</div>`
       : '';
-    return `<article class="store-card" data-product-card data-default-color="${escapeHtml(firstColor)}" data-default-img="${escapeHtml(product.img)}" data-color-images="${colorImagesJson}" data-style="${escapeHtml(style)}">
-      <a class="store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}"><img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy"></a>
-      ${galleryHtml}
+    const renderBoard = product.layout === 'editorial';
+    const highlights = Array.isArray(product.highlights) ? product.highlights : [];
+    const boardHtml = renderBoard
+      ? `<div class="store-ed-board">
+          <div class="store-ed-top">
+            <div class="store-ed-brandcol">
+              <div>
+                <div class="store-ed-w">W</div>
+                <div class="store-ed-brandname">Wards Collection</div>
+              </div>
+              <div>
+                <h4 class="store-ed-title">${escapeHtml(product.name.replace(/^\d+\s*·\s*/, ''))}</h4>
+                <div class="store-ed-divider"></div>
+                <div class="store-ed-sub">${escapeHtml(product.subtitle || 'Elegance in every detail')}</div>
+              </div>
+              <p class="store-ed-copy">${escapeHtml(product.desc || '')}</p>
+              ${highlights.length ? `<div class="store-ed-points">${highlights.slice(0, 3).map(h => `<span>• ${escapeHtml(h)}</span>`).join('')}</div>` : ''}
+              <div class="store-ed-uk">Designed in the UK</div>
+            </div>
+            <div class="store-ed-media">
+              <a class="store-ed-hero store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}"><img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy"></a>
+              <div class="store-ed-views">
+                ${(Array.isArray(product.views) ? product.views.slice(1, 3) : []).map((v) => `
+                  <button type="button" class="store-ed-viewbtn" data-thumb-src="${escapeHtml(v.src)}" aria-label="View ${escapeHtml(v.label)}">
+                    <span class="store-ed-viewcap">${escapeHtml(v.label)}</span>
+                    <img src="/${escapeHtml(v.src)}" alt="" loading="lazy">
+                    ${v.gif ? '<span class="store-thumb-gif">GIF</span>' : ''}
+                  </button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="store-ed-bottom">
+            <div class="store-ed-colbox">
+              <div class="store-ed-boxhead">Colour Options</div>
+              <div class="store-ed-colgrid">
+                ${colorList.slice(0, 3).map((c, idx) => {
+                  const cImg = (product.colorImages && product.colorImages[c]) || product.img;
+                  return `<button type="button" class="store-ed-colbtn${idx === 0 ? ' is-active' : ''}" data-swatch="${escapeHtml(c)}" aria-label="Select ${escapeHtml(c)}">
+                    <img src="/${escapeHtml(cImg)}" alt="${escapeHtml(c)}" loading="lazy">
+                    <span>${escapeHtml(c)}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="store-ed-infobox">
+              <div class="store-ed-boxhead">Product Information</div>
+              <ul class="store-ed-infolist">
+                <li>Maxi modest length</li>
+                <li>Intricate gold-tone embroidery</li>
+                <li>Fluid luxury drape</li>
+              </ul>
+              <div class="store-ed-sizehead">Size Guide (CM)</div>
+              <table class="store-ed-sizetable">
+                <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Len</th></tr></thead>
+                <tbody>
+                  <tr><td>S</td><td>94</td><td>74</td><td>142</td></tr>
+                  <tr><td>M</td><td>98</td><td>78</td><td>144</td></tr>
+                  <tr><td>L</td><td>104</td><td>84</td><td>146</td></tr>
+                  <tr><td>XL</td><td>110</td><td>90</td><td>148</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>`
+      : `<a class="store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}"><img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy"></a>${galleryHtml}`;
+    return `<article class="store-card${renderBoard ? ' has-editorial' : ''}" data-product-card data-default-color="${escapeHtml(firstColor)}" data-default-img="${escapeHtml(product.img)}" data-color-images="${colorImagesJson}" data-style="${escapeHtml(style)}">
+      ${boardHtml}
       <div class="store-shade-stripe" style="background:${firstHex}" aria-hidden="true"></div>
       <div class="store-shade-bar">
         <div class="store-shade-info">
@@ -256,7 +566,7 @@
       const shadeName = card.querySelector('.store-shade-name');
       const shadeNote = card.querySelector('.store-shade-note');
       const resetBtn = card.querySelector('.store-shade-reset');
-      const swatchBtns = card.querySelectorAll('.store-swatch-btn');
+      const swatchBtns = card.querySelectorAll('.store-swatch-btn, .store-ed-colbtn');
       const updateShade = chosen => {
         const hex = colorHexFor(chosen);
         const isDefault = chosen === defaultColor;
@@ -266,7 +576,7 @@
         if (cardImg && cardImg.getAttribute('src') !== nextSrc) {
           cardImg.src = nextSrc;
         }
-        card.querySelectorAll('.store-thumb-btn').forEach(tb => {
+        card.querySelectorAll('.store-thumb-btn, .store-ed-viewbtn').forEach(tb => {
           const tbClean = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
           tb.classList.toggle('is-active', tbClean === nextSrc);
         });
@@ -282,6 +592,7 @@
         if (resetBtn) resetBtn.hidden = isDefault;
         swatchBtns.forEach(btn => {
           btn.setAttribute('aria-pressed', String(btn.dataset.swatch === chosen));
+          btn.classList.toggle('is-active', btn.dataset.swatch === chosen);
         });
       };
       swatchBtns.forEach(btn => {
@@ -290,7 +601,7 @@
       if (select) {
         select.addEventListener('change', () => updateShade(select.value));
       }
-      const thumbBtns = card.querySelectorAll('.store-thumb-btn');
+      const thumbBtns = card.querySelectorAll('.store-thumb-btn, .store-ed-viewbtn');
       const syncActiveThumb = (srcPath) => {
         const clean = '/' + String(srcPath || '').replace(/^\/+/, '');
         thumbBtns.forEach(tb => {
@@ -301,8 +612,13 @@
       thumbBtns.forEach(tb => {
         tb.addEventListener('click', () => {
           const nextSrc = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
-          if (cardImg) cardImg.src = nextSrc;
-          syncActiveThumb(nextSrc);
+          const matched = Object.entries(colorImages).find(([, img]) => ('/' + String(img).replace(/^\/+/, '')) === nextSrc);
+          if (matched) {
+            updateShade(matched[0]);
+          } else {
+            if (cardImg) cardImg.src = nextSrc;
+            syncActiveThumb(nextSrc);
+          }
         });
       });
       if (resetBtn) {
