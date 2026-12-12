@@ -88,6 +88,11 @@
     Outerwear: ['TC-04']
   };
 
+  const newArrivalsStyles = {
+    Abayas: ['NA-01', 'NA-02'],
+    'Two-Piece Sets': ['NA-03', 'NA-04']
+  };
+
   function styleFor(product, collection) {
     if (collection === 'wide-tops') {
       return Object.entries(wideTopStyles).find(([, ids]) => ids.includes(product.id))?.[0] || '';
@@ -97,6 +102,9 @@
     }
     if (collection === 'timeless') {
       return Object.entries(timelessStyles).find(([, ids]) => ids.includes(product.id))?.[0] || '';
+    }
+    if (collection === 'new-arrivals') {
+      return Object.entries(newArrivalsStyles).find(([, ids]) => ids.includes(product.id))?.[0] || '';
     }
     return '';
   }
@@ -115,6 +123,9 @@
     if (collection === 'timeless') {
       return sortByOrder(products.filter(product => product.cat === 'Timeless'));
     }
+    if (collection === 'new-arrivals') {
+      return sortByOrder(products.filter(product => product.cat === 'New Arrivals'));
+    }
     return [];
   }
 
@@ -132,7 +143,6 @@
     const firstColor = colorList[0];
     const firstHex = colorHexFor(firstColor);
     const colorImagesJson = escapeHtml(JSON.stringify(product.colorImages || {}));
-
     const colors = colorList
       .map(color => `<option value="${escapeHtml(color)}">${escapeHtml(color)}</option>`).join('');
     const swatches = colorList
@@ -144,7 +154,6 @@
       ? `${product.order} · ${style || product.cat || 'Warda Collection'}`
       : (style || product.cat || 'Warda Collection');
     const price = formatPrice(product.price);
-
     return `<article class="store-card" data-product-card data-default-color="${escapeHtml(firstColor)}" data-default-img="${escapeHtml(product.img)}" data-color-images="${colorImagesJson}" data-style="${escapeHtml(style)}">
       <a class="store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}"><img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy"></a>
       <div class="store-shade-stripe" style="background:${firstHex}" aria-hidden="true"></div>
@@ -190,7 +199,6 @@
       const shadeNote = card.querySelector('.store-shade-note');
       const resetBtn = card.querySelector('.store-shade-reset');
       const swatchBtns = card.querySelectorAll('.store-swatch-btn');
-
       const updateShade = chosen => {
         const hex = colorHexFor(chosen);
         const isDefault = chosen === defaultColor;
@@ -215,7 +223,6 @@
           btn.setAttribute('aria-pressed', String(btn.dataset.swatch === chosen));
         });
       };
-
       swatchBtns.forEach(btn => {
         btn.addEventListener('click', () => updateShade(btn.dataset.swatch));
       });
@@ -292,7 +299,6 @@
     const filters = section.querySelector('[data-collection-filters]');
     const count = section.querySelector('[data-results-count]');
     if (!container) return;
-
     const items = productsForCollection(products, collection);
     if (!items.length) {
       container.innerHTML = '<p class="collection-empty">No products are currently listed in this collection. Please check back soon.</p>';
@@ -300,16 +306,15 @@
       if (count) count.textContent = '0 designs';
       return;
     }
-
     const possibleStyles = collection === 'wide-tops'
       ? Object.keys(wideTopStyles)
       : collection === 'longer-styles'
         ? Object.keys(longerStylesMap)
-        : Object.keys(timelessStyles);
-
+        : collection === 'new-arrivals'
+          ? Object.keys(newArrivalsStyles)
+          : Object.keys(timelessStyles);
     const styles = ['All styles', ...possibleStyles.filter(style => items.some(product => styleFor(product, collection) === style))];
     let selected = 'All styles';
-
     if (filters) {
       filters.innerHTML = styles.map((style, index) => `<button type="button" class="collection-filter" data-style-filter="${escapeHtml(style)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${escapeHtml(style)}</button>`).join('');
       filters.querySelectorAll('[data-style-filter]').forEach(button => button.addEventListener('click', () => {
@@ -318,7 +323,6 @@
         draw();
       }));
     }
-
     function draw() {
       const visible = selected === 'All styles' ? items : items.filter(product => styleFor(product, collection) === selected);
       container.innerHTML = visible.length
@@ -329,7 +333,6 @@
       wireColorPreviews(container);
       wireAddToBag(container, visible);
     }
-
     draw();
   }
 
