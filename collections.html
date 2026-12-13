@@ -1,3 +1,94 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Collections | Warda Collection</title><meta name="description" content="Browse Warda Collection's Long Abaya Collection, Timeless Collection and Wide Tops Collection."><link rel="canonical" href="https://wardacollection.com/collections.html"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="storefront.css?v=6"><link rel="stylesheet" href="home-collections.css?v=4"><link rel="stylesheet" href="mobile-responsive.css?v=1"><link rel="stylesheet" href="bag.css?v=1"></head>
-<body><header data-site-header></header><main><section class="pagehero"><span class="eyebrow">Browse Warda</span><h1>Three distinct collections</h1><p class="intro">Start with graceful long silhouettes, explore timeless wardrobe favourites, then discover expressive wide tops.</p></section><section class="home-collections" aria-label="Warda collections"><div class="collection-grid"><a class="collection-feature collection-feature--long" href="longer-styles.html"><img src="abaya-01.jpg" alt="Long, graceful modest silhouettes" style="object-fit:contain;object-position:top center;background:#EFE9E0;"><span class="collection-feature-shade" aria-hidden="true"></span><span class="collection-feature-copy"><span class="collection-number">01 / GRACEFUL</span><strong>Long Abaya Collection</strong><span>Long, elegant silhouettes for everyday and occasion.</span><span class="collection-cta">Explore long abayas <span aria-hidden="true">↗</span></span></span></a><a class="collection-feature collection-feature--timeless" href="timeless.html"><img src="timeless-01.jpg" alt="A considered palette of timeless wardrobe colours" style="object-fit:contain;object-position:top center;background:#EFE9E0;"><span class="collection-feature-shade" aria-hidden="true"></span><span class="collection-feature-copy"><span class="collection-number">02 / TIMELESS</span><strong>Timeless Collection</strong><span>Versatile favourites to wear and return to.</span><span class="collection-cta">Explore timeless styles <span aria-hidden="true">↗</span></span></span></a><a class="collection-feature collection-feature--wide" href="wide-tops.html"><img src="mayfair-coord.jpg" alt="Printed wide-top designs" style="object-fit:contain;object-position:top center;background:#EFE9E0;"><span class="collection-feature-shade" aria-hidden="true"></span><span class="collection-feature-copy"><span class="collection-number">03 / EXPRESSIVE</span><strong>Wide Tops Collection</strong><span>Easy, flowing shapes with a little more colour.</span><span class="collection-cta">Explore wide tops <span aria-hidden="true">↗</span></span></span></a></div></section></main><footer data-site-footer></footer><div id="bagRoot"></div><script src="app.js?v=9"></script><script src="bag.js?v=1"></script></body></html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Collections | Warda Collection</title>
+  <meta name="description" content="Browse Warda Collection's Long Abaya Collection, Timeless Collection, Wide Tops Collection, and New Arrivals.">
+  <link rel="canonical" href="https://wardacollection.com/collections.html">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="storefront.css?v=16">
+  <link rel="stylesheet" href="mobile-responsive.css?v=1">
+  <link rel="stylesheet" href="bag.css?v=1">
+  <style>
+    .wc-collections-wrap{width:min(1240px,92%);margin:0 auto 4.5rem}
+    .wc-collections-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem}
+    .wc-col-card{display:flex;flex-direction:column;background:#FAF6F0;border:1px solid #ded5c9;overflow:hidden;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+    .wc-col-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(31,27,24,.09)}
+    .wc-col-media{aspect-ratio:3/4;background:#eee9df;overflow:hidden}
+    .wc-col-media img{width:100%;height:100%;display:block;object-fit:cover;object-position:top center}
+    .wc-col-body{padding:1.35rem 1.4rem 1.5rem;display:flex;flex:1;flex-direction:column;gap:.55rem}
+    .wc-col-num{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#9a8156}
+    .wc-col-title{margin:0;font:400 clamp(1.5rem,2.4vw,2rem)/1.15 Georgia,'Times New Roman',serif;color:#1f1b18}
+    .wc-col-desc{margin:0;color:#6b6257;font-size:.94rem;line-height:1.55}
+    .wc-col-cta{margin-top:auto;padding-top:.75rem;display:inline-flex;align-items:center;gap:.45rem;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1f1b18;text-decoration:none;border-bottom:1px solid #9a8156;align-self:flex-start;padding-bottom:.25rem}
+    @media(max-width:720px){.wc-collections-grid{grid-template-columns:1fr;gap:1.35rem}}
+  </style>
+</head>
+<body>
+  <header data-site-header></header>
+  <main>
+    <section class="pagehero">
+      <span class="eyebrow">Browse Warda</span>
+      <h1>Four distinct collections</h1>
+      <p class="intro">Start with graceful long abayas, explore timeless capsule favourites, discover expressive wide tops, and shop our newest runway silhouettes.</p>
+    </section>
+
+    <section class="wc-collections-wrap" aria-label="Warda collections">
+      <div class="wc-collections-grid">
+        <article class="wc-col-card" onclick="window.location.href='longer-styles.html'">
+          <div class="wc-col-media">
+            <img src="abaya-01-sand.jpg" alt="01 Long Abaya Collection — Sand Maxi Abaya Dress" loading="lazy">
+          </div>
+          <div class="wc-col-body">
+            <span class="wc-col-num">01 / GRACEFUL</span>
+            <h2 class="wc-col-title">Long Abaya Collection</h2>
+            <p class="wc-col-desc">Long, elegant silhouettes for everyday and occasion.</p>
+            <a class="wc-col-cta" href="longer-styles.html">Explore long abayas <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+
+        <article class="wc-col-card" onclick="window.location.href='timeless.html'">
+          <div class="wc-col-media">
+            <img src="timeless-02-stone.jpg" alt="02 Timeless Collection — Stone Open Abaya" loading="lazy">
+          </div>
+          <div class="wc-col-body">
+            <span class="wc-col-num">02 / TIMELESS</span>
+            <h2 class="wc-col-title">Timeless Collection</h2>
+            <p class="wc-col-desc">Versatile favourites in rich neutrals and ribbed knits to wear and return to.</p>
+            <a class="wc-col-cta" href="timeless.html">Explore timeless styles <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+
+        <article class="wc-col-card" onclick="window.location.href='wide-tops.html'">
+          <div class="wc-col-media">
+            <img src="rose-garden.jpg" alt="03 Wide Tops Collection — Rose Garden Wide Top" loading="lazy">
+          </div>
+          <div class="wc-col-body">
+            <span class="wc-col-num">03 / EXPRESSIVE</span>
+            <h2 class="wc-col-title">Wide Tops Collection</h2>
+            <p class="wc-col-desc">All 17 flowing botanical designs with effortless coverage and colour.</p>
+            <a class="wc-col-cta" href="wide-tops.html">Explore wide tops <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+
+        <article class="wc-col-card" onclick="window.location.href='new-arrivals.html'">
+          <div class="wc-col-media">
+            <img src="Wards_Ivory_Empress_1.jpg" alt="04 New Arrivals — Ivory Empress" loading="lazy">
+          </div>
+          <div class="wc-col-body">
+            <span class="wc-col-num">04 / NEW SEASON</span>
+            <h2 class="wc-col-title">New Arrivals</h2>
+            <p class="wc-col-desc">Six newly launched embroidered runway and couture two-piece abayas.</p>
+            <a class="wc-col-cta" href="new-arrivals.html">Explore new arrivals <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer data-site-footer></footer>
+  <div id="bagRoot"></div>
+  <script src="app.js?v=9"></script>
+  <script src="bag.js?v=1"></script>
+</body>
+</html>
