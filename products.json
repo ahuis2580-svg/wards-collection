@@ -45,33 +45,40 @@
   {
     "id": "NA-02",
     "order": "02",
-    "name": "02 · Wards Signature Grace",
+    "name": "02 · Wards Royal Taupe",
     "cat": "New Arrivals",
     "layout": "editorial",
-    "subtitle": "EMBROIDERED CAMEL ABAYA",
-    "img": "Wards_Signature_Grace_1.jpg",
+    "subtitle": "EMBROIDERED TAUPE ABAYA",
+    "img": "Front.webp",
+    "heroVideo": "Royal_Taupe_Runway_With_Music.mp4",
     "views": [
       {
-        "label": "FULL LOOK",
-        "src": "Wards_Signature_Grace_1.jpg",
-        "pos": "center 10%",
-        "scale": 1
+        "label": "FRONT VIEW",
+        "src": "Front.webp"
       },
       {
-        "label": "EMBROIDERY",
-        "src": "Wards_Signature_Grace_1.jpg",
-        "pos": "42% 52%",
-        "scale": 2.15
+        "label": "BACK VIEW",
+        "src": "Back.png"
+      }
+    ],
+    "extraViews": [
+      {
+        "label": "SIDE VIEW",
+        "src": "Side.png"
+      },
+      {
+        "label": "RUNWAY",
+        "src": "Wards_Signature_Grace_1.jpg"
       }
     ],
     "highlights": [
-      "Camel outer abaya & inner dress",
-      "Gold botanical sleeve embroidery",
-      "Fluid modest full-length drape"
+      "Warm taupe outer abaya & satin inner",
+      "Floral metallic-gold sleeve & hem trim",
+      "Belted modest waist & full-length drape"
     ],
-    "price": 92,
+    "price": 96,
     "colors": [
-      "Camel"
+      "Royal Taupe"
     ],
     "sizes": [
       "XS",
@@ -80,21 +87,117 @@
       "L",
       "XL"
     ],
-    "desc": "Timeless camel embroidered abaya tailored for graceful movement and refined minimalism.",
+    "desc": "Warm royal taupe embroidered abaya layered over an ivory satin inner dress for effortless grace.",
     "colorImages": {
-      "Camel": "Wards_Signature_Grace_1.jpg"
-    },
-    "fabricDetail": {
-      "label": "GOLD TRIM",
-      "src": "Wards_Signature_Grace_1.jpg",
-      "pos": "56% 74%",
-      "scale": 2.25
+      "Royal Taupe": "Front.webp"
     }
   },
   {
     "id": "NA-03",
     "order": "03",
-    "name": "03 · Black & Cream 2-Piece Abaya",
+    "name": "03 · Wards Chelsea Luxe",
+    "cat": "New Arrivals",
+    "layout": "editorial",
+    "subtitle": "CHAMPAGNE RUNWAY EDITION",
+    "img": "chelsea-luxe-runway.gif",
+    "views": [
+      {
+        "label": "FRONT VIEW",
+        "src": "chelsea-luxe-front.png"
+      },
+      {
+        "label": "BACK VIEW",
+        "src": "chelsea-luxe-back.png"
+      }
+    ],
+    "extraViews": [
+      {
+        "label": "SIDE DRAPE",
+        "src": "chelsea-luxe-side.png"
+      },
+      {
+        "label": "GOLD DETAIL",
+        "src": "chelsea-luxe-back.png",
+        "pos": "50% 42%",
+        "scale": 1.9
+      }
+    ],
+    "highlights": [
+      "Soft champagne open abaya & dress",
+      "Tonal gold floral back & cuff embroidery",
+      "Flowing occasion runway silhouette"
+    ],
+    "price": 98,
+    "colors": [
+      "Champagne"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "desc": "Luminous champagne luxury abaya with delicate rose-gold floral embroidery along the sleeves and back.",
+    "colorImages": {
+      "Champagne": "chelsea-luxe-front.png"
+    }
+  },
+  {
+    "id": "NA-04",
+    "order": "04",
+    "name": "04 · Wards Signature Grace",
+    "cat": "New Arrivals",
+    "layout": "editorial",
+    "subtitle": "DUSKY MAUVE EDITION",
+    "img": "signature-grace-runway.gif",
+    "views": [
+      {
+        "label": "FRONT VIEW",
+        "src": "signature-grace-front.png"
+      },
+      {
+        "label": "BACK VIEW",
+        "src": "signature-grace-back.png"
+      }
+    ],
+    "extraViews": [
+      {
+        "label": "SIDE VIEW",
+        "src": "signature-grace-side.png"
+      },
+      {
+        "label": "BACK MOTIF",
+        "src": "signature-grace-back.png",
+        "pos": "48% 30%",
+        "scale": 2.0
+      }
+    ],
+    "highlights": [
+      "Dusky mauve embroidered abaya & dress",
+      "Statement floral crest across upper back",
+      "Tailored wide cuffs with contrast border"
+    ],
+    "price": 94,
+    "colors": [
+      "Dusky Mauve"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "desc": "Refined dusky mauve two-piece runway silhouette finished with delicate silver-gold floral embroidery.",
+    "colorImages": {
+      "Dusky Mauve": "signature-grace-front.png"
+    }
+  },
+  {
+    "id": "NA-05",
+    "order": "05",
+    "name": "05 · Black & Cream 2-Piece Abaya",
     "cat": "New Arrivals",
     "layout": "editorial",
     "subtitle": "CONTRAST 2-PIECE SET",
@@ -102,25 +205,39 @@
     "views": [
       {
         "label": "FULL LOOK",
-        "src": "Black%20and%20creamy%202%20pieces%20Abaya.gif",
-        "pos": "center 8%",
+        "src": "Full_size_campaign.png",
+        "pos": "center top",
         "scale": 1
       },
       {
         "label": "GOLD TRIM",
-        "src": "Black%20and%20creamy%202%20pieces%20Abaya.gif",
-        "pos": "50% 38%",
+        "src": "Full_size_campaign.png",
+        "pos": "48% 34%",
         "scale": 2.05
       }
     ],
+    "extraViews": [
+      {
+        "label": "SATIN INNER",
+        "src": "Full_size_campaign.png",
+        "pos": "48% 68%",
+        "scale": 1.95
+      },
+      {
+        "label": "CUFF DETAIL",
+        "src": "Full_size_campaign.png",
+        "pos": "33% 40%",
+        "scale": 2.2
+      }
+    ],
     "highlights": [
-      "Black abaya & cream satin inner",
-      "Gold botanical cuff embroidery",
-      "Fluid evening 2-piece drape"
+      "Black abaya & cream satin inner dress",
+      "Gold botanical cuff & border embroidery",
+      "Fluid evening 2-piece silhouette"
     ],
     "price": 98,
     "colors": [
-      "Black"
+      "Black & Cream"
     ],
     "sizes": [
       "XS",
@@ -129,15 +246,60 @@
       "L",
       "XL"
     ],
-    "desc": "Coordinated black and cream embroidered two-piece ensemble offering layered coverage and fluid movement.",
+    "desc": "Coordinated black and cream embroidered two-piece ensemble pairing contrast satin drape with gold florals.",
     "colorImages": {
-      "Black": "Black%20and%20creamy%202%20pieces%20Abaya.gif"
-    },
-    "fabricDetail": {
-      "label": "2-PIECE DRAPE",
-      "src": "Black%20and%20creamy%202%20pieces%20Abaya.gif",
-      "pos": "52% 72%",
-      "scale": 2.0
+      "Black & Cream": "Full_size_campaign.png"
+    }
+  },
+  {
+    "id": "NA-06",
+    "order": "06",
+    "name": "06 · Wards Midnight Royale",
+    "cat": "New Arrivals",
+    "layout": "editorial",
+    "subtitle": "BLACK & GOLD COUTURE ABAYA",
+    "img": "Front_lookbook.png",
+    "views": [
+      {
+        "label": "FRONT VIEW",
+        "src": "Front_lookbook.png"
+      },
+      {
+        "label": "BACK VIEW",
+        "src": "Back_lookbook.png"
+      }
+    ],
+    "extraViews": [
+      {
+        "label": "SIDE VIEW",
+        "src": "Side_lookbook.png"
+      },
+      {
+        "label": "GOLD DETAIL",
+        "src": "Back_lookbook.png",
+        "pos": "50% 62%",
+        "scale": 1.85
+      }
+    ],
+    "highlights": [
+      "Jet black open abaya & matching dress",
+      "Rich gold botanical back & sleeve artwork",
+      "Regal evening & occasion silhouette"
+    ],
+    "price": 102,
+    "colors": [
+      "Midnight Black"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "desc": "Dramatic midnight black couture abaya adorned with ornate gold botanical embroidery from sleeve to hem.",
+    "colorImages": {
+      "Midnight Black": "Front_lookbook.png"
     }
   },
   {
