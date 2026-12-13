@@ -528,7 +528,9 @@ function buildShell() {
               <a href="${SITE_BASE}wide-tops.html">Wide Tops</a>
             </div>
           </div>
-          <a class="wc-drawer-link" href="${SITE_BASE}collections.html">Collections</a>
+          <a class="wc-drawer-link" href="${SITE_BASE}collections.html">Collections</a> 
+          <a class="wc-drawer-link" href="${SITE_BASE}winter-collection.html">Winter Collection</a>
+<a class="wc-drawer-link" href="${SITE_BASE}scarves-sets.html">Scarves &amp; Sets</a>
           <a class="wc-drawer-link" href="${SITE_BASE}lookbook.html">Lookbook</a>
           <a class="wc-drawer-link" href="${SITE_BASE}size-guide.html">Size Guide</a>
           <a class="wc-drawer-link" href="${SITE_BASE}faq.html">FAQ</a>
