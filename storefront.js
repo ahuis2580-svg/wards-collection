@@ -6,15 +6,18 @@
   const COLOR_HEX = {
     Aqua: '#7da8ae',
     Black: '#1b1b1b',
+    'Black & Cream': '#1f1b18',
     'Black & Gold': '#161616',
     Blue: '#3b6487',
     Blush: '#dfb6bd',
     Burgundy: '#521c26',
     Camel: '#b49474',
+    Champagne: '#e6d8c5',
     Charcoal: '#3f4246',
     Chocolate: '#4a3328',
     Cream: '#dccab4',
     'Dusty Blue': '#7490a7',
+    'Dusky Mauve': '#7a6063',
     'Dusty Pink': '#c29596',
     Espresso: '#4b3a2e',
     Grey: '#9a9b99',
@@ -23,6 +26,7 @@
     'Light Grey': '#aeafad',
     Lilac: '#b99fc0',
     Mauve: '#8f606d',
+    'Midnight Black': '#141414',
     'Midnight Navy': '#182538',
     Mocha: '#6c5344',
     Mustard: '#b97e24',
@@ -33,6 +37,7 @@
     Plum: '#542334',
     Rose: '#c66a7b',
     Rosewood: '#9e6e6c',
+    'Royal Taupe': '#8e7562',
     Sage: '#8fa08b',
     Sand: '#d8c9b5',
     'Slate Blue': '#60738a',
@@ -102,13 +107,18 @@
         display: block !important;
         background: #ede6db !important;
       }
-      main .collection-browser .store-card.has-editorial .store-card-image img {
+      main .collection-browser .store-card.has-editorial .store-card-image img,
+      main .collection-browser .store-card.has-editorial .store-card-image video {
         width: 100% !important;
         height: 100% !important;
         max-height: none !important;
         object-fit: cover !important;
         object-position: center top !important;
         display: block !important;
+        transition: transform 0.28s ease;
+      }
+      main .collection-browser .store-card.has-editorial .store-card-image [hidden] {
+        display: none !important;
       }
       .store-ed-board {
         background: #f5efe6;
@@ -242,9 +252,17 @@
         text-align: center;
         border-bottom: 1px solid #e5ddd1;
       }
-      .store-ed-viewbtn img {
+      .store-ed-viewwrap {
         width: 100%;
         aspect-ratio: 3 / 4;
+        overflow: hidden;
+        position: relative;
+        background: #ede6db;
+        display: block;
+      }
+      .store-ed-viewwrap img {
+        width: 100%;
+        height: 100%;
         object-fit: cover;
         object-position: center top;
         display: block;
@@ -290,14 +308,23 @@
       .store-ed-colbtn.is-active {
         border: 2px solid #9a8156;
       }
-      .store-ed-colbtn img {
+      .store-ed-colimg {
         width: 100%;
         aspect-ratio: 2 / 3;
+        overflow: hidden;
+        position: relative;
+        background: #ede6db;
+        display: block;
+      }
+      .store-ed-colimg img {
+        width: 100%;
+        height: 100%;
         object-fit: cover;
         object-position: center top;
         display: block;
       }
-      .store-ed-colbtn span {
+      .store-ed-colbtn span.store-ed-colcap,
+      .store-ed-anglebtn span.store-ed-colcap {
         font-family: Arial, sans-serif;
         font-size: 7px;
         letter-spacing: 0.06em;
@@ -306,6 +333,23 @@
         padding: 3px 2px;
         text-align: center;
         background: #f5efe6;
+      }
+      .store-ed-anglebtn {
+        flex: 1 1 0;
+        max-width: 78px;
+        padding: 0;
+        border: 1px solid #dfd5c7;
+        background: #fff;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .store-ed-anglebtn.is-active {
+        border: 2px solid #9a8156;
+      }
+      .store-ed-nowrap {
+        white-space: nowrap;
       }
       .store-ed-infobox {
         padding: 8px;
@@ -395,8 +439,11 @@
 
   const newArrivalsStyles = {
     'Ivory Empress': ['NA-01'],
-    'Signature Grace': ['NA-02'],
-    '2-Piece Sets': ['NA-03']
+    'Royal Taupe': ['NA-02'],
+    'Chelsea Luxe': ['NA-03'],
+    'Signature Grace': ['NA-04'],
+    '2-Piece Sets': ['NA-05'],
+    'Midnight Royale': ['NA-06']
   };
 
   function styleFor(product, collection) {
@@ -470,15 +517,36 @@
         }).join('')}</div>`
       : '';
     const renderBoard = product.layout === 'editorial';
-    const highlights = Array.isArray(product.highlights) ? product.highlights : [];
+    const highlights = Array.isArray(product.highlights) && product.highlights.length
+      ? product.highlights
+      : ['Maxi modest length', 'Intricate gold-tone embroidery', 'Fluid luxury drape'];
     const viewsList = Array.isArray(product.views) ? product.views.slice(0, 2) : [];
+    const extraViews = Array.isArray(product.extraViews) ? product.extraViews.slice(0, 2) : [];
     const mainIsGif = /\.gif$/i.test(product.img || '');
+    const heroVideo = product.heroVideo || '';
+    const boardTitleHtml = escapeHtml(product.name.replace(/^\d+\s*·\s*/, ''))
+      .replace(/2-Piece/gi, '<span class="store-ed-nowrap">2&#8209;Piece</span>');
+    const showAnglePair = colorList.length === 1 && extraViews.length > 0;
+    const imgCropStyle = (item) => {
+      if (!item) return '';
+      const pos = item.pos ? `object-position:${escapeHtml(item.pos)};` : '';
+      const scaleNum = Number(item.scale || 1);
+      const scaleCss = scaleNum > 1
+        ? `transform-origin:${escapeHtml(item.pos || 'center center')};transform:scale(${scaleNum});`
+        : '';
+      return pos || scaleCss ? ` style="${pos}${scaleCss}"` : '';
+    };
+    const heroMediaHtml = heroVideo
+      ? `<video class="store-ed-video" autoplay loop muted playsinline poster="/${escapeHtml(product.img)}"><source src="/${escapeHtml(heroVideo)}" type="video/mp4"></video>
+         <img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy" hidden>
+         <span class="store-thumb-gif">RUNWAY</span>`
+      : `<img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy">
+         ${mainIsGif ? '<span class="store-thumb-gif">GIF</span>' : ''}`;
     const boardHtml = renderBoard
       ? `<div class="store-ed-board">
           <div class="store-ed-top">
             <a class="store-ed-hero store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}">
-              <img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy">
-              ${mainIsGif ? '<span class="store-thumb-gif">GIF</span>' : ''}
+              ${heroMediaHtml}
             </a>
             <div class="store-ed-right">
               <div class="store-ed-brandcol">
@@ -487,43 +555,51 @@
                   <div class="store-ed-brandname">Wards Collection</div>
                 </div>
                 <div>
-                  <h4 class="store-ed-title">${escapeHtml(product.name.replace(/^\d+\s*·\s*/, ''))}</h4>
+                  <h4 class="store-ed-title">${boardTitleHtml}</h4>
                   <div class="store-ed-divider"></div>
                   <div class="store-ed-sub">${escapeHtml(product.subtitle || 'Elegance in every detail')}</div>
                 </div>
                 <p class="store-ed-copy">${escapeHtml(product.desc || '')}</p>
-                ${highlights.length && !viewsList.length ? `<div class="store-ed-points">${highlights.slice(0, 3).map(h => `<span>• ${escapeHtml(h)}</span>`).join('')}</div>` : ''}
                 <div class="store-ed-uk">Designed in the UK</div>
               </div>
               ${viewsList.length ? `<div class="store-ed-views">
-                ${viewsList.map((v) => `
-                  <button type="button" class="store-ed-viewbtn" data-thumb-src="${escapeHtml(v.src)}" aria-label="View ${escapeHtml(v.label)}">
+                ${viewsList.map((v, idx) => {
+                  const hasCrop = Number(v.scale || 1) > 1 || Boolean(v.pos);
+                  const isInitiallyActive = idx === 0 && hasCrop && !viewsList.some(item => item.src !== viewsList[0].src);
+                  return `
+                  <button type="button" class="store-ed-viewbtn${isInitiallyActive ? ' is-active' : ''}" data-thumb-src="${escapeHtml(v.src)}"${v.pos ? ` data-view-pos="${escapeHtml(v.pos)}"` : ''}${v.scale ? ` data-view-scale="${escapeHtml(v.scale)}"` : ''} aria-label="View ${escapeHtml(v.label)}">
                     <span class="store-ed-viewcap">${escapeHtml(v.label)}</span>
-                    <img src="/${escapeHtml(v.src)}" alt="" loading="lazy">
-                    ${v.gif ? '<span class="store-thumb-gif">GIF</span>' : ''}
-                  </button>`).join('')}
+                    <span class="store-ed-viewwrap">
+                      <img src="/${escapeHtml(v.src)}" alt="" loading="lazy"${imgCropStyle(v)}>
+                      ${v.gif ? '<span class="store-thumb-gif">GIF</span>' : ''}
+                    </span>
+                  </button>`;
+                }).join('')}
               </div>` : ''}
             </div>
           </div>
           <div class="store-ed-bottom">
             <div class="store-ed-colbox">
-              <div class="store-ed-boxhead">Colour Options</div>
+              <div class="store-ed-boxhead">${showAnglePair ? 'Colour &amp; Views' : 'Colour Options'}</div>
               <div class="store-ed-colgrid">
                 ${colorList.slice(0, 3).map((c, idx) => {
                   const cImg = (product.colorImages && product.colorImages[c]) || product.img;
                   return `<button type="button" class="store-ed-colbtn${idx === 0 ? ' is-active' : ''}" data-swatch="${escapeHtml(c)}" aria-label="Select ${escapeHtml(c)}">
-                    <img src="/${escapeHtml(cImg)}" alt="${escapeHtml(c)}" loading="lazy">
-                    <span>${escapeHtml(c)}</span>
+                    <span class="store-ed-colimg"><img src="/${escapeHtml(cImg)}" alt="${escapeHtml(c)}" loading="lazy"></span>
+                    <span class="store-ed-colcap">${escapeHtml(c)}</span>
                   </button>`;
                 }).join('')}
+                ${showAnglePair ? extraViews.map(ev => `
+                  <button type="button" class="store-ed-anglebtn" data-thumb-src="${escapeHtml(ev.src)}"${ev.pos ? ` data-view-pos="${escapeHtml(ev.pos)}"` : ''}${ev.scale ? ` data-view-scale="${escapeHtml(ev.scale)}"` : ''} aria-label="View ${escapeHtml(ev.label)}">
+                    <span class="store-ed-colimg"><img src="/${escapeHtml(ev.src)}" alt="${escapeHtml(ev.label)}" loading="lazy"${imgCropStyle(ev)}></span>
+                    <span class="store-ed-colcap">${escapeHtml(ev.label)}</span>
+                  </button>`).join('') : ''}
               </div>
             </div>
             <div class="store-ed-infobox">
               <div class="store-ed-boxhead">Product Information</div>
               <ul class="store-ed-infolist">
-                <li>Maxi modest length</li>
-                <li>Intricate gold-tone embroidery</li>
-                <li>Fluid luxury drape</li>
+                ${highlights.slice(0, 3).map(h => `<li>${escapeHtml(h)}</li>`).join('')}
               </ul>
               <div class="store-ed-sizehead">Size Guide (CM)</div>
               <table class="store-ed-sizetable">
@@ -577,6 +653,7 @@
         colorImages = {};
       }
       const cardImg = card.querySelector('.store-card-image img');
+      const cardVideo = card.querySelector('.store-card-image video');
       const select = card.querySelector('select[data-color]');
       const stripe = card.querySelector('.store-shade-stripe');
       const swatchBox = card.querySelector('.store-shade-swatch');
@@ -584,7 +661,29 @@
       const shadeNote = card.querySelector('.store-shade-note');
       const resetBtn = card.querySelector('.store-shade-reset');
       const swatchBtns = card.querySelectorAll('.store-swatch-btn, .store-ed-colbtn');
+      const thumbBtns = card.querySelectorAll('.store-thumb-btn, .store-ed-viewbtn, .store-ed-anglebtn');
+      const showStillHero = () => {
+        if (cardVideo) {
+          cardVideo.hidden = true;
+          cardVideo.pause?.();
+        }
+        if (cardImg) cardImg.hidden = false;
+      };
+      const showVideoHeroIfPresent = () => {
+        if (!cardVideo) return;
+        cardVideo.hidden = false;
+        cardVideo.play?.().catch(() => {});
+        if (cardImg) cardImg.hidden = true;
+      };
+      const resetHeroCrop = () => {
+        if (!cardImg) return;
+        cardImg.style.transform = '';
+        cardImg.style.transformOrigin = '';
+        cardImg.style.objectPosition = '';
+      };
       const updateShade = chosen => {
+        resetHeroCrop();
+        showStillHero();
         const hex = colorHexFor(chosen);
         const isDefault = chosen === defaultColor;
         const matchedImg = colorImages[chosen] || '';
@@ -593,9 +692,14 @@
         if (cardImg && cardImg.getAttribute('src') !== nextSrc) {
           cardImg.src = nextSrc;
         }
-        card.querySelectorAll('.store-thumb-btn, .store-ed-viewbtn').forEach(tb => {
-          const tbClean = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
-          tb.classList.toggle('is-active', tbClean === nextSrc);
+        const zoomViews = Array.from(card.querySelectorAll('.store-ed-viewbtn')).filter(tb => tb.dataset.viewScale || tb.dataset.viewPos);
+        thumbBtns.forEach(tb => {
+          if (zoomViews.length && (tb.dataset.viewScale || tb.dataset.viewPos)) {
+            tb.classList.toggle('is-active', tb === zoomViews[0]);
+          } else {
+            const tbClean = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
+            tb.classList.toggle('is-active', tbClean === nextSrc && !tb.dataset.viewScale);
+          }
         });
         if (select && select.value !== chosen) select.value = chosen;
         if (stripe) stripe.style.backgroundColor = hex;
@@ -606,7 +710,7 @@
             ? 'Color shown in photo'
             : `Shade preview · Photo shows ${defaultColor}`;
         }
-        if (resetBtn) resetBtn.hidden = isDefault;
+        if (resetBtn) resetBtn.hidden = isDefault && !cardVideo;
         swatchBtns.forEach(btn => {
           btn.setAttribute('aria-pressed', String(btn.dataset.swatch === chosen));
           btn.classList.toggle('is-active', btn.dataset.swatch === chosen);
@@ -618,30 +722,62 @@
       if (select) {
         select.addEventListener('change', () => updateShade(select.value));
       }
-      const thumbBtns = card.querySelectorAll('.store-thumb-btn, .store-ed-viewbtn');
-      const syncActiveThumb = (srcPath) => {
+      const syncActiveThumb = (clickedBtn, srcPath) => {
         const clean = '/' + String(srcPath || '').replace(/^\/+/, '');
         thumbBtns.forEach(tb => {
-          const tbClean = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
-          tb.classList.toggle('is-active', tbClean === clean);
+          if (tb.dataset.viewScale || tb.dataset.viewPos) {
+            tb.classList.toggle('is-active', tb === clickedBtn);
+          } else {
+            const tbClean = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
+            tb.classList.toggle('is-active', tbClean === clean && !tb.dataset.viewScale);
+          }
         });
       };
       thumbBtns.forEach(tb => {
         tb.addEventListener('click', () => {
           const nextSrc = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
+          const viewScale = Number(tb.dataset.viewScale || 0);
+          const viewPos = tb.dataset.viewPos || '';
+          showStillHero();
+          if (viewScale > 0 || viewPos) {
+            if (cardImg && cardImg.getAttribute('src') !== nextSrc) cardImg.src = nextSrc;
+            if (cardImg) {
+              cardImg.style.objectPosition = viewPos || 'center top';
+              cardImg.style.transformOrigin = viewPos || 'center center';
+              cardImg.style.transform = viewScale > 1 ? `scale(${viewScale})` : '';
+            }
+            thumbBtns.forEach(btn => btn.classList.toggle('is-active', btn === tb));
+            if (resetBtn) resetBtn.hidden = false;
+            return;
+          }
+          resetHeroCrop();
           const matched = Object.entries(colorImages).find(([, img]) => ('/' + String(img).replace(/^\/+/, '')) === nextSrc);
-          if (matched) {
+          if (matched && !tb.classList.contains('store-ed-anglebtn')) {
             updateShade(matched[0]);
+            if (resetBtn && cardVideo) resetBtn.hidden = false;
           } else {
             if (cardImg) cardImg.src = nextSrc;
-            syncActiveThumb(nextSrc);
+            syncActiveThumb(tb, nextSrc);
+            if (resetBtn) resetBtn.hidden = false;
           }
         });
       });
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
+          resetHeroCrop();
           updateShade(defaultColor);
-          if (cardImg) cardImg.src = '/' + defaultImg.replace(/^\/+/, '');
+          if (cardVideo) {
+            showVideoHeroIfPresent();
+          } else if (cardImg) {
+            cardImg.src = '/' + defaultImg.replace(/^\/+/, '');
+          }
+          const firstZoomThumb = Array.from(thumbBtns).find(tb => tb.dataset.viewScale || tb.dataset.viewPos);
+          if (firstZoomThumb) {
+            thumbBtns.forEach(btn => btn.classList.toggle('is-active', btn === firstZoomThumb));
+          } else {
+            thumbBtns.forEach(btn => btn.classList.remove('is-active'));
+          }
+          resetBtn.hidden = true;
         });
       }
     });
