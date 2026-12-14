@@ -1,185 +1,1216 @@
- <!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Winter Collection | Warda Collection</title>
-<meta name="description" content="Discover elegant modest winter fashion, luxury coats, hijabs, coordinated handbags and winter boots from Warda Collection.">
-<link rel="canonical" href="https://wardacollection.com/winter-collection.html">
-
-<style>
-* {box-sizing:border-box;}
-body {
-  margin:0;
-  background:#faf6ef;
-  color:#392b23;
-  font-family:Georgia,serif;
-}
-header {
-  text-align:center;
-  padding:25px;
-  background:#fffdf8;
-}
-nav a {
-  color:#80602e;
-  text-decoration:none;
-  margin:10px;
-}
-.hero {
-  text-align:center;
-  padding:55px 20px;
-  background:#eee3d3;
-}
-h1 {
-  font-size:42px;
-  color:#98733c;
-}
-.hero p {
-  max-width:700px;
-  margin:20px auto;
-  line-height:1.8;
-}
-.collection {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:25px;
-  max-width:1200px;
-  margin:auto;
-  padding:30px 20px;
-}
-.product {
-  background:white;
-  border:1px solid #dfcba8;
-  border-radius:12px;
-  overflow:hidden;
-  max-width:420px;
-}
-.product img {
-  width:100%;
-  display:block;
-}
-.details {
-  padding:22px;
-}
-label {
-  display:block;
-  margin-top:15px;
-}
-select {
-  width:100%;
-  padding:12px;
-  margin-top:8px;
-  border:1px solid #cbb58e;
-  background:white;
-}
-button {
-  width:100%;
-  padding:14px;
-  margin-top:18px;
-  background:#98733c;
-  color:white;
-  border:0;
-  border-radius:5px;
-}
-button:disabled {
-  opacity:.65;
-}
-footer {
-  text-align:center;
-  padding:30px;
-  background:#392b23;
-  color:#fff;
-}
-</style>
-</head>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Winter Edit — 10 Complete 5-Piece Sets | Warda Collection</title>
+  <meta name="description" content="Explore The Winter Edit by Warda Collection: 10 curated 5-piece modest winter ensembles with wool-cashmere coats, silk headscarves, matching handbags, winter boots and signature gold brooches.">
+  <link rel="canonical" href="https://wardacollection.com/winter-collection.html">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="storefront.css?v=8">
+  <link rel="stylesheet" href="mobile-responsive.css?v=1">
+  <link rel="stylesheet" href="bag.css?v=2">
+  <link rel="stylesheet" href="ecommerce.css?v=1">
+  <style>
+    :root {
+      --wc-bg: #faf6f0;
+      --wc-cream: #eee8df;
+      --wc-ink: #1f1b18;
+      --wc-muted: #6b6257;
+      --wc-gold: #9a8156;
+      --wc-gold-light: #e6c98f;
+      --wc-oxblood: #5a1e28;
+      --wc-border: #ded5c9;
+    }
+    body {
+      background: var(--wc-bg);
+      color: var(--wc-ink);
+    }
+    .wc-we-hero {
+      background: linear-gradient(135deg, #eee6da 0%, #f7f3ec 55%, #e8dfd2 100%);
+      border-bottom: 1px solid var(--wc-border);
+      padding: 3.2rem 0 2.6rem;
+    }
+    .wc-we-container {
+      width: min(1240px, 92%);
+      margin: 0 auto;
+    }
+    .wc-we-eyebrow {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--wc-gold);
+      margin-bottom: 0.6rem;
+    }
+    .wc-we-h1 {
+      margin: 0;
+      font: 400 clamp(2.1rem, 4.4vw, 3.4rem)/1.08 Georgia, 'Times New Roman', serif;
+      color: var(--wc-ink);
+    }
+    .wc-we-lead {
+      margin: 0.9rem 0 1.35rem;
+      max-width: 62ch;
+      color: var(--wc-muted);
+      font-size: 0.98rem;
+      line-height: 1.68;
+    }
+    .wc-we-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.78rem;
+      color: #4b433b;
+    }
+    .wc-we-pills span {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--wc-border);
+      padding: 0.42rem 0.78rem;
+    }
+    .wc-we-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem 0 1rem;
+      border-bottom: 1px solid var(--wc-border);
+    }
+    .wc-we-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .wc-we-tab {
+      padding: 0.55rem 0.95rem;
+      border: 1px solid var(--wc-border);
+      background: #fff;
+      color: var(--wc-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .wc-we-tab.active {
+      background: var(--wc-ink);
+      color: #f6f2eb;
+      border-color: var(--wc-ink);
+    }
+    .wc-we-jump {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.95rem 0 0.25rem;
+    }
+    .wc-we-jump-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--wc-muted);
+      margin-right: 0.35rem;
+    }
+    .wc-we-jump a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.05rem;
+      height: 2.05rem;
+      border: 1px solid var(--wc-border);
+      background: #fff;
+      color: var(--wc-ink);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .wc-we-jump a:hover {
+      border-color: var(--wc-ink);
+      background: var(--wc-cream);
+    }
+    .wc-we-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.4rem;
+      padding: 1.75rem 0 4rem;
+    }
+    .wc-we-card {
+      background: #fff;
+      border: 1px solid var(--wc-border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      overflow: hidden;
+    }
+    .wc-we-gallery {
+      background: var(--wc-cream);
+      padding: 1.15rem;
+      border-right: 1px solid var(--wc-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .wc-we-stage {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #e6dfd4;
+      overflow: hidden;
+      border: 1px solid #d7cdbf;
+    }
+    .wc-we-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s ease, object-position 0.4s ease, filter 0.3s ease;
+    }
+    .wc-we-watermark {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      pointer-events: none;
+      text-align: center;
+      padding: 0.48rem 0.72rem 0.44rem;
+      background: radial-gradient(circle, rgba(20, 16, 13, 0.58) 0%, rgba(20, 16, 13, 0.25) 70%, rgba(20, 16, 13, 0) 100%);
+      color: var(--wc-gold-light);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+      line-height: 1.1;
+    }
+    .wc-we-watermark .wm-monogram {
+      display: block;
+      font: 600 1.45rem/1 Georgia, 'Times New Roman', serif;
+      letter-spacing: 0.08em;
+    }
+    .wc-we-watermark .wm-brand {
+      display: block;
+      font: 600 0.54rem/1.3 Georgia, 'Times New Roman', serif;
+      letter-spacing: 0.2em;
+      margin-top: 0.18rem;
+      border-bottom: 1px solid rgba(230, 201, 143, 0.65);
+      padding-bottom: 0.2rem;
+    }
+    .wc-we-watermark .wm-tag {
+      display: block;
+      font: italic 400 0.56rem/1.2 Georgia, 'Times New Roman', serif;
+      margin-top: 0.18rem;
+    }
+    .wc-we-watermark--sm {
+      top: 0.32rem;
+      right: 0.32rem;
+      padding: 0.22rem 0.32rem;
+    }
+    .wc-we-watermark--sm .wm-monogram {
+      font-size: 0.78rem;
+    }
+    .wc-we-watermark--sm .wm-brand,
+    .wc-we-watermark--sm .wm-tag {
+      display: none;
+    }
+    .wc-we-badge-tl {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      background: rgba(31, 27, 24, 0.84);
+      color: #f6f2eb;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.62rem;
+    }
+    .wc-we-badge-bl {
+      position: absolute;
+      bottom: 0.85rem;
+      left: 0.85rem;
+      background: rgba(250, 246, 240, 0.92);
+      color: var(--wc-ink);
+      border: 1px solid var(--wc-border);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.32rem 0.62rem;
+    }
+    .wc-we-gifbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wc-we-gifbtn {
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--wc-ink);
+      background: #fff;
+      color: var(--wc-ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .wc-we-gifbtn.active {
+      background: var(--wc-oxblood);
+      border-color: var(--wc-oxblood);
+      color: #fff;
+    }
+    .wc-we-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .wc-we-thumb {
+      position: relative;
+      padding: 0;
+      border: 2px solid transparent;
+      background: #e6dfd4;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .wc-we-thumb.active {
+      border-color: var(--wc-ink);
+    }
+    .wc-we-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .wc-we-thumb-lbl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(31, 27, 24, 0.78);
+      color: #f6f2eb;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.28rem 0;
+      text-align: center;
+    }
+    .wc-we-info {
+      padding: 1.65rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .wc-we-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid var(--wc-border);
+      padding-bottom: 0.9rem;
+    }
+    .wc-we-title {
+      margin: 0.25rem 0 0.3rem;
+      font: 400 clamp(1.4rem, 2.2vw, 1.85rem)/1.18 Georgia, 'Times New Roman', serif;
+      color: var(--wc-ink);
+    }
+    .wc-we-tagline {
+      margin: 0;
+      color: var(--wc-muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .wc-we-price {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .wc-we-price strong {
+      display: block;
+      font-size: 1.38rem;
+      color: var(--wc-ink);
+    }
+    .wc-we-price span {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--wc-gold);
+      font-weight: 700;
+    }
+    .wc-we-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #3f3831;
+    }
+    .wc-we-pieces {
+      background: var(--wc-bg);
+      border: 1px solid var(--wc-border);
+      padding: 0.9rem 1rem;
+    }
+    .wc-we-pieces h3 {
+      margin: 0 0 0.55rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--wc-gold);
+    }
+    .wc-we-pieces ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.36rem;
+      font-size: 0.82rem;
+      color: #3f3831;
+    }
+    .wc-we-pieces li strong {
+      color: var(--wc-ink);
+    }
+    .wc-we-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--wc-muted);
+      margin-bottom: 0.42rem;
+    }
+    .wc-we-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .wc-we-swatch {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 50%;
+      border: 1px solid #b8afa0;
+      cursor: pointer;
+      padding: 0;
+    }
+    .wc-we-swatch.active {
+      outline: 2px solid var(--wc-ink);
+      outline-offset: 2px;
+    }
+    .wc-we-selects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .wc-we-selects select {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.45rem 0.55rem;
+      border: 1px solid #cbbda7;
+      background: #fff;
+      color: var(--wc-ink);
+      font: inherit;
+      font-size: 0.82rem;
+    }
+    .wc-we-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin-top: 0.2rem;
+    }
+    .wc-we-btn-primary {
+      min-height: 46px;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--wc-ink);
+      background: var(--wc-ink);
+      color: #f6f2eb;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .wc-we-btn-primary:hover {
+      background: var(--wc-oxblood);
+      border-color: var(--wc-oxblood);
+    }
+    .wc-we-btn-pay {
+      min-height: 46px;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--wc-gold);
+      background: var(--wc-gold);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .wc-we-btn-pay:hover {
+      background: #7f663e;
+      border-color: #7f663e;
+    }
+    .wc-we-pay-note {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--wc-muted);
+    }
+    .wc-we-fabric {
+      margin: 0;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--wc-border);
+      font-size: 0.76rem;
+      color: var(--wc-muted);
+      line-height: 1.5;
+    }
+    @media (max-width: 920px) {
+      .wc-we-card {
+        grid-template-columns: 1fr;
+      }
+      .wc-we-gallery {
+        border-right: 0;
+        border-bottom: 1px solid var(--wc-border);
+      }
+    }
+    @media (max-width: 600px) {
+      .wc-we-hero {
+        padding: 2.1rem 0 1.8rem;
+      }
+      .wc-we-info {
+        padding: 1.2rem;
+      }
+      .wc-we-selects,
+      .wc-we-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body>
+  <header data-site-header></header>
 
-<header>
-<h2>WARDA COLLECTION</h2>
-<p>Modesty. Refined.</p>
-<nav>
-<a href="/">Home</a>
-<a href="winter-collection.html">Winter Collection</a>
-</nav>
-</header>
+  <main>
+    <section class="wc-we-hero">
+      <div class="wc-we-container">
+        <span class="wc-we-eyebrow">The Winter Edit · 10 Signature Style Groups</span>
+        <h1 class="wc-we-h1">Winter Elegance. Timeless Modesty.</h1>
+        <p class="wc-we-lead">
+          Discover 10 individually styled 5-piece winter ensembles from Warda Collection. Every group pairs a tailored wool-cashmere coat or pleated winter abaya with a coordinated Medina silk headscarf, structured calfskin handbag, heeled winter boots, and an 18k gold-plated brooch — shown in Front, Side, and Back views with animated lookbook GIF previews.
+        </p>
+        <div class="wc-we-pills">
+          <span>10 Complete 5-Piece Sets</span>
+          <span>Front · Side · Back + Animated GIF</span>
+          <span>UK Sizes XS–XL · Lengths 52&quot;–60&quot; · Boots UK 4–8</span>
+          <span>Complimentary UK Delivery Over £75</span>
+        </div>
+      </div>
+    </section>
 
-<section class="hero">
-<h1>The Winter Edit</h1>
-<h2>Winter Elegance. Timeless Modesty.</h2>
-<p>Discover beautifully coordinated winter ensembles, elegant full-length coats, luxurious hijabs, matching handbags and stylish winter boots. Embrace the season with warmth, grace and effortless elegance.</p>
-</section>
+    <section class="wc-we-container">
+      <div class="wc-we-bar">
+        <div class="wc-we-tabs" role="tablist" aria-label="Filter winter ensembles by palette">
+          <button type="button" class="wc-we-tab active" data-we-filter="All">All 10 Groups</button>
+          <button type="button" class="wc-we-tab" data-we-filter="Ivory &amp; Neutrals">Ivory &amp; Neutrals</button>
+          <button type="button" class="wc-we-tab" data-we-filter="Rich Jewel &amp; Berry">Rich Jewel &amp; Berry</button>
+          <button type="button" class="wc-we-tab" data-we-filter="Obsidian &amp; Slate">Obsidian &amp; Slate</button>
+        </div>
+        <p id="weCount" style="margin:0;font-size:.84rem;color:#6b6257">Showing 10 complete winter ensembles</p>
+      </div>
 
-<main class="collection">
+      <div class="wc-we-jump" aria-label="Jump to winter style group">
+        <span class="wc-we-jump-label">Jump to Group</span>
+        <a href="#winter-group-01">01</a>
+        <a href="#winter-group-02">02</a>
+        <a href="#winter-group-03">03</a>
+        <a href="#winter-group-04">04</a>
+        <a href="#winter-group-05">05</a>
+        <a href="#winter-group-06">06</a>
+        <a href="#winter-group-07">07</a>
+        <a href="#winter-group-08">08</a>
+        <a href="#winter-group-09">09</a>
+        <a href="#winter-group-10">10</a>
+      </div>
 
-<article class="product">
+      <div class="wc-we-list" id="weList"></div>
+    </section>
+  </main>
 
-<img src="ivory-snow/full-length.jpg"
-alt="Ivory Snow modest winter outfit"
-onerror="this.hidden=true">
+  <footer data-site-footer></footer>
+  <div id="bagRoot"></div>
 
-<div class="details">
+  <script src="app.js?v=9"></script>
+  <script src="bag.js?v=2"></script>
+  <script>
+    (() => {
+      const WINTER_STYLES = [
+        {
+          id: 'WC-W01', group: '01', palette: 'Ivory & Neutrals', price: 248,
+          name: 'Belgravia Ivory Cashmere Pearl Ensemble',
+          tagline: 'Double-faced wool-cashmere coat, pearl shawl, ivory bag, boots & pearl brooch',
+          desc: 'Designed for crisp snowy mornings in Belgravia. A full-length ivory wool-cashmere belted coat paired with a pearl-fringed silk winter shawl, matching pebbled leather top-handle bag, heeled ankle boots, and a signature freshwater pearl brooch.',
+          fabric: '70% Virgin Wool · 30% Mongolian Cashmere · Grade-A Medina Silk Shawl',
+          care: 'Specialist dry clean coat · Cool hand wash silk scarf',
+          img: 'winter_01_belgravia_ivory_1797253320045.jpg',
+          views: [
+            { label: 'Front', src: 'winter_01_belgravia_ivory_1797253320045.jpg', pos: '50% 10%', scale: 1 },
+            { label: 'Side', src: 'winter_01_belgravia_ivory_1797253320045.jpg', pos: '36% 42%', scale: 1.45 },
+            { label: 'Back', src: 'winter_01_belgravia_ivory_1797253320045.jpg', pos: '52% 24%', scale: 1.32 }
+          ],
+          colors: [
+            { name: 'Ivory Cream', hex: '#F3EDE1', img: 'winter_01_belgravia_ivory_1797253320045.jpg', filter: 'none' },
+            { name: 'Warm Champagne', hex: '#DCCAB0', img: 'winter_01_belgravia_ivory_1797253320045.jpg', filter: 'sepia(0.14) saturate(1.06)' },
+            { name: 'Soft Oat', hex: '#CFC2AE', img: 'timeless-04-oat.jpg', filter: 'none' },
+            { name: 'Espresso Contrast', hex: '#4D382B', img: 'winter_01_belgravia_ivory_1797253320045.jpg', filter: 'brightness(0.92) contrast(1.06) sepia(0.16)' }
+          ],
+          pieces: {
+            coatAbaya: 'Belted Cashmere-Wool Maxi Winter Coat',
+            headscarf: 'Ivory Silk Hijab & Pearl-Fringed Winter Shawl',
+            handbag: 'Belgravia Pebbled Calfskin Top-Handle Bag',
+            shoes: 'Pointed Ivory Leather Heeled Ankle Boots',
+            brooch: '18k Gold & Freshwater Pearl Cluster Brooch'
+          }
+        },
+        {
+          id: 'WC-W02', group: '02', palette: 'Rich Jewel & Berry', price: 256,
+          name: 'Mayfair Oxblood Cape & Pleated Abaya Set',
+          tagline: 'Architectural wool cape, satin-trim hijab, burgundy bag, suede boots & floral brooch',
+          desc: 'An aristocratic Mayfair silhouette combining a draped split-sleeve oxblood wool cape over a sunray-pleated winter abaya, complete with a matching satin-border silk headscarf, brass-clasp calfskin handbag, suede boots, and an antique gold rosette brooch.',
+          fabric: '100% Brushed Merino Wool Cape · Heavyweight Crepe Pleated Abaya',
+          care: 'Dry clean cape · Steam pleated abaya on low',
+          img: 'winter_02_mayfair_burgundy_1797253320981.jpg',
+          views: [
+            { label: 'Front', src: 'winter_02_mayfair_burgundy_1797253320981.jpg', pos: '50% 10%', scale: 1 },
+            { label: 'Side', src: 'winter_02_mayfair_burgundy_1797253320981.jpg', pos: '62% 45%', scale: 1.48 },
+            { label: 'Back', src: 'winter_02_mayfair_burgundy_1797253320981.jpg', pos: '48% 30%', scale: 1.3 }
+          ],
+          colors: [
+            { name: 'Oxblood Burgundy', hex: '#5A1E28', img: 'winter_02_mayfair_burgundy_1797253320981.jpg', filter: 'none' },
+            { name: 'Deep Plum', hex: '#4B283C', img: 'winter_02_mayfair_burgundy_1797253320981.jpg', filter: 'hue-rotate(-14deg) saturate(1.05)' },
+            { name: 'Espresso Noir', hex: '#3B2822', img: 'winter_02_mayfair_burgundy_1797253320981.jpg', filter: 'sepia(0.28) brightness(0.92)' },
+            { name: 'Black Velvet', hex: '#1C1A19', img: 'timeless-04-black.jpg', filter: 'none' }
+          ],
+          pieces: {
+            coatAbaya: 'Oxblood Wool Cape Coat + Pleated Maxi Abaya',
+            headscarf: 'Deep Burgundy Satin-Border Silk Headscarf',
+            handbag: 'Mayfair Brass-Clasp Burgundy Calfskin Handbag',
+            shoes: 'Oxblood Suede Sculpted-Heel Ankle Boots',
+            brooch: 'Antique 18k Gold Botanical Rosette Brooch'
+          }
+        },
+        {
+          id: 'WC-W03', group: '03', palette: 'Ivory & Neutrals', price: 242,
+          name: 'Kensington Camel Trench & Espresso Croc Set',
+          tagline: 'Double-breasted camel wool trench, espresso silk hijab, croc bag, boots & starburst brooch',
+          desc: 'Timeless Kensington tailoring cut in warm camel wool-cashmere with storm-flap lapels and a buckled waist belt, styled with an espresso Medina silk hijab, croc-embossed leather handbag, block-heel winter boots, and a brushed brass starburst brooch.',
+          fabric: '80% Italian Virgin Wool · 20% Cashmere · Satin Twill Lining',
+          care: 'Specialist dry clean only',
+          img: 'winter_03_kensington_camel_1797253321508.jpg',
+          views: [
+            { label: 'Front', src: 'winter_03_kensington_camel_1797253321508.jpg', pos: '50% 10%', scale: 1 },
+            { label: 'Side', src: 'winter_03_kensington_camel_1797253321508.jpg', pos: '64% 48%', scale: 1.45 },
+            { label: 'Back', src: 'winter_03_kensington_camel_1797253321508.jpg', pos: '46% 26%', scale: 1.3 }
+          ],
+          colors: [
+            { name: 'Warm Camel', hex: '#B99268', img: 'winter_03_kensington_camel_1797253321508.jpg', filter: 'none' },
+            { name: 'Espresso Mocha', hex: '#543D2F', img: 'timeless-02-espresso.jpg', filter: 'none' },
+            { name: 'Soft Stone', hex: '#C7B8A5', img: 'timeless-02-stone.jpg', filter: 'none' },
+            { name: 'Midnight Sand', hex: '#9D8E80', img: 'winter_03_kensington_camel_1797253321508.jpg', filter: 'saturate(0.75) brightness(0.96)' }
+          ],
+          pieces: {
+            coatAbaya: 'Camel Double-Breasted Wool-Cashmere Maxi Trench',
+            headscarf: 'Espresso Grade-A Medina Silk Hijab',
+            handbag: 'Kensington Croc-Embossed Top-Handle Handbag',
+            shoes: 'Espresso Full-Grain Block-Heel Winter Boots',
+            brooch: 'Brushed Brass Celestial Starburst Brooch'
+          }
+        },
+        {
+          id: 'WC-W04', group: '04', palette: 'Obsidian & Slate', price: 264,
+          name: 'Chelsea Midnight Noir Velvet-Lapel Ensemble',
+          tagline: 'Velvet-collar black wool coat, obsidian hijab, quilted bag, pointed boots & crescent brooch',
+          desc: 'Evening-ready warmth from Chelsea townhouses to winter galas. Features a tailored obsidian wool maxi coat framed with plush silk-velvet lapels, a matte black silk headscarf, quilted gold-hardware handbag, pointed leather boots, and a crystal crescent brooch.',
+          fabric: '90% Fine Melton Wool · 10% Cashmere · Silk-Velvet Collar',
+          care: 'Dry clean only · Steam velvet gently from reverse',
+          img: 'winter_04_chelsea_noir_1797253320749.jpg',
+          views: [
+            { label: 'Front', src: 'winter_04_chelsea_noir_1797253320749.jpg', pos: '50% 10%', scale: 1 },
+            { label: 'Side', src: 'winter_04_chelsea_noir_1797253320749.jpg', pos: '64% 52%', scale: 1.48 },
+            { label: 'Back', src: 'winter_04_chelsea_noir_1797253320749.jpg', pos: '46% 24%', scale: 1.32 }
+          ],
+          colors: [
+            { name: 'Midnight Noir', hex: '#171615', img: 'winter_04_chelsea_noir_1797253320749.jpg', filter: 'none' },
+            { name: 'Charcoal Slate', hex: '#3E4246', img: 'winter_06_marylebone_slate_1797253323860.jpg', filter: 'none' },
+            { name: 'Deep Navy', hex: '#1F2A40', img: 'timeless-06-navy.jpg', filter: 'none' },
+            { name: 'Oxblood Noir', hex: '#4A1F28', img: 'winter_02_mayfair_burgundy_1797253320981.jpg', filter: 'none' }
+          ],
+          pieces: {
+            coatAbaya: 'Obsidian Melton Wool Maxi Coat with Velvet Lapels',
+            headscarf: 'Matte Black Mulberry Silk Winter Hijab',
+            handbag: 'Chelsea Quilted Calfskin Bag with Brass Charms',
+            shoes: 'Pointed Black Calfskin Winter Ankle Boots',
+            brooch: 'Pavé Crystal Crescent Moon Statement Brooch'
+          }
+        },
+        {
+          id: 'WC-W05', group: '05', palette: 'Rich Jewel & Berry', price: 268,
+          name: 'Knightsbridge Emerald Shearling-Cuff Set',
+          tagline: 'Forest emerald belted coat, champagne silk scarf, stone calfskin bag, suede boots & emerald brooch',
+          desc: 'Regal winter jewel tones anchored by a rich forest emerald wool maxi coat trimmed with plush faux-shearling collar and cuffs, luminous champagne silk headscarf, structured stone calfskin bag, dark suede boots, and an emerald-and-pearl brooch.',
+          fabric: '100% Brushed Australian Wool · Plush Faux-Shearling Trim',
+          care: 'Specialist dry clean · Brush faux-shearling lightly',
+          img: 'winter_05_knightsbridge_emerald_1797253322802.jpg',
+          views: [
+            { label: 'Front', src: 'winter_05_knightsbridge_emerald_1797253322802.jpg', pos: '50% 10%', scale: 1 },
+            { label: 'Side', src: 'winter_05_knightsbridge_emerald_1797253322802.jpg', pos: '62% 48%', scale: 1.46 },
+            { label: 'Back', src: 'winter_05_knightsbridge_emerald_1797253322802.jpg', pos: '46% 24%', scale: 1.32 }
+          ],
+          colors: [
+            { name: 'Forest Emerald', hex: '#134A3A', img: 'winter_05_knightsbridge_emerald_1797253322802.jpg', filter: 'none' },
+            { name: 'Olive Heritage', hex: '#4B5332', img: 'abaya-06-olive.jpg', filter: 'none' },
+            { name: 'Midnight Teal', hex: '#19474D', img: 'winter_05_knightsbridge_emerald_1797253322802.jpg', filter: 'hue-rotate(18deg) saturate(0.95)' },
+            { name: 'Deep Burgundy', hex: '#5A1E28', img: 'winter_02_mayfair_burgundy_1797253320981.jpg', filter: 'none' }
+          ],
+          pieces: {
+            coatAbaya: 'Forest Emerald Belted Wool Coat with Plush Cuffs',
+            headscarf: 'Champagne Satin-Sheen Silk Winter Shawl',
+            handbag: 'Knightsbridge Structured Stone Calfskin Handbag',
+            shoes: 'Dark Espresso Suede Heeled Winter Boots',
+            brooch: 'Emerald Cabochon & Baroque Pearl Gold Brooch'
+          }
+        },
+        {
+          id: 'WC-W06', group: '06', palette: 'Obsidian & Slate', price: 238,
+          name: 'Marylebone Dove-Slate Bouclé Winter Set',
+          tagline: 'Textured bouclé wool coat, dove modal-silk hijab, charcoal leather tote, boots & pearl bar brooch',
+          desc: 'Effortless London street elegance in tactile dove-slate bouclé wool layered over a flowing charcoal maxi abaya, styled with a cool dove-grey modal-silk hijab, structured calfskin tote, black leather boots, and a minimalist twin-pearl bar brooch.',
+          fabric: '75% Virgin Bouclé Wool · 25% Alpaca Blend · Crepe Under-Abaya',
+          care: 'Dry clean coat · Cool hand wash inner abaya & scarf',
+          img: 'winter_06_marylebone_slate_1797253323860.jpg',
+          views: [
+            { label: 'Front', src: 'winter_06_marylebone_slate_1797253323860.jpg', pos: '50% 10%', scale: 1 },
+            { label: 'Side', src: 'winter_06_marylebone_slate_1797253323860.jpg', pos: '65% 54%', scale: 1.48 },
+            { label: 'Back', src: 'winter_06_marylebone_slate_1797253323860.jpg', pos: '48% 24%', scale: 1.3 }
+          ],
+          colors: [
+            { name: 'Dove Slate', hex: '#7A7E85', img: 'winter_06_marylebone_slate_1797253323860.jpg', filter: 'none' },
+            { name: 'Charcoal Stone', hex: '#434549', img: 'winter_06_marylebone_slate_1797253323860.jpg', filter: 'brightness(0.86) contrast(1.06)' },
+            { name: 'Oatmeal Heather', hex: '#C7B8A5', img: 'timeless-04-oat.jpg', filter: 'none' },
+            { name: 'Midnight Black', hex: '#1C1A19', img: 'winter_04_chelsea_noir_1797253320749.jpg', filter: 'none' }
+          ],
+          pieces: {
+            coatAbaya: 'Dove-Slate Textured Bouclé Wool Maxi Coat & Abaya',
+            headscarf: 'Dove-Grey Breathable Modal-Silk Hijab',
+            handbag: 'Marylebone Structured Charcoal Calfskin Tote',
+            shoes: 'Black Full-Grain Square-Toe Winter Boots',
+            brooch: 'Brushed Gold & Twin-Pearl Bar Brooch'
+          }
+        },
+        {
+          id: 'WC-W07', group: '07', palette: 'Ivory & Neutrals', price: 246,
+          name: 'Savile Oatmeal Herringbone Tailored Set',
+          tagline: 'Herringbone wool coat, black wide-leg winter suit, hijab, calfskin satchel, boots & signet brooch',
+          desc: 'Precision Savile Row proportions softened for modest winter layering. A herringbone brushed wool overcoat worn over a sleek black tailored winter inner set, paired with an obsidian silk hijab, brass-lock handbag, leather ankle boots, and a gold signet brooch.',
+          fabric: '100% Brushed Herringbone Wool · Thermal Crepe Inner Suit',
+          care: 'Dry clean coat · Gentle 30°C wash inner set',
+          img: 'timeless-04-oat.jpg',
+          views: [
+            { label: 'Front', src: 'timeless-04-oat.jpg', pos: '50% 8%', scale: 1 },
+            { label: 'Side', src: 'timeless-04-oat.jpg', pos: '28% 58%', scale: 1.52 },
+            { label: 'Back', src: 'timeless-04-black.jpg', pos: '50% 18%', scale: 1.15 }
+          ],
+          colors: [
+            { name: 'Oatmeal Herringbone', hex: '#D6CCB9', img: 'timeless-04-oat.jpg', filter: 'none' },
+            { name: 'Jet Black Wool', hex: '#1E1D1C', img: 'timeless-04-black.jpg', filter: 'none' },
+            { name: 'Warm Camel', hex: '#B99268', img: 'winter_03_kensington_camel_1797253321508.jpg', filter: 'none' },
+            { name: 'Ivory Cream', hex: '#F3EDE1', img: 'winter_01_belgravia_ivory_1797253320045.jpg', filter: 'none' }
+          ],
+          pieces: {
+            coatAbaya: 'Oatmeal Herringbone Double-Breasted Wool Coat + Suit',
+            headscarf: 'Matte Black Medina Silk Winter Hijab',
+            handbag: 'Savile Structured Calfskin Satchel with Brass Lock',
+            shoes: 'Sleek Pointed Black Leather Winter Boots',
+            brooch: 'Heritage 18k Gold Crest Signet Brooch'
+          }
+        },
+        {
+          id: 'WC-W08', group: '08', palette: 'Ivory & Neutrals', price: 234,
+          name: 'Sloane Espresso & Ivory Longline Trench Set',
+          tagline: 'Rich espresso wool trench, ivory winter knit dress, cocoa hijab, ivory bag, boots & leaf brooch',
+          desc: 'High-contrast Sloane Street minimalism pairing a rich espresso longline overcoat with an ivory rib-knit winter maxi dress, dark cocoa Medina silk hijab, structured ivory flap handbag, matching leather winter shoes, and a sculpted gold leaf brooch.',
+          fabric: 'Heavyweight Double-Weave Wool Blend · Merino Knit Under-Dress',
+          care: 'Dry clean coat · Flat dry knit dress',
+          img: 'timeless-02-espresso.jpg',
+          views: [
+            { label: 'Front', src: 'timeless-02-espresso.jpg', pos: '50% 8%', scale: 1 },
+            { label: 'Side', src: 'timeless-02-espresso.jpg', pos: '30% 60%', scale: 1.52 },
+            { label: 'Back', src: 'timeless-02-stone.jpg', pos: '50% 18%', scale: 1.16 }
+          ],
+          colors: [
+            { name: 'Espresso Brown', hex: '#47362B', img: 'timeless-02-espresso.jpg', filter: 'none' },
+            { name: 'Warm Stone', hex: '#C8B8A2', img: 'timeless-02-stone.jpg', filter: 'none' },
+            { name: 'Warm Camel', hex: '#B99E80', img: 'winter_03_kensington_camel_1797253321508.jpg', filter: 'none' },
+            { name: 'Mocha Suede', hex: '#7A5B47', img: 'sitemap/timeless-01-mocha.jpg', filter: 'none' }
+          ],
+          pieces: {
+            coatAbaya: 'Espresso Longline Coat + Ivory Merino Maxi Dress',
+            headscarf: 'Dark Cocoa Medina Silk Winter Hijab',
+            handbag: 'Sloane Ivory Structured Calfskin Flap Bag',
+            shoes: 'Ivory Calfskin Architectural Heel Winter Shoes',
+            brooch: 'Sculpted 18k Gold Botanical Leaf Brooch'
+          }
+        },
+        {
+          id: 'WC-W09', group: '09', palette: 'Rich Jewel & Berry', price: 274,
+          name: 'Piccadilly Olive Gold-Embroidered Couture Set',
+          tagline: 'Gold-embroidered winter abaya coat, obsidian hijab, evening frame bag, boots & filigree brooch',
+          desc: 'Crafted for winter receptions and evening gatherings. Heavyweight forest-olive wool-crepe with hand-guided antique gold botanical embroidery down the front placket and cuffs, styled with a black silk hijab, gold-frame handbag, winter boots, and a filigree pearl brooch.',
+          fabric: 'Heavyweight Winter Gabardine Crepe · Metallic Silk-Thread Embroidery',
+          care: 'Specialist dry clean · Cool press inside out',
+          img: 'abaya-06-olive.jpg',
+          views: [
+            { label: 'Front', src: 'abaya-06-olive.jpg', pos: '50% 8%', scale: 1 },
+            { label: 'Side', src: 'abaya-06-olive.jpg', pos: '72% 45%', scale: 1.5 },
+            { label: 'Back', src: 'abaya-06-sand.jpg', pos: '50% 18%', scale: 1.15 }
+          ],
+          colors: [
+            { name: 'Heritage Olive', hex: '#4B5332', img: 'abaya-06-olive.jpg', filter: 'none' },
+            { name: 'Desert Sand', hex: '#C5B49B', img: 'abaya-06-sand.jpg', filter: 'none' },
+            { name: 'Forest Emerald', hex: '#134A3A', img: 'winter_05_knightsbridge_emerald_1797253322802.jpg', filter: 'none' },
+            { name: 'Midnight Gold', hex: '#171615', img: 'Front_lookbook.png', filter: 'none' }
+          ],
+          pieces: {
+            coatAbaya: 'Gold-Embroidered Heavyweight Olive Winter Abaya Coat',
+            headscarf: 'Obsidian Matte Silk-Chiffon Hijab',
+            handbag: 'Piccadilly Olive & Brass Evening Frame Handbag',
+            shoes: 'Black Pointed Calfskin Heeled Winter Boots',
+            brooch: 'Filigree Gold Vine & Pearl Brooch'
+          }
+        },
+        {
+          id: 'WC-W10', group: '10', palette: 'Obsidian & Slate', price: 228,
+          name: 'Royal Midnight Navy Belted Winter Maxi Set',
+          tagline: 'Brushed navy fleece-wool maxi coat-dress, navy silk hijab, two-tone bag, cream boots & lotus brooch',
+          desc: 'All-day winter warmth wrapped in regal midnight navy brushed fleece-wool with an integrated waist sash and deep side pockets, complete with a tonal navy silk hijab, cream structured handbag, architectural winter boots, and our signature gold lotus brooch.',
+          fabric: '420gsm Brushed Organic Cotton-Wool Fleece · Silk-Satin Inner Trim',
+          care: 'Machine wash cold gentle cycle · Steam lightly',
+          img: 'timeless-06-navy.jpg',
+          views: [
+            { label: 'Front', src: 'timeless-06-navy.jpg', pos: '50% 8%', scale: 1 },
+            { label: 'Side', src: 'timeless-06-navy.jpg', pos: '34% 48%', scale: 1.48 },
+            { label: 'Back', src: 'timeless-06-stone.jpg', pos: '50% 18%', scale: 1.15 }
+          ],
+          colors: [
+            { name: 'Midnight Navy', hex: '#1F2A40', img: 'timeless-06-navy.jpg', filter: 'none' },
+            { name: 'Warm Stone', hex: '#C8B8A2', img: 'timeless-06-stone.jpg', filter: 'none' },
+            { name: 'Slate Grey', hex: '#7A7E85', img: 'winter_06_marylebone_slate_1797253323860.jpg', filter: 'none' },
+            { name: 'Midnight Black', hex: '#1C1A19', img: 'winter_04_chelsea_noir_1797253320749.jpg', filter: 'none' }
+          ],
+          pieces: {
+            coatAbaya: 'Brushed Midnight Navy Belted Winter Maxi Coat-Dress',
+            headscarf: 'Midnight Navy Modal-Silk Winter Hijab',
+            handbag: 'Belgravia Ivory & Navy Calfskin Top-Handle Bag',
+            shoes: 'Cream Calfskin Architectural Heel Winter Boots',
+            brooch: 'Sapphire & 18k Gold WC Lotus Monogram Brooch'
+          }
+        }
+      ];
 
-<h2>Ivory Snow Signature Winter Set</h2>
+      const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+      const LENGTHS = ['52" Petite', '56" Regular', '60" Tall'];
+      const BOOTS = ['UK 4', 'UK 5', 'UK 6', 'UK 7', 'UK 8'];
 
-<p>An elegant ivory winter ensemble featuring a full-length coat, pearl-detailed scarf, matching hijab, handbag, gloves and winter boots.</p>
+      const state = {};
+      WINTER_STYLES.forEach(s => {
+        state[s.id] = {
+          viewIdx: 0,
+          colorIdx: 0,
+          size: 'S',
+          length: '56" Regular',
+          boot: 'UK 6',
+          gifPlaying: false
+        };
+      });
 
-<img src="ivory-snow/ivory-snow.gif"
-alt="Ivory Snow winter outfit from different angles"
-loading="lazy"
-onerror="this.hidden=true">
+      let activeFilter = 'All';
+      const gifTimers = {};
 
-<label for="size">Clothing Size (UK)</label>
-<select id="size">
-<option>Select size</option>
-<option>8</option>
-<option>10</option>
-<option>12</option>
-<option>14</option>
-<option>16</option>
-<option>18</option>
-<option>20</option>
-<option>22</option>
-</select>
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+      const fmtPrice = gbp => window.WardaCommerce?.formatPrice ? window.WardaCommerce.formatPrice(gbp) : `£${Number(gbp).toFixed(2)}`;
 
-<label for="colour">Colour</label>
-<select id="colour">
-<option>Ivory</option>
-<option>Burgundy</option>
-<option>Camel</option>
-<option>Mocha</option>
-<option>Black</option>
-</select>
+      function watermarkHtml(small) {
+        return `<div class="wc-we-watermark ${small ? 'wc-we-watermark--sm' : ''}" aria-hidden="true">
+          <span class="wm-monogram">WC</span>
+          <span class="wm-brand">WARDS COLLECTION</span>
+          <span class="wm-tag">Modesty. Refined.</span>
+        </div>`;
+      }
 
-<label for="boots">Boot Size (UK)</label>
-<select id="boots">
-<option>Select size</option>
-<option>3</option>
-<option>4</option>
-<option>5</option>
-<option>6</option>
-<option>7</option>
-<option>8</option>
-</select>
+      function renderCard(s) {
+        const st = state[s.id];
+        const col = s.colors[st.colorIdx] || s.colors[0];
+        const view = s.views[st.viewIdx] || s.views[0];
+        const activeSrc = st.colorIdx === 0 ? view.src : col.img;
+        const activePos = st.colorIdx === 0 ? view.pos : (st.viewIdx === 0 ? '50% 10%' : st.viewIdx === 1 ? '36% 45%' : '50% 24%');
+        const activeScale = st.viewIdx === 0 ? 1 : (st.colorIdx === 0 ? view.scale : (st.viewIdx === 1 ? 1.42 : 1.26));
+        const activeFilterCss = col.filter && col.filter !== 'none' ? col.filter : 'none';
 
-<p>Coming Soon</p>
+        return `<article class="wc-we-card" id="winter-group-${s.group}" data-style-id="${s.id}">
+          <div class="wc-we-gallery">
+            <div class="wc-we-stage">
+              <img data-stage-img="${s.id}" src="${esc(activeSrc)}" alt="${esc(s.name)} — ${esc(view.label)} view"
+                style="object-position:${activePos};transform:scale(${activeScale});filter:${activeFilterCss}">
+              ${watermarkHtml(false)}
+              <span class="wc-we-badge-tl">Group ${s.group} · 5-Piece Set</span>
+              <span class="wc-we-badge-bl" data-stage-label="${s.id}">${st.gifPlaying ? 'GIF · ' : ''}${esc(view.label)} View</span>
+            </div>
 
-<button disabled>Add to Basket</button>
-<button disabled>Buy Now</button>
+            <div class="wc-we-gifbar">
+              <button type="button" class="wc-we-gifbtn ${st.gifPlaying ? 'active' : ''}" data-gif-toggle="${s.id}">
+                ${st.gifPlaying ? '❚❚ Pause Animated GIF' : '▶ Play Front · Side · Back GIF'}
+              </button>
+              <button type="button" class="wc-we-gifbtn" data-gif-save="${s.id}">Save Branded GIF</button>
+            </div>
 
-<p><small>Sizes, colours, prices and availability are subject to confirmation.</small></p>
+            <div class="wc-we-thumbs">
+              ${s.views.map((v, idx) => {
+                const tSrc = st.colorIdx === 0 ? v.src : col.img;
+                const tPos = st.colorIdx === 0 ? v.pos : (idx === 0 ? '50% 10%' : idx === 1 ? '36% 45%' : '50% 24%');
+                const tScale = idx === 0 ? 1 : (st.colorIdx === 0 ? v.scale : (idx === 1 ? 1.42 : 1.26));
+                return `<button type="button" class="wc-we-thumb ${st.viewIdx === idx ? 'active' : ''}" data-view-pick="${s.id}" data-view-idx="${idx}">
+                  <img src="${esc(tSrc)}" alt="${esc(s.name)} ${esc(v.label)}" style="object-position:${tPos};transform:scale(${tScale});filter:${activeFilterCss}">
+                  ${watermarkHtml(true)}
+                  <span class="wc-we-thumb-lbl">${esc(v.label)}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
 
-</div>
-</article>
+          <div class="wc-we-info">
+            <div class="wc-we-head">
+              <div>
+                <span class="wc-we-eyebrow" style="margin-bottom:0">Group ${s.group} · ${esc(s.palette)}</span>
+                <h2 class="wc-we-title">${esc(s.name)}</h2>
+                <p class="wc-we-tagline">${esc(s.tagline)}</p>
+              </div>
+              <div class="wc-we-price">
+                <strong data-we-price="${s.price}">${fmtPrice(s.price)}</strong>
+                <span>Complete 5-Piece Set</span>
+              </div>
+            </div>
 
-</main>
+            <p class="wc-we-desc">${esc(s.desc)}</p>
 
-<footer>
-<p>Warda Collection</p>
-<p>Modesty. Refined.</p>
-<p>Winter Elegance. Timeless Modesty.</p>
-</footer>
+            <div class="wc-we-pieces">
+              <h3>Included in This 5-Piece Winter Set</h3>
+              <ul>
+                <li><strong>1. Coat / Abaya:</strong> ${esc(s.pieces.coatAbaya)}</li>
+                <li><strong>2. Headscarf:</strong> ${esc(s.pieces.headscarf)}</li>
+                <li><strong>3. Handbag:</strong> ${esc(s.pieces.handbag)}</li>
+                <li><strong>4. Winter Boots:</strong> ${esc(s.pieces.shoes)}</li>
+                <li><strong>5. Signature Brooch:</strong> ${esc(s.pieces.brooch)}</li>
+              </ul>
+            </div>
 
+            <div>
+              <span class="wc-we-label">Colour: <strong style="color:#1f1b18">${esc(col.name)}</strong></span>
+              <div class="wc-we-swatches">
+                ${s.colors.map((c, idx) => `<button type="button" class="wc-we-swatch ${st.colorIdx === idx ? 'active' : ''}"
+                  data-color-pick="${s.id}" data-color-idx="${idx}" title="${esc(c.name)}" aria-label="Choose ${esc(c.name)}"
+                  style="background:${c.hex}"></button>`).join('')}
+              </div>
+            </div>
+
+            <div class="wc-we-selects">
+              <div>
+                <label class="wc-we-label" for="sz-${s.id}">Garment Size</label>
+                <select id="sz-${s.id}" data-sel-size="${s.id}">
+                  ${SIZES.map(sz => `<option value="${sz}" ${st.size === sz ? 'selected' : ''}>${sz}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="wc-we-label" for="ln-${s.id}">Coat / Abaya Length</label>
+                <select id="ln-${s.id}" data-sel-length="${s.id}">
+                  ${LENGTHS.map(ln => `<option value="${esc(ln)}" ${st.length === ln ? 'selected' : ''}>${esc(ln)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="wc-we-label" for="bt-${s.id}">Boot / Shoe Size</label>
+                <select id="bt-${s.id}" data-sel-boot="${s.id}">
+                  ${BOOTS.map(bt => `<option value="${bt}" ${st.boot === bt ? 'selected' : ''}>${bt}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="wc-we-actions">
+              <button type="button" class="wc-we-btn-primary" data-add-set="${s.id}">Add Full Set to Basket</button>
+              <button type="button" class="wc-we-btn-pay" data-buy-now="${s.id}">Pay Now · Checkout</button>
+            </div>
+            <p class="wc-we-pay-note">Secure checkout with PayPal, Debit/Credit Card, and multi-currency conversion.</p>
+
+            <p class="wc-we-fabric"><strong>Fabric &amp; Craft:</strong> ${esc(s.fabric)}<br><strong>Care:</strong> ${esc(s.care)}</p>
+          </div>
+        </article>`;
+      }
+
+      function renderList() {
+        const filtered = activeFilter === 'All'
+          ? WINTER_STYLES
+          : WINTER_STYLES.filter(s => s.palette === activeFilter);
+        const list = document.getElementById('weList');
+        const count = document.getElementById('weCount');
+        if (count) count.textContent = `Showing ${filtered.length} complete winter ensemble${filtered.length === 1 ? '' : 's'}`;
+        if (list) list.innerHTML = filtered.map(renderCard).join('');
+      }
+
+      function refreshCard(id) {
+        const s = WINTER_STYLES.find(x => x.id === id);
+        const el = document.querySelector(`[data-style-id="${id}"]`);
+        if (!s || !el) return;
+        const wrap = document.createElement('div');
+        wrap.innerHTML = renderCard(s);
+        el.replaceWith(wrap.firstElementChild);
+      }
+
+      function addSetToBag(id, openCheckout) {
+        const s = WINTER_STYLES.find(x => x.id === id);
+        if (!s) return;
+        const st = state[id];
+        const col = s.colors[st.colorIdx] || s.colors[0];
+        const sizeLabel = `${st.size} · ${st.length} · Boots ${st.boot}`;
+        const productObj = {
+          id: s.id,
+          name: `${s.name} (5-Piece Set)`,
+          cat: 'Outerwear',
+          img: col.img,
+          price: s.price,
+          colors: s.colors.map(c => c.name),
+          sizes: [sizeLabel]
+        };
+
+        if (window.WardaCommerce?.addVariant) {
+          window.WardaCommerce.addVariant(productObj, col.name, sizeLabel, 1);
+          if (openCheckout) {
+            window.location.href = '/checkout.html';
+          } else {
+            window.WardaCommerce.openBag?.();
+          }
+        } else {
+          const bag = JSON.parse(localStorage.getItem('wardsBag') || '[]');
+          const variantId = `${s.id}|${col.name}|${sizeLabel}`;
+          const existing = bag.find(item => item.variantId === variantId);
+          if (existing) existing.qty = (Number(existing.qty) || 1) + 1;
+          else bag.push({ id: s.id, variantId, name: productObj.name, color: col.name, size: sizeLabel, cat: 'Outerwear', img: col.img, price: s.price, qty: 1 });
+          localStorage.setItem('wardsBag', JSON.stringify(bag));
+          if (openCheckout) window.location.href = '/checkout.html';
+        }
+      }
+
+      // Lightweight GIF89a builder for branded Front/Side/Back download
+      async function downloadBrandedGif(id, btn) {
+        const s = WINTER_STYLES.find(x => x.id === id);
+        if (!s) return;
+        const st = state[id];
+        const col = s.colors[st.colorIdx] || s.colors[0];
+        const origText = btn.textContent;
+        btn.textContent = 'Building GIF...';
+        btn.disabled = true;
+
+        try {
+          const frames = s.views.map((v, idx) => ({
+            src: st.colorIdx === 0 ? v.src : col.img,
+            label: v.label,
+            pos: st.colorIdx === 0 ? v.pos : (idx === 0 ? '50% 10%' : idx === 1 ? '36% 45%' : '50% 24%'),
+            scale: idx === 0 ? 1 : (st.colorIdx === 0 ? v.scale : (idx === 1 ? 1.42 : 1.26)),
+            filter: col.filter || 'none'
+          }));
+
+          const w = 360, h = 480;
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+
+          const imgs = await Promise.all(frames.map(f => new Promise((res, rej) => {
+            const im = new Image();
+            im.crossOrigin = 'anonymous';
+            im.onload = () => res(im);
+            im.onerror = rej;
+            im.src = f.src;
+          })));
+
+          const pal = new Uint8Array(256 * 3);
+          let idx = 0;
+          for (let r = 0; r < 6; r++) for (let g = 0; g < 6; g++) for (let b = 0; b < 6; b++) {
+            pal[idx++] = Math.round((r * 255) / 5);
+            pal[idx++] = Math.round((g * 255) / 5);
+            pal[idx++] = Math.round((b * 255) / 5);
+          }
+          for (let i = 0; i < 40; i++) {
+            const v = Math.round((i * 255) / 39);
+            pal[idx++] = v; pal[idx++] = v; pal[idx++] = v;
+          }
+
+          const bytes = [];
+          const pushStr = t => { for (let i = 0; i < t.length; i++) bytes.push(t.charCodeAt(i)); };
+          const pushU16 = n => { bytes.push(n & 0xff, (n >> 8) & 0xff); };
+          pushStr('GIF89a'); pushU16(w); pushU16(h);
+          bytes.push(0xf7, 0x00, 0x00);
+          for (let i = 0; i < pal.length; i++) bytes.push(pal[i]);
+          bytes.push(0x21, 0xff, 0x0b); pushStr('NETSCAPE2.0'); bytes.push(0x03, 0x01, 0x00, 0x00, 0x00);
+
+          for (let f = 0; f < frames.length; f++) {
+            const fr = frames[f], im = imgs[f];
+            ctx.fillStyle = '#EAE3D8';
+            ctx.fillRect(0, 0, w, h);
+            ctx.save();
+            if (fr.filter && fr.filter !== 'none') ctx.filter = fr.filter;
+            const ir = im.naturalWidth / Math.max(1, im.naturalHeight);
+            const br = w / h;
+            let dw = ir > br ? h * ir : w;
+            let dh = ir > br ? h : w / ir;
+            dw *= fr.scale; dh *= fr.scale;
+            const pm = (fr.pos || '50% 10%').match(/(\d+(?:\.\d+)?)%/g);
+            const ax = pm ? parseFloat(pm[0]) / 100 : 0.5;
+            const ay = pm && pm[1] ? parseFloat(pm[1]) / 100 : 0.1;
+            ctx.drawImage(im, (w - dw) * ax, (h - dh) * ay, dw, dh);
+            ctx.restore();
+
+            ctx.save();
+            const cx = w - w * 0.21;
+            ctx.fillStyle = 'rgba(20,16,13,0.52)';
+            ctx.fillRect(w * 0.57, 12, w * 0.4, 72);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#E6C98F';
+            ctx.font = '600 30px Georgia, serif';
+            ctx.fillText('WC', cx, 42);
+            ctx.font = '600 10px Georgia, serif';
+            ctx.fillText('WARDS COLLECTION', cx, 58);
+            ctx.font = 'italic 10px Georgia, serif';
+            ctx.fillText('Modesty. Refined.', cx, 74);
+            ctx.fillStyle = 'rgba(31,27,24,0.8)';
+            ctx.fillRect(14, h - 34, 92, 22);
+            ctx.fillStyle = '#F6F2EB';
+            ctx.font = '600 10px sans-serif';
+            ctx.fillText(fr.label.toUpperCase(), 60, h - 19);
+            ctx.restore();
+
+            const data = ctx.getImageData(0, 0, w, h).data;
+            const indices = new Uint8Array(w * h);
+            for (let p = 0, q = 0; p < data.length; p += 4, q++) {
+              indices[q] = Math.round(data[p] * 5 / 255) * 36 + Math.round(data[p + 1] * 5 / 255) * 6 + Math.round(data[p + 2] * 5 / 255);
+            }
+
+            bytes.push(0x21, 0xf9, 0x04, 0x04); pushU16(135); bytes.push(0x00, 0x00);
+            bytes.push(0x2c); pushU16(0); pushU16(0); pushU16(w); pushU16(h); bytes.push(0x00);
+
+            const lzw = [8];
+            let cur = 0, bp = 0, sub = [];
+            const flush = () => { if (sub.length) { lzw.push(sub.length, ...sub); sub = []; } };
+            const wb = code => {
+              cur |= code << bp; bp += 9;
+              while (bp >= 8) { sub.push(cur & 0xff); if (sub.length === 255) flush(); cur >>= 8; bp -= 8; }
+            };
+            wb(256);
+            for (let i = 0; i < indices.length; i++) {
+              wb(indices[i]);
+              if ((i + 1) % 240 === 0) wb(256);
+            }
+            wb(257);
+            if (bp > 0) sub.push(cur & 0xff);
+            flush(); lzw.push(0);
+            for (let j = 0; j < lzw.length; j++) bytes.push(lzw[j]);
+          }
+          bytes.push(0x3b);
+
+          const blob = new Blob([new Uint8Array(bytes)], { type: 'image/gif' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `wards-winter-${s.group}-${s.id.toLowerCase()}.gif`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          btn.textContent = 'Saved ✓';
+        } catch (err) {
+          btn.textContent = 'Save Branded GIF';
+        } finally {
+          btn.disabled = false;
+          setTimeout(() => { btn.textContent = origText; }, 1600);
+        }
+      }
+
+      document.addEventListener('click', e => {
+        const filterBtn = e.target.closest('[data-we-filter]');
+        if (filterBtn) {
+          activeFilter = filterBtn.dataset.weFilter;
+          document.querySelectorAll('[data-we-filter]').forEach(b => b.classList.toggle('active', b === filterBtn));
+          renderList();
+          return;
+        }
+
+        const viewBtn = e.target.closest('[data-view-pick]');
+        if (viewBtn) {
+          const id = viewBtn.dataset.viewPick;
+          if (gifTimers[id]) { clearInterval(gifTimers[id]); delete gifTimers[id]; }
+          state[id].gifPlaying = false;
+          state[id].viewIdx = Number(viewBtn.dataset.viewIdx);
+          refreshCard(id);
+          return;
+        }
+
+        const colorBtn = e.target.closest('[data-color-pick]');
+        if (colorBtn) {
+          const id = colorBtn.dataset.colorPick;
+          state[id].colorIdx = Number(colorBtn.dataset.colorIdx);
+          refreshCard(id);
+          return;
+        }
+
+        const gifToggle = e.target.closest('[data-gif-toggle]');
+        if (gifToggle) {
+          const id = gifToggle.dataset.gifToggle;
+          const st = state[id];
+          st.gifPlaying = !st.gifPlaying;
+          if (gifTimers[id]) { clearInterval(gifTimers[id]); delete gifTimers[id]; }
+          if (st.gifPlaying) {
+            gifTimers[id] = setInterval(() => {
+              st.viewIdx = (st.viewIdx + 1) % 3;
+              refreshCard(id);
+            }, 1350);
+          }
+          refreshCard(id);
+          return;
+        }
+
+        const gifSave = e.target.closest('[data-gif-save]');
+        if (gifSave) {
+          downloadBrandedGif(gifSave.dataset.gifSave, gifSave);
+          return;
+        }
+
+        const addBtn = e.target.closest('[data-add-set]');
+        if (addBtn) {
+          addSetToBag(addBtn.dataset.addSet, false);
+          addBtn.textContent = 'Added to Basket ✓';
+          setTimeout(() => { addBtn.textContent = 'Add Full Set to Basket'; }, 1400);
+          return;
+        }
+
+        const payBtn = e.target.closest('[data-buy-now]');
+        if (payBtn) {
+          addSetToBag(payBtn.dataset.buyNow, true);
+        }
+      });
+
+      document.addEventListener('change', e => {
+        if (e.target.matches('[data-sel-size]')) state[e.target.dataset.selSize].size = e.target.value;
+        if (e.target.matches('[data-sel-length]')) state[e.target.dataset.selLength].length = e.target.value;
+        if (e.target.matches('[data-sel-boot]')) state[e.target.dataset.selBoot].boot = e.target.value;
+        if (e.target.matches('[data-currency-select]')) {
+          setTimeout(() => {
+            document.querySelectorAll('[data-we-price]').forEach(el => {
+              el.textContent = fmtPrice(el.dataset.wePrice);
+            });
+          }, 30);
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', renderList);
+      renderList();
+    })();
+  </script>
 </body>
 </html>
-
