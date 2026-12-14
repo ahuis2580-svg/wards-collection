@@ -3,68 +3,295 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Lookbook | Wards Collection</title>
-  <meta name="description" content="Explore the Wards Collection lookbook through a considered palette, graceful silhouettes and editorial styling.">
+  <title>Lookbook | Warda Collection</title>
+  <meta name="description" content="Explore the Warda Collection lookbook through a considered palette, graceful silhouettes and editorial styling.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://wardacollection.com/lookbook.html">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="storefront.css?v=8">
+  <link rel="stylesheet" href="mobile-responsive.css?v=1">
+  <link rel="stylesheet" href="bag.css?v=2">
+  <link rel="stylesheet" href="ecommerce.css?v=1">
   <style>
-    .lookbook-intro{max-width:42rem;margin:0 auto 2.5rem;text-align:center;color:var(--muted);line-height:1.8}
-    .lookbook-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-    .lookbook-card{position:relative;isolation:isolate;display:flex;min-height:15rem;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:1.5rem;background:linear-gradient(145deg,#eee9df,#c9c0ad);color:var(--ink)}
-    .lookbook-card::before{position:absolute;z-index:-1;inset:10% 18%;border:1px solid rgba(255,255,255,.62);content:"";transform:rotate(-8deg);transition:transform .35s ease}
-    .lookbook-card::after{position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 70% 20%,rgba(255,255,255,.52),transparent 42%);content:""}
-    .lookbook-card:nth-child(4n+2){background:linear-gradient(145deg,#e7ddd5,#b49b8b)}
-    .lookbook-card:nth-child(4n+3){background:linear-gradient(145deg,#e4e6dc,#a4a58c)}
-    .lookbook-card:nth-child(4n){background:linear-gradient(145deg,#e4dfe8,#b2a5b6)}
-    .lookbook-card:nth-child(5n+1){min-height:19rem}
-    .lookbook-card:hover::before{transform:rotate(0) scale(1.04)}
-    .lookbook-card .eyebrow{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
-    .lookbook-card h2{max-width:13ch;margin:.45rem 0 0;font:italic clamp(1.35rem,2vw,2rem)/1.1 var(--serif)}
-    @media(max-width:850px){.lookbook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:480px){.lookbook-grid{gap:.65rem}.lookbook-card,.lookbook-card:nth-child(5n+1){min-height:13rem;padding:1rem}}
-    @media(prefers-reduced-motion:reduce){.lookbook-card::before{transition:none}}
+    :root {
+      --lb-bg: #faf6f0;
+      --lb-ink: #1f1b18;
+      --lb-muted: #6b6257;
+      --lb-gold: #9a8156;
+      --lb-gold-light: #e6c98f;
+      --lb-border: #ded5c9;
+    }
+    body {
+      background: var(--lb-bg);
+      color: var(--lb-ink);
+    }
+    .lb-wrap {
+      width: min(1240px, 92%);
+      margin: 0 auto;
+    }
+    .lb-hero {
+      padding: 2.8rem 0 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--lb-border);
+      background: linear-gradient(135deg, #f1ebe1 0%, #faf6f0 60%, #ece4d7 100%);
+    }
+    .lb-eyebrow {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--lb-gold);
+      margin-bottom: 0.5rem;
+    }
+    .lb-h1 {
+      margin: 0;
+      font: 400 clamp(2.2rem, 4.5vw, 3.3rem)/1.08 Georgia, 'Times New Roman', serif;
+      color: var(--lb-ink);
+    }
+    .lb-intro {
+      max-width: 44rem;
+      margin: 0.9rem auto 0;
+      color: var(--lb-muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+    .lb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 1.35rem 0 1rem;
+      border-bottom: 1px solid var(--lb-border);
+    }
+    .lb-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .lb-tab {
+      padding: 0.52rem 0.92rem;
+      border: 1px solid var(--lb-border);
+      background: #fff;
+      color: var(--lb-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-tab.active {
+      background: var(--lb-ink);
+      border-color: var(--lb-ink);
+      color: #f6f2eb;
+    }
+    .lb-count {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--lb-muted);
+    }
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.5rem 0 4rem;
+    }
+    .lookbook-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      padding: 1.2rem;
+      background: #e6dfd4;
+      border: 1px solid var(--lb-border);
+      text-decoration: none;
+      color: #faf6f0;
+      isolation: isolate;
+    }
+    .lookbook-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 8%;
+      z-index: -2;
+      transition: transform 0.48s ease;
+    }
+    .lookbook-card:hover img {
+      transform: scale(1.045);
+    }
+    .lookbook-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        to top,
+        rgba(20, 16, 13, 0.86) 0%,
+        rgba(20, 16, 13, 0.42) 38%,
+        rgba(20, 16, 13, 0.04) 70%
+      );
+    }
+    .lb-wm {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      padding: 0.24rem 0.42rem;
+      background: rgba(20, 16, 13, 0.48);
+      color: var(--lb-gold-light);
+      font: 600 0.72rem/1 Georgia, 'Times New Roman', serif;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+    .lookbook-card .eyebrow {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lb-gold-light);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+    .lookbook-card h2 {
+      max-width: 14ch;
+      margin: 0.3rem 0 0;
+      font: italic 400 clamp(1.18rem, 1.8vw, 1.65rem)/1.12 Georgia, 'Times New Roman', serif;
+      color: #faf6f0;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+    }
+    .lb-cta {
+      margin-top: 0.45rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 240, 0.9);
+    }
+    @media (max-width: 900px) {
+      .lookbook-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 480px) {
+      .lookbook-grid {
+        gap: 0.68rem;
+      }
+      .lookbook-card {
+        padding: 0.88rem;
+      }
+    }
   </style>
-</head>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body>
-<header data-site-header></header>
-<main>
-  <section class="pagehero"><span class="eyebrow">Editorial</span><h1>Lookbook</h1></section>
-  <section class="section">
-    <p class="lookbook-intro">A study in soft colour, thoughtful layers and silhouettes made to move with you. Explore the collection through a quieter editorial lens.</p>
-    <div class="lookbook-grid" aria-label="Wards Collection editorial lookbook">
-      <article class="lookbook-card"><span class="eyebrow">Colour story</span><h2>Azure Floral</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Charcoal Bloom</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Dresses</span><h2>Chelsea Dress</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">The palette</span><h2>A Warda Colour Story</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Dusty Blue</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Co-ords</span><h2>The Essential Set</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Abayas</span><h2>Kensington</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Lavender Mist</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Lilac Meadow</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Outerwear</span><h2>The London Coat</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Co-ords</span><h2>Mayfair</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Midnight Bloom</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Mocha Blossom</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Oatmeal Bloom</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Plum Elegance</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Rose Garden</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Sage Blossom</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Sage Breeze</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Sage Garden</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Dresses</span><h2>The Signature Dress</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Sky Whisper</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Sunshine</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Taupe Blossom</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Teal Blossom</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Longer styles</span><h2>Longer Silhouettes</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Separates</span><h2>Tops &amp; Blouses</h2></article>
-      <article class="lookbook-card"><span class="eyebrow">Wide tops</span><h2>Wide Tops Collection</h2></article>
-    </div>
-  </section>
-</main>
-<footer data-site-footer></footer>
-<div id="bagRoot"></div>
-<script src="app.js"></script>
+  <header data-site-header></header>
+
+  <main>
+    <section class="lb-hero">
+      <div class="lb-wrap">
+        <span class="lb-eyebrow">Editorial</span>
+        <h1 class="lb-h1">Lookbook</h1>
+        <p class="lb-intro">
+          A study in soft colour, thoughtful layers and silhouettes made to move with you. Tap any editorial look below to view colours, sizes and styling details.
+        </p>
+      </div>
+    </section>
+
+    <section class="lb-wrap">
+      <div class="lb-toolbar">
+        <div class="lb-tabs" role="tablist" aria-label="Filter lookbook by category">
+          <button type="button" class="lb-tab active" data-lb-filter="All">All Looks</button>
+          <button type="button" class="lb-tab" data-lb-filter="Wide Tops">Wide Tops</button>
+          <button type="button" class="lb-tab" data-lb-filter="Dresses &amp; Abayas">Dresses &amp; Abayas</button>
+          <button type="button" class="lb-tab" data-lb-filter="Outerwear &amp; Co-Ords">Outerwear &amp; Co-Ords</button>
+          <button type="button" class="lb-tab" data-lb-filter="Winter Edit">Winter Edit</button>
+        </div>
+        <p class="lb-count" id="lbCount">Showing 37 editorial looks</p>
+      </div>
+
+      <div class="lookbook-grid" id="lbGrid" aria-label="Wards Collection editorial lookbook"></div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+  <div id="bagRoot"></div>
+
+  <script src="app.js?v=9"></script>
+  <script src="bag.js?v=2"></script>
+  <script>
+    (() => {
+      const LOOKS = [
+        { cat: 'Wide Tops', eyebrow: 'Colour story', title: 'Azure Floral', img: 'azure-floral.jpg', href: 'product.html?id=WT-03' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Charcoal Bloom', img: 'charcoal-bloom.jpg', href: 'product.html?id=WT-16' },
+        { cat: 'Dresses & Abayas', eyebrow: 'Dresses', title: 'Chelsea Dress', img: 'chelsea-dress.jpg', href: 'product.html?id=WC-002' },
+        { cat: 'Outerwear & Co-Ords', eyebrow: 'The palette', title: 'A Warda Colour Story', img: 'colour-story.jpg', href: 'collections.html' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Dusty Blue', img: 'dusty-blue.jpg', href: 'product.html?id=WT-09' },
+        { cat: 'Outerwear & Co-Ords', eyebrow: 'Co-ords', title: 'The Essential Set', img: 'essential-set.jpg', href: 'product.html?id=WC-006' },
+        { cat: 'Dresses & Abayas', eyebrow: 'Abayas', title: 'Kensington', img: 'kensington-abaya.jpg', href: 'product.html?id=WC-003' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Lavender Mist', img: 'lavender-mist.jpg', href: 'product.html?id=WT-08' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Lilac Meadow', img: 'lilac-meadow.jpg', href: 'product.html?id=WT-14' },
+        { cat: 'Outerwear & Co-Ords', eyebrow: 'Outerwear', title: 'The London Coat', img: 'london-coat.jpg', href: 'product.html?id=WC-005' },
+        { cat: 'Outerwear & Co-Ords', eyebrow: 'Co-ords', title: 'Mayfair', img: 'mayfair-coord.jpg', href: 'product.html?id=WC-004' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Midnight Bloom', img: 'midnight-bloom.jpg', href: 'product.html?id=WT-10' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Mocha Blossom', img: 'mocha-blossom.jpg', href: 'product.html?id=WT-11' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Oatmeal Bloom', img: 'oatmeal-bloom.jpg', href: 'product.html?id=WT-12' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Plum Elegance', img: 'plum-elegance.jpg', href: 'product.html?id=WT-07' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Rose Garden', img: 'rose-garden.jpg', href: 'product.html?id=WT-01' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Sage Blossom', img: 'sage-blossom.jpg', href: 'product.html?id=WT-17' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Sage Breeze', img: 'sage-breeze.jpg', href: 'product.html?id=WT-02' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Sage Garden', img: 'sage-garden.jpg', href: 'product.html?id=WT-13' },
+        { cat: 'Dresses & Abayas', eyebrow: 'Dresses', title: 'The Signature Dress', img: 'signature-dress.jpg', href: 'product.html?id=WC-001' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Sky Whisper', img: 'sky-whisper.jpg', href: 'product.html?id=WT-06' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Sunshine', img: 'sunshine.jpg', href: 'product.html?id=WT-04' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Taupe Blossom', img: 'taupe-blossom.jpg', href: 'product.html?id=WT-15' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Teal Blossom', img: 'teal-blossom.jpg', href: 'product.html?id=WT-05' },
+        { cat: 'Dresses & Abayas', eyebrow: 'Longer styles', title: 'Longer Silhouettes', img: 'longer-styles.jpg', href: 'longer-styles.html' },
+        { cat: 'Wide Tops', eyebrow: 'Separates', title: 'Tops & Blouses', img: 'tops-blouses.jpg', href: 'wide-tops.html' },
+        { cat: 'Wide Tops', eyebrow: 'Wide tops', title: 'Wide Tops Collection', img: 'wide-tops-overview.jpg', href: 'wide-tops.html' },
+
+        { cat: 'Winter Edit', eyebrow: 'Winter Group 01', title: 'Belgravia Ivory', img: 'winter_01_belgravia_ivory_1797253320045.jpg', href: 'winter-collection.html#winter-group-01' },
+        { cat: 'Winter Edit', eyebrow: 'Winter Group 02', title: 'Mayfair Oxblood', img: 'winter_02_mayfair_burgundy_1797253320981.jpg', href: 'winter-collection.html#winter-group-02' },
+        { cat: 'Winter Edit', eyebrow: 'Winter Group 03', title: 'Kensington Camel', img: 'winter_03_kensington_camel_1797253321508.jpg', href: 'winter-collection.html#winter-group-03' },
+        { cat: 'Winter Edit', eyebrow: 'Winter Group 04', title: 'Chelsea Noir', img: 'winter_04_chelsea_noir_1797253320749.jpg', href: 'winter-collection.html#winter-group-04' },
+        { cat: 'Winter Edit', eyebrow: 'Winter Group 05', title: 'Knightsbridge Emerald', img: 'winter_05_knightsbridge_emerald_1797253322802.jpg', href: 'winter-collection.html#winter-group-05' },
+        { cat: 'Winter Edit', eyebrow: 'Winter Group 06', title: 'Marylebone Slate', img: 'winter_06_marylebone_slate_1797253323860.jpg', href: 'winter-collection.html#winter-group-06' },
+        { cat: 'Winter Edit', eyebrow: 'Winter Group 07', title: 'Savile Oatmeal', img: 'winter_07_savile_oatmeal_1797274280250.jpg', href: 'winter-collection.html#winter-group-07' },
+        { cat: 'Winter Edit', eyebrow: 'Winter Group 08', title: 'Sloane Espresso', img: 'winter_08_sloane_espresso_1797274280163.jpg', href: 'winter-collection.html#winter-group-08' },
+        { cat: 'Winter Edit', eyebrow: 'Winter Group 09', title: 'Piccadilly Olive', img: 'winter_09_piccadilly_olive_1797274281374.jpg', href: 'winter-collection.html#winter-group-09' },
+        { cat: 'Winter Edit', eyebrow: 'Winter Group 10', title: 'Royal Midnight Navy', img: 'winter_10_royal_navy_1797274281569.jpg', href: 'winter-collection.html#winter-group-10' }
+      ];
+
+      let activeCat = 'All';
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+      function render() {
+        const list = activeCat === 'All' ? LOOKS : LOOKS.filter(item => item.cat === activeCat);
+        const grid = document.getElementById('lbGrid');
+        const count = document.getElementById('lbCount');
+        if (count) count.textContent = `Showing ${list.length} editorial look${list.length === 1 ? '' : 's'}`;
+        if (!grid) return;
+        grid.innerHTML = list.map(item => `
+          <a class="lookbook-card" href="${esc(item.href)}">
+            <img src="${esc(item.img)}" alt="${esc(item.title)}" loading="lazy">
+            <span class="lb-wm" aria-hidden="true">WC</span>
+            <span class="eyebrow">${esc(item.eyebrow)}</span>
+            <h2>${esc(item.title)}</h2>
+            <span class="lb-cta">Explore →</span>
+          </a>
+        `).join('');
+      }
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('[data-lb-filter]');
+        if (!btn) return;
+        activeCat = btn.dataset.lbFilter;
+        document.querySelectorAll('[data-lb-filter]').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+
+      document.addEventListener('DOMContentLoaded', render);
+      render();
+    })();
+  </script>
 </body>
 </html>
