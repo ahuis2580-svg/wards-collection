@@ -612,7 +612,7 @@ function buildShell() {
     bagRoot.id = 'bagRoot';
     document.body.appendChild(bagRoot);
   }
-  bagRoot.innerHTML = `<div class="drawer-backdrop" data-bag-backdrop></div><aside class="bag-drawer" aria-label="Shopping bag"><div class="baghead"><h2>Your Bag</h2><button class="bag-close" data-bag-close aria-label="Close bag">×</button></div><div class="bag-items" id="bagItems"></div><div class="bagfoot"><p>Prices, stock and delivery charges will be confirmed before an order is accepted. Live payment is not connected.</p><button id="availabilityBtn" class="btn dark">Request availability</button></div></aside>`;
+  bagRoot.innerHTML = `<div class="drawer-backdrop" data-bag-backdrop></div><aside class="bag-drawer" aria-label="Shopping bag"><div class="baghead"><h2>Your Bag</h2><button class="bag-close" data-bag-close aria-label="Close bag">×</button></div><div class="bag-items" id="bagItems"></div><div class="bagfoot"><p>Prices, stock and delivery charges will be confirmed before an order is accepted. Live payment is not connected.</p><button id="availabilityBtn" class="btn dark">Proceed to Checkout</button></div></aside>`;
 }
 
 function renderBag() {
@@ -720,9 +720,15 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('[data-bag-open]')?.addEventListener('click', openBag);
   document.querySelector('[data-bag-close]')?.addEventListener('click', closeBag);
   document.querySelector('[data-bag-backdrop]')?.addEventListener('click', closeBag);
+  
   document.getElementById('availabilityBtn')?.addEventListener('click', () => {
-    window.location.href = 'mailto:wardsugc@gmail.com?subject=' + encodeURIComponent('Wards Collection availability enquiry') + '&body=' + encodeURIComponent('Please confirm availability:\n\n' + bag.map(item => `${item.name} (${item.id}) · ${item.color || ''} · Size ${item.size || ''} × ${item.qty || 1}`).join('\n'));
+    if (!bag.length) {
+      alert('Your shopping bag is empty.');
+      return;
+    }
+    window.location.href = '/checkout.html';
   });
+
   initContactForm();
   initShop();
   initHome();
