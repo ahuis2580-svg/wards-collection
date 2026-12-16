@@ -1,29 +1,246 @@
+
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Complete your Warda Collection order securely with PayPal or an eligible debit or credit card.">
-  <meta name="paypal-client-id" content="sb">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Secure checkout at Warda Collection.">
   <title>Checkout | Warda Collection</title>
-  <link rel="stylesheet" href="styles.css?v=7"><link rel="stylesheet" href="storefront.css?v=6"><link rel="stylesheet" href="bag.css?v=2"><link rel="stylesheet" href="ecommerce.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="storefront.css?v=6">
+  <link rel="stylesheet" href="bag.css?v=2">
+  <link rel="stylesheet" href="ecommerce.css?v=1">
 </head>
-<body><a class="skip-link" href="#checkoutPanel">Skip to checkout</a><header data-site-header></header>
+<body>
+<header data-site-header></header>
 <main>
-  <section id="checkoutPanel">
-    <form class="checkout-form" id="checkoutForm">
-      <p class="eyebrow">Secure checkout</p><h1>Delivery details</h1>
-      <label for="shippingName">Full name<input id="shippingName" name="name" autocomplete="name" required maxlength="100"></label>
-      <label for="shippingEmail">Email address<input id="shippingEmail" name="email" type="email" autocomplete="email" required maxlength="254"></label>
-      <div class="checkout-two"><label for="shippingCountry">Country<select id="shippingCountry" name="country" autocomplete="country" required><option value="">Choose country</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="IE">Ireland</option><option value="FR">France</option><option value="DE">Germany</option><option value="ES">Spain</option><option value="IT">Italy</option><option value="NL">Netherlands</option><option value="AE">United Arab Emirates</option><option value="SA">Saudi Arabia</option><option value="CA">Canada</option><option value="AU">Australia</option></select></label><label for="shippingCity">Town / city<input id="shippingCity" name="city" autocomplete="address-level2" required maxlength="100"></label></div>
-      <label for="shippingAddress">Address<input id="shippingAddress" name="address" autocomplete="street-address" required maxlength="200"></label>
-      <label for="shippingPostcode">Postcode / ZIP<input id="shippingPostcode" name="postcode" autocomplete="postal-code" required maxlength="24"></label>
-      <p class="payment-note">Pay with PayPal or, where available, choose debit or credit card for guest checkout. Payment options are provided by PayPal.</p>
-      <p id="paymentError" class="payment-error" role="alert" aria-live="polite"></p><div id="paypalButtons"></div>
-    </form>
-    <aside class="checkout-summary"><h2>Your order</h2><label class="checkout-currency" for="checkoutCurrency">Currency <select id="checkoutCurrency" aria-label="Checkout currency"><option value="GBP">GBP £</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="AED">AED د.إ</option><option value="SAR">SAR ﷼</option><option value="CAD">CAD C$</option><option value="AUD">AUD A$</option></select></label><div id="checkoutItems"></div><div class="checkout-totals"><p><span>Subtotal</span><strong data-checkout-subtotal></strong></p><p><span>Shipping</span><strong data-checkout-shipping></strong></p><p><strong>Total</strong><strong data-checkout-total></strong></p></div><a href="/shop.html">Continue shopping</a></aside>
-  </section>
-  <section id="orderConfirmation" class="order-confirmation" hidden><p class="eyebrow">Order confirmed</p><h1>Thank you, <span data-confirmation-name></span>.</h1><p>Your payment was captured successfully. Your order reference is <strong data-confirmation-id></strong>.</p><p>We’ll use the email address supplied at checkout to send your order update.</p><a class="store-button" href="/shop.html">Continue shopping</a></section>
-</main><footer data-site-footer></footer><div id="bagRoot"></div>
-<script>window.PAYPAL_CLIENT_ID = document.querySelector('meta[name="paypal-client-id"]').content || 'sb';</script>
-<script src="app.js?v=9"></script><script src="storefront.js?v=9"></script><script src="bag.js?v=2"></script>
-</body></html>
+<section id="checkoutPanel">
+  <form class="checkout-form" id="checkoutForm">
+    <p class="eyebrow">Secure checkout</p>
+    <h1>Delivery details</h1>
+
+    <label>Full name
+      <input name="name" autocomplete="name" required maxlength="100">
+    </label>
+
+    <label>Email address
+      <input name="email" type="email" autocomplete="email" required>
+    </label>
+
+    <label>Country
+      <select name="country" required>
+        <option value="GB">United Kingdom</option>
+      </select>
+    </label>
+
+    <label>Town / city
+      <input name="city" autocomplete="address-level2" required>
+    </label>
+
+    <label>Address
+      <input name="address" autocomplete="street-address" required>
+    </label>
+
+    <label>Postcode
+      <input name="postcode" autocomplete="postal-code" required>
+    </label>
+
+    <p class="payment-note">
+      Secure payment powered by Stripe.
+      Test mode only. No real payments.
+    </p>
+
+    <p id="paymentError" role="alert"></p>
+
+    <button type="submit" id="stripeButton" class="btn dark" disabled>
+      Continue to Secure Payment
+    </button>
+  </form>
+
+  <aside class="checkout-summary">
+    <h2>Your order</h2>
+    <p>Currency: GBP £</p>
+    <div id="checkoutItems"></div>
+
+    <div class="checkout-totals">
+      <p><span>Subtotal</span>
+        <strong id="subtotal">Pending</strong>
+      </p>
+      <p><span>Shipping</span>
+        <strong id="shipping">Pending</strong>
+      </p>
+      <p><strong>Total</strong>
+        <strong id="total">Pending</strong>
+      </p>
+    </div>
+
+    <p>UK delivery £4.95. Free delivery on orders of £75 or more.</p>
+    <a href="/shop.html">Continue shopping</a>
+  </aside>
+</section>
+</main>
+
+<footer data-site-footer></footer>
+<div id="bagRoot"></div>
+
+<script src="app.js?v=10"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const API = 'https://warda-stripe-checkout.a-huis2580.workers.dev';
+  const form = document.getElementById('checkoutForm');
+  const button = document.getElementById('stripeButton');
+  const error = document.getElementById('paymentError');
+  const itemsBox = document.getElementById('checkoutItems');
+
+  const money = value => new Intl.NumberFormat('en-GB', {
+    style: 'currency',
+    currency: 'GBP'
+  }).format(value);
+
+  let items = [];
+  let ready = false;
+
+  try {
+    items = JSON.parse(localStorage.getItem('wardsBag') || '[]');
+    if (!Array.isArray(items)) items = [];
+  } catch {
+    items = [];
+  }
+
+  function showItems() {
+    itemsBox.replaceChildren();
+
+    for (const item of items) {
+      const row = document.createElement('p');
+      row.textContent =
+        item.name + ' · ' + item.color +
+        ' · Size ' + item.size +
+        ' × ' + item.qty;
+      itemsBox.appendChild(row);
+    }
+  }
+
+  showItems();
+
+  const sessionId = new URLSearchParams(location.search).get('session_id');
+
+  if (sessionId) {
+    try {
+      const response = await fetch(
+        API + '/api/checkout-status?session_id=' +
+        encodeURIComponent(sessionId)
+      );
+      const status = await response.json();
+
+      if (response.ok && status.paid === true && status.sandbox === true) {
+        error.textContent =
+          'Test payment successful. Reference: ' +
+          (status.orderRef || status.sessionId);
+        return;
+      }
+
+      error.textContent = 'Payment has not been confirmed.';
+    } catch {
+      error.textContent = 'Unable to verify payment status.';
+    }
+    return;
+  }
+
+  if (!items.length) {
+    itemsBox.textContent = 'Your shopping bag is empty.';
+    return;
+  }
+
+  try {
+    const response = await fetch('/products.json', {
+      cache: 'no-store'
+    });
+
+    if (!response.ok) throw new Error('Catalogue unavailable.');
+
+    const products = await response.json();
+    let subtotal = 0;
+
+    for (const item of items) {
+      const product = products.find(p => p.id === item.id);
+      const price = Number(product?.priceGbp);
+      const qty = Number(item.qty);
+
+      if (!Number.isFinite(price) || price <= 0 ||
+          !Number.isInteger(qty) || qty < 1) {
+        throw new Error('Product prices need to be confirmed.');
+      }
+
+      subtotal += Math.round(price * 100) * qty;
+    }
+
+    subtotal /= 100;
+    const shipping = subtotal >= 75 ? 0 : 4.95;
+
+    document.getElementById('subtotal').textContent = money(subtotal);
+    document.getElementById('shipping').textContent = money(shipping);
+    document.getElementById('total').textContent = money(subtotal + shipping);
+
+    ready = true;
+    button.disabled = false;
+  } catch (err) {
+    error.textContent = err.message;
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!ready || !form.reportValidity()) return;
+
+    button.disabled = true;
+    button.textContent = 'Connecting to Stripe...';
+    error.textContent = '';
+
+    try {
+      const response = await fetch(
+        API + '/api/create-checkout-session',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            items: items.map(item => ({
+              id: item.id,
+              qty: Number(item.qty),
+              color: item.color,
+              size: item.size
+            })),
+            shipping: Object.fromEntries(new FormData(form)),
+            returnOrigin: location.origin
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Checkout unavailable.');
+      }
+
+      if (result.sandbox !== true) {
+        throw new Error('Test mode is required.');
+      }
+
+      const url = new URL(result.url);
+
+      if (url.origin !== 'https://checkout.stripe.com') {
+        throw new Error('Invalid payment address.');
+      }
+
+      location.href = url.href;
+    } catch (err) {
+      error.textContent = err.message;
+      button.disabled = false;
+      button.textContent = 'Continue to Secure Payment';
+    }
+  });
+});
+</script>
+</body>
+</html>
