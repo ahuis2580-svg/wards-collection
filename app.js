@@ -72,7 +72,7 @@ function productCard(product) {
   const options = items => (items || []).map(item => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join('');
   return `<article class="product-card">
     <a href="${SITE_BASE}product.html?id=${encodeURIComponent(product.id)}">
-      <img src="${SITE_BASE}${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy">
+<img src="${escapeHtml(product.img.startsWith('https://') ? product.img : SITE_BASE + product.img)}" alt="${escapeHtml(product.name)}" loading="lazy">
       <div class="product-info"><p class="product-category">${escapeHtml(product.cat || '')}</p><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.desc || '')}</p></div>
     </a>
     <div class="product-options">
