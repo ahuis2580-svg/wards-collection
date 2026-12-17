@@ -1097,5 +1097,31 @@
       "XXL"
     ],
     "desc": "A relaxed premium top and wide-leg trouser set."
+  } 
+,
+  {
+    "id": "SS-10",
+    "name": "Warda Colourblock Elegance Scarf",
+    "cat": "Printed Scarves",
+    "price": 14.99,
+    "priceGbp": 14.99,
+    "img": "https://cf.cjdropshipping.com/43936a21-a22c-463d-93b6-5ead8d1ba44e.jpg",
+    "colors": [
+      "Yellow & Coffee",
+      "Red & Blue",
+      "Orange & Pink",
+      "Rose Red & Army Green"
+    ],
+    "sizes": [
+      "180 × 90cm"
+    ],
+    "desc": "Elegant floral scarf with beautiful colour combinations for everyday and occasion styling.",
+    "fabric": "Imitation Silk",
+    "colorImages": {
+      "Yellow & Coffee": "https://cf.cjdropshipping.com/43936a21-a22c-463d-93b6-5ead8d1ba44e.jpg",
+      "Red & Blue": "https://cf.cjdropshipping.com/2061/14859999697702.jpg",
+      "Orange & Pink": "https://cf.cjdropshipping.com/2061/5219400652432.jpg",
+      "Rose Red & Army Green": "https://cf.cjdropshipping.com/2061/749637250935.jpg"
+    }
   }
 ]
