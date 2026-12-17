@@ -621,7 +621,7 @@ function renderBag() {
   if (!bag.length) { element.innerHTML = '<p>Your bag is empty.</p>'; return; }
   element.innerHTML = bag.map(item => {
     const key = item.variantId || item.id;
-    return `<article class="bag-item"><img src="${SITE_BASE}${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}"><div><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.color || '')}${item.size ? ` · Size ${escapeHtml(item.size)}` : ''}</p><div class="qty-controls"><button data-minus="${escapeHtml(key)}" aria-label="Decrease quantity">−</button><span>${item.qty || 1}</span><button data-plus="${escapeHtml(key)}" aria-label="Increase quantity">+</button></div><button class="remove-btn" data-remove="${escapeHtml(key)}">Remove</button></div></article>`;
+    return `<article class="bag-item"><img src="${escapeHtml(item.img.startsWith('https://') ? item.img : SITE_BASE + item.img)}" alt="${escapeHtml(item.name)}"><div><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.color || '')}${item.size ? ` · Size ${escapeHtml(item.size)}` : ''}</p><div class="qty-controls"><button data-minus="${escapeHtml(key)}" aria-label="Decrease quantity">−</button><span>${item.qty || 1}</span><button data-plus="${escapeHtml(key)}" aria-label="Increase quantity">+</button></div><button class="remove-btn" data-remove="${escapeHtml(key)}">Remove</button></div></article>`;
   }).join('');
   element.querySelectorAll('[data-minus]').forEach(button => button.onclick = () => changeQty(button.dataset.minus, -1));
   element.querySelectorAll('[data-plus]').forEach(button => button.onclick = () => changeQty(button.dataset.plus, 1));
