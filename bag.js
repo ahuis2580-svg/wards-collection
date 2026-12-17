@@ -87,7 +87,8 @@
     else list.innerHTML = bag.map((item, index) => {
       const key = item.variantId || `${item.id}|${item.color || ''}|${item.size || ''}`;
       const price = Number.isFinite(Number(item.price)) ? Number(item.price) : getPrice(item);
-      return `<article class="bag-item" data-bag-key="${escape(key)}"><img src="/${escape(item.img || '')}" alt="${escape(item.name || 'Product')}" loading="lazy"><div class="bag-item-copy"><h3>${escape(item.name)}</h3><p>${escape(item.color || '')} · Size ${escape(item.size || '')}</p><p class="bag-line-price">${money(price * (Number(item.qty) || 1))}</p><div class="qty-controls"><button type="button" data-qty="-1" data-key="${escape(key)}" aria-label="Decrease quantity">−</button><span>${Number(item.qty) || 1}</span><button type="button" data-qty="1" data-key="${escape(key)}" aria-label="Increase quantity">+</button></div><button type="button" class="remove-btn" data-remove-key="${escape(key)}">Remove</button></div></article>`;
+      return `<article class="bag-item" data-bag-key="${escape(key)}"><img 
+     src="${escape(String(item.img || '').startsWith('https://cf.cjdropshipping.com/') ? item.img : '/' + (item.img || ''))}" alt="${escape(item.name || 'Product')}" loading="lazy"><div class="bag-item-copy"><h3>${escape(item.name)}</h3><p>${escape(item.color || '')} · Size ${escape(item.size || '')}</p><p class="bag-line-price">${money(price * (Number(item.qty) || 1))}</p><div class="qty-controls"><button type="button" data-qty="-1" data-key="${escape(key)}" aria-label="Decrease quantity">−</button><span>${Number(item.qty) || 1}</span><button type="button" data-qty="1" data-key="${escape(key)}" aria-label="Increase quantity">+</button></div><button type="button" class="remove-btn" data-remove-key="${escape(key)}">Remove</button></div></article>`;
     }).join('');
     const subtotal = bag.reduce((sum, item) => sum + (Number(item.price) || getPrice(item)) * (Number(item.qty) || 1), 0);
     root.querySelector('[data-bag-subtotal]').textContent = money(subtotal);
@@ -105,9 +106,11 @@
     document.body.append(node);
   }
   function renderModal() {
-    const modal = document.getElementById('productModal'); if (!modal || !activeProduct) return;
-    modal.querySelector('[data-modal-image]').src = `/${activeProduct.img}`;
-    modal.querySelector('[data-modal-image]').alt = activeProduct.name;
+    const modal = document.getElementById('productModal');
+if (!modal || !activeProduct) return;
+const modalImage = activeProduct.id === 'SS-10' ? (activeProduct.colorImages?.[selectedColor] || activeProduct.img) : activeProduct.img;
+modal.querySelector('[data-modal-image]').src = String(modalImage || '').startsWith('https://cf.cjdropshipping.com/') ? modalImage : '/' + modalImage;
+modal.querySelector('[data-modal-image]').alt = activeProduct.name;
     modal.querySelector('[data-modal-category]').textContent = activeProduct.cat || 'Warda Collection';
     modal.querySelector('#modalName').textContent = activeProduct.name;
     modal.querySelector('[data-modal-price]').textContent = money(getPrice(activeProduct));
