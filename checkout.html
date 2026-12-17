@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="storefront.css?v=6">
   <link rel="stylesheet" href="bag.css?v=2">
   <link rel="stylesheet" href="ecommerce.css?v=1">
-</head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
 <header data-site-header></header>
 <main>
@@ -17,50 +17,39 @@
   <form class="checkout-form" id="checkoutForm">
     <p class="eyebrow">Secure checkout</p>
     <h1>Delivery details</h1>
-
     <label>Full name
       <input name="name" autocomplete="name" required maxlength="100">
     </label>
-
     <label>Email address
       <input name="email" type="email" autocomplete="email" required>
     </label>
-
     <label>Country
       <select name="country" required>
         <option value="GB">United Kingdom</option>
       </select>
     </label>
-
     <label>Town / city
       <input name="city" autocomplete="address-level2" required>
     </label>
-
     <label>Address
       <input name="address" autocomplete="street-address" required>
     </label>
-
     <label>Postcode
       <input name="postcode" autocomplete="postal-code" required>
     </label>
-
     <p class="payment-note">
       Secure payment powered by Stripe.
       Test mode only. No real payments.
     </p>
-
     <p id="paymentError" role="alert"></p>
-
     <button type="submit" id="stripeButton" class="btn dark" disabled>
       Continue to Secure Payment
     </button>
   </form>
-
   <aside class="checkout-summary">
     <h2>Your order</h2>
     <p>Currency: GBP £</p>
     <div id="checkoutItems"></div>
-
     <div class="checkout-totals">
       <p><span>Subtotal</span>
         <strong id="subtotal">Pending</strong>
@@ -72,44 +61,41 @@
         <strong id="total">Pending</strong>
       </p>
     </div>
-
     <p>UK delivery £4.95. Free delivery on orders of £75 or more.</p>
     <a href="/shop.html">Continue shopping</a>
   </aside>
 </section>
 </main>
-
 <footer data-site-footer></footer>
 <div id="bagRoot"></div>
-
 <script src="app.js?v=10"></script>
-
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   const API = 'https://warda-stripe-checkout.a-huis2580.workers.dev';
+  const EXTRA_PRICES = {
+    'WC-W01': 248, 'WC-W02': 256, 'WC-W03': 242, 'WC-W04': 264, 'WC-W05': 268,
+    'WC-W06': 238, 'WC-W07': 246, 'WC-W08': 234, 'WC-W09': 274, 'WC-W10': 228,
+    'SS-01': 26, 'SS-02': 22, 'SS-03': 30, 'SS-04': 20, 'SS-05': 18,
+    'SS-06': 24, 'SS-07': 128, 'SS-08': 134, 'SS-09': 145
+  };
   const form = document.getElementById('checkoutForm');
   const button = document.getElementById('stripeButton');
   const error = document.getElementById('paymentError');
   const itemsBox = document.getElementById('checkoutItems');
-
   const money = value => new Intl.NumberFormat('en-GB', {
     style: 'currency',
     currency: 'GBP'
   }).format(value);
-
   let items = [];
   let ready = false;
-
   try {
     items = JSON.parse(localStorage.getItem('wardsBag') || '[]');
     if (!Array.isArray(items)) items = [];
   } catch {
     items = [];
   }
-
   function showItems() {
     itemsBox.replaceChildren();
-
     for (const item of items) {
       const row = document.createElement('p');
       row.textContent =
@@ -119,11 +105,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       itemsBox.appendChild(row);
     }
   }
-
   showItems();
-
-  const sessionId = new URLSearchParams(location.search).get('session_id');
-
+  const params = new URLSearchParams(location.search);
+  const sessionId = params.get('session_id');
   if (sessionId) {
     try {
       const response = await fetch(
@@ -131,70 +115,62 @@ document.addEventListener('DOMContentLoaded', async () => {
         encodeURIComponent(sessionId)
       );
       const status = await response.json();
-
       if (response.ok && status.paid === true && status.sandbox === true) {
+        try { localStorage.removeItem('wardsBag'); } catch {}
+        document.querySelectorAll('.bag-count,#bagCount,[data-bag-count]').forEach(el => {
+          el.textContent = '0';
+        });
         error.textContent =
-          'Test payment successful. Reference: ' +
-          (status.orderRef || status.sessionId);
+          'Test payment successful (' + money(status.amountTotalGbp || 0) +
+          '). Reference: ' + (status.orderRef || status.sessionId);
         return;
       }
-
       error.textContent = 'Payment has not been confirmed.';
     } catch {
       error.textContent = 'Unable to verify payment status.';
     }
     return;
   }
-
+  if (params.get('stripe_status') === 'cancelled') {
+    error.textContent = 'Checkout was cancelled. Your shopping bag items are still saved.';
+  }
   if (!items.length) {
     itemsBox.textContent = 'Your shopping bag is empty.';
     return;
   }
-
   try {
     const response = await fetch('/products.json', {
       cache: 'no-store'
     });
-
     if (!response.ok) throw new Error('Catalogue unavailable.');
-
     const products = await response.json();
     let subtotal = 0;
-
     for (const item of items) {
       const product = products.find(p => p.id === item.id);
-      const price = Number(product?.priceGbp);
+      const price = Number(product?.priceGbp ?? product?.price ?? EXTRA_PRICES[item.id]);
       const qty = Number(item.qty);
-
       if (!Number.isFinite(price) || price <= 0 ||
           !Number.isInteger(qty) || qty < 1) {
         throw new Error('Product prices need to be confirmed.');
       }
-
       subtotal += Math.round(price * 100) * qty;
     }
-
     subtotal /= 100;
     const shipping = subtotal >= 75 ? 0 : 4.95;
-
     document.getElementById('subtotal').textContent = money(subtotal);
     document.getElementById('shipping').textContent = money(shipping);
     document.getElementById('total').textContent = money(subtotal + shipping);
-
     ready = true;
     button.disabled = false;
   } catch (err) {
     error.textContent = err.message;
   }
-
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!ready || !form.reportValidity()) return;
-
     button.disabled = true;
     button.textContent = 'Connecting to Stripe...';
     error.textContent = '';
-
     try {
       const response = await fetch(
         API + '/api/create-checkout-session',
@@ -215,23 +191,17 @@ document.addEventListener('DOMContentLoaded', async () => {
           })
         }
       );
-
       const result = await response.json();
-
       if (!response.ok) {
         throw new Error(result.error || 'Checkout unavailable.');
       }
-
       if (result.sandbox !== true) {
         throw new Error('Test mode is required.');
       }
-
       const url = new URL(result.url);
-
       if (url.origin !== 'https://checkout.stripe.com') {
         throw new Error('Invalid payment address.');
       }
-
       location.href = url.href;
     } catch (err) {
       error.textContent = err.message;
