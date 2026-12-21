@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "allProductsMatched": true,
+  "lastCheckedDate": "2026-12-21",
+  "productsChecked": 1,
+  "products": [
+    {
+      "id": "SS-10",
+      "productId": "89BA3F60-8F5B-4767-9558-D623856A89B5",
+      "productSku": "CJNSFJWJ00201",
+      "totalVariantsOnCj": 4,
+      "allColorsMatched": true,
+      "matches": [
+        {
+          "wardaColor": "Yellow & Coffee",
+          "expectedSku": "CJNSFJWJ00201-Yellow coffee",
+          "matched": true,
+          "hasVid": true,
+          "variantName": "Matching colour travel sunscreen scarves Yellow coffee"
+        },
+        {
+          "wardaColor": "Red & Blue",
+          "expectedSku": "CJNSFJWJ00201-Red blue",
+          "matched": true,
+          "hasVid": true,
+          "variantName": "Matching colour travel sunscreen scarves Red blue"
+        },
+        {
+          "wardaColor": "Orange & Pink",
+          "expectedSku": "CJNSFJWJ00201-Orange pink",
+          "matched": true,
+          "hasVid": true,
+          "variantName": "Matching colour travel sunscreen scarves Orange pink"
+        },
+        {
+          "wardaColor": "Rose Red & Army Green",
+          "expectedSku": "CJNSFJWJ00201-Rose red Army green",
+          "matched": true,
+          "hasVid": true,
+          "variantName": "Matching colour travel sunscreen scarves Rose red Army green"
+        }
+      ]
+    }
+  ]
+}

@@ -170,7 +170,7 @@
         "label": "BACK MOTIF",
         "src": "signature-grace-back.png",
         "pos": "48% 30%",
-        "scale": 2.0
+        "scale": 2
       }
     ],
     "highlights": [
@@ -1097,8 +1097,7 @@
       "XXL"
     ],
     "desc": "A relaxed premium top and wide-leg trouser set."
-  } 
-,
+  },
   {
     "id": "SS-10",
     "name": "Warda Colourblock Elegance Scarf",
@@ -1122,6 +1121,10 @@
       "Red & Blue": "https://cf.cjdropshipping.com/2061/14859999697702.jpg",
       "Orange & Pink": "https://cf.cjdropshipping.com/2061/5219400652432.jpg",
       "Rose Red & Army Green": "https://cf.cjdropshipping.com/2061/749637250935.jpg"
-    }
+    },
+    "cjVerified": true,
+    "cjProductSku": "CJNSFJWJ00201",
+    "cjProductId": "89BA3F60-8F5B-4767-9558-D623856A89B5",
+    "cjSyncedAt": "2026-12-21"
   }
 ]
