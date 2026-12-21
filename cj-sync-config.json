@@ -1,1 +1,37 @@
+{
+  "version": 1,
+  "syncRetailPricesFromCj": false,
+  "note": "No secret keys or wholesale prices here. Add new CJ-fulfilled Warda products under products[].",
+  "products": [
+    {
+      "id": "SS-10",
+      "name": "Warda Colourblock Elegance Scarf",
+      "cat": "Printed Scarves",
+      "price": 14.99,
+      "priceGbp": 14.99,
+      "desc": "Elegant floral scarf with beautiful colour combinations for everyday and occasion styling.",
+      "fabric": "Imitation Silk",
+      "sizes": [
+        "180 × 90cm"
+      ],
+      "cj": {
+        "productId": "89BA3F60-8F5B-4767-9558-D623856A89B5",
+        "productSku": "CJNSFJWJ00201",
+        "defaultLogistic": "CJPacket Ordinary",
+        "variantsByColor": {
+          "Yellow & Coffee": "CJNSFJWJ00201-Yellow coffee",
+          "Red & Blue": "CJNSFJWJ00201-Red blue",
+          "Orange & Pink": "CJNSFJWJ00201-Orange pink",
+          "Rose Red & Army Green": "CJNSFJWJ00201-Rose red Army green"
+        }
+      },
+      "fallbackImages": {
+        "Yellow & Coffee": "https://cf.cjdropshipping.com/43936a21-a22c-463d-93b6-5ead8d1ba44e.jpg",
+        "Red & Blue": "https://cf.cjdropshipping.com/2061/14859999697702.jpg",
+        "Orange & Pink": "https://cf.cjdropshipping.com/2061/5219400652432.jpg",
+        "Rose Red & Army Green": "https://cf.cjdropshipping.com/2061/749637250935.jpg"
+      }
+    }
+  ]
+}
 
