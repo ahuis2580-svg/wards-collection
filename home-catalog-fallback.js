@@ -37,7 +37,7 @@
         <a class="home-collection-group home-collection-group--wide" href="wide-tops.html">
           <img src="${imagePath('sage-breeze.jpg')}" alt="Printed wide-top designs" loading="lazy">
           <span class="home-collection-group-shade" aria-hidden="true"></span>
-          <span class="home-collection-group-copy"><span class="home-collection-group-number">03</span><strong>Wide Tops</strong><span class="home-collection-group-cta">Explore collection <span aria-hidden="true">↗</span></span></span>
+          <span class="home-collection-group-copy"><span class="home-collection-group-number">03</span><strong>Wide Tops Collection</strong><span class="home-collection-group-cta">Explore collection <span aria-hidden="true">↗</span></span></span>
         </a>
       </div>`;
     hero.insertAdjacentElement('afterend', section);

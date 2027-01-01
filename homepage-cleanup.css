@@ -209,6 +209,22 @@
     max-height: none;
   }
 }              
+@media (max-width: 1023px) {
+  .wc-hero-grid { display: flex; flex-direction: column; }
+  .wc-hero-media { order: -1; }
+}
+.home-page [data-site-header] {
+  position: absolute !important;
+  inset: 0 0 auto !important;
+  z-index: 1000 !important;
+  width: 100%;
+}
+.home-page .wc-header-inner {
+  background: rgba(246, 242, 235, .94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(154, 129, 86, .25);
+}
 /* Slice off ONLY the fake navbar and fake mini-footer from Collection Groups images on main page */
 .home-collections .collection-feature,
 .home-collections figure,

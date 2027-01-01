@@ -7,7 +7,10 @@ try {
   bag = [];
 }
 let wardsProducts = [];
-const SITE_BASE = '/';
+const SITE_BASE = new URL('.', document.currentScript.src).pathname;
+const assetUrl = path => /^https?:\/\//i.test(String(path))
+  ? String(path)
+  : new URL(String(path || '').replace(/^\/+/, ''), new URL(SITE_BASE, location.origin)).href;
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;',
   '<': '&lt;',
@@ -17,6 +20,7 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
 }[char]));
 
 function updateBagCount() {
+  if (window.WardaCommerce) return;
   const count = bag.reduce((total, item) => total + (Number(item.qty) || 1), 0);
   document.querySelectorAll('.bag-count,#bagCount').forEach(element => {
     element.textContent = count;
@@ -24,23 +28,39 @@ function updateBagCount() {
 }
 
 function saveBag() {
+  if (window.WardaCommerce) return;
   localStorage.setItem(BAG_KEY, JSON.stringify(bag));
   updateBagCount();
   renderBag();
 }
 
 function addToBag(product, color, size) {
+  if (window.WardaCommerce?.addVariant) {
+    if (window.WardaCommerce.addVariant(product, color, size)) window.WardaCommerce.openBag();
+    return;
+  }
   const selectedColor = color || (product.colors || [])[0] || 'Not specified';
   const selectedSize = size || (product.sizes || [])[0] || 'Not specified';
   const variantId = `${product.id}|${selectedColor}|${selectedSize}`;
   const existing = bag.find(item => item.variantId === variantId);
-  if (existing) existing.qty = (existing.qty || 1) + 1;
-  else bag.push({ id: product.id, variantId, name: product.name, cat: product.cat, img: product.img, color: selectedColor, size: selectedSize, qty: 1 });
+  if (existing) existing.qty = Math.min(99, (Number(existing.qty) || 1) + 1);
+  else bag.push({
+    id: product.id,
+    variantId,
+    name: product.name,
+    cat: product.cat,
+    img: product.colorImages?.[selectedColor] || product.img,
+    color: selectedColor,
+    size: selectedSize,
+    price: Number(product.price),
+    qty: 1
+  });
   saveBag();
   openBag();
 }
 
 function changeQty(id, difference) {
+  if (window.WardaCommerce) return;
   const item = bag.find(entry => entry.variantId === id || entry.id === id);
   if (!item) return;
   item.qty = (item.qty || 1) + difference;
@@ -49,6 +69,7 @@ function changeQty(id, difference) {
 }
 
 function removeFromBag(id) {
+  if (window.WardaCommerce) return;
   bag = bag.filter(entry => entry.variantId !== id && entry.id !== id);
   saveBag();
 }
@@ -62,7 +83,7 @@ async function loadProducts() {
     wardsProducts.sort((a, b) => (a.id.startsWith('WC') ? -1 : 1) - (b.id.startsWith('WC') ? -1 : 1));
     return wardsProducts;
   } catch (error) {
-    console.error('Could not load Wards Collection products:', error);
+    console.error('Could not load Warda Collection products:', error);
     wardsProducts = [];
     return wardsProducts;
   }
@@ -72,7 +93,7 @@ function productCard(product) {
   const options = items => (items || []).map(item => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join('');
   return `<article class="product-card">
     <a href="${SITE_BASE}product.html?id=${encodeURIComponent(product.id)}">
-<img src="${escapeHtml(product.img.startsWith('https://') ? product.img : SITE_BASE + product.img)}" alt="${escapeHtml(product.name)}" loading="lazy">
+<img src="${escapeHtml(assetUrl(product.img))}" alt="${escapeHtml(product.name)}" loading="lazy">
       <div class="product-info"><p class="product-category">${escapeHtml(product.cat || '')}</p><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.desc || '')}</p></div>
     </a>
     <div class="product-options">
@@ -100,13 +121,6 @@ function renderProducts(container, items) {
 }
 
 function injectMenuStyles() {
-  if (!document.getElementById('wc-google-fonts')) {
-    const fontLink = document.createElement('link');
-    fontLink.id = 'wc-google-fonts';
-    fontLink.rel = 'stylesheet';
-    fontLink.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap';
-    document.head.appendChild(fontLink);
-  }
   if (document.getElementById('wc-menu-styles')) return;
   const style = document.createElement('style');
   style.id = 'wc-menu-styles';
@@ -420,6 +434,13 @@ function injectMenuStyles() {
 
 function buildShell() {
   injectMenuStyles();
+  if (!document.querySelector('link[rel="icon"]')) {
+    const icon = document.createElement('link');
+    icon.rel = 'icon';
+    icon.type = 'image/svg+xml';
+    icon.href = `${SITE_BASE}favicon.svg`;
+    document.head.append(icon);
+  }
 
   const path = location.pathname.toLowerCase();
   const isHome = path === '/' || path.endsWith('/index.html');
@@ -433,7 +454,7 @@ function buildShell() {
           <button type="button" class="wc-icon-btn wc-menu-btn" data-wc-menu-open aria-label="Open navigation menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
-          <a class="wc-brand" href="${SITE_BASE}index.html" aria-label="Wards Collection"><img class="wc-brand-logo" src="${SITE_BASE}gold-logo.png.PNG" alt="Wards Collection — Modesty. Refined."></a>  
+          <a class="wc-brand" href="${SITE_BASE}index.html" aria-label="Warda Collection"><img class="wc-brand-logo" src="${SITE_BASE}gold-logo.png.PNG" alt="Warda Collection — Modesty. Refined."></a>
         </div>
 
         <nav class="wc-nav" aria-label="Main navigation">
@@ -485,7 +506,7 @@ function buildShell() {
 
       <section class="wc-search-panel" id="wcSearchPanel" aria-label="Store search">
         <form class="wc-search-form" id="wcSearchForm">
-          <input type="search" id="wcSearchInput" placeholder="Search abayas, kaftans, wide tops, taupe, ivory..." aria-label="Search Wards Collection products">
+          <input type="search" id="wcSearchInput" placeholder="Search abayas, kaftans, wide tops, taupe, ivory..." aria-label="Search Warda Collection products">
           <button type="submit" class="wc-search-submit">Search</button>
           <button type="button" class="wc-icon-btn" data-wc-search-close aria-label="Close search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -506,7 +527,7 @@ function buildShell() {
       <div class="wc-drawer-backdrop" data-wc-menu-close></div>
       <div class="wc-drawer-panel">
         <div class="wc-drawer-head">
-          <span>Wards Collection</span>
+          <span>Warda Collection</span>
           <button type="button" class="wc-icon-btn" data-wc-menu-close aria-label="Close navigation menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -600,10 +621,10 @@ function buildShell() {
   const footer = document.querySelector('[data-site-footer]');
   if (footer) {
     footer.innerHTML = `<footer class="site-footer"><div class="footer-grid">
-      <div><h3>WARDS COLLECTION</h3><p>Timeless modest fashion, designed in the UK.</p><a class="footer-email" href="mailto:wardsugc@gmail.com">Email Us: wardsugc@gmail.com</a></div>
+      <div><h3>Warda Collection</h3><p>Timeless modest fashion, designed in the UK.</p><a class="footer-email" href="mailto:wardsugc@gmail.com">Email Us: wardsugc@gmail.com</a></div>
       <div><h3>Shop</h3><a href="${SITE_BASE}shop.html">Shop All</a><a href="${SITE_BASE}timeless.html">Timeless Collection</a><a href="${SITE_BASE}new-arrivals.html">New Arrivals</a><a href="${SITE_BASE}sitemap.html">Sitemap</a></div>
       <div><h3>Help</h3><a href="${SITE_BASE}delivery-returns.html">Delivery &amp; Returns</a><a href="${SITE_BASE}faq.html">FAQs</a><a href="${SITE_BASE}contact.html">Contact</a></div><a href="${SITE_BASE}ugc.html">UGC Portfolio</a>
-      </div><div class="footer-bottom">© 2026 Wards Collection · Store preview · Live checkout not yet connected.</div></footer>`;
+      </div><div class="footer-bottom">© ${new Date().getFullYear()} Warda Collection</div></footer>`;
   }
 
   let bagRoot = document.getElementById('bagRoot');
@@ -612,16 +633,17 @@ function buildShell() {
     bagRoot.id = 'bagRoot';
     document.body.appendChild(bagRoot);
   }
-  bagRoot.innerHTML = `<div class="drawer-backdrop" data-bag-backdrop></div><aside class="bag-drawer" aria-label="Shopping bag"><div class="baghead"><h2>Your Bag</h2><button class="bag-close" data-bag-close aria-label="Close bag">×</button></div><div class="bag-items" id="bagItems"></div><div class="bagfoot"><p>Prices, stock and delivery charges will be confirmed before an order is accepted. Live payment is not connected.</p><button id="availabilityBtn" class="btn dark">Proceed to Checkout</button></div></aside>`;
+  bagRoot.replaceChildren();
 }
 
 function renderBag() {
+  if (window.WardaCommerce) return;
   const element = document.getElementById('bagItems');
   if (!element) return;
   if (!bag.length) { element.innerHTML = '<p>Your bag is empty.</p>'; return; }
   element.innerHTML = bag.map(item => {
     const key = item.variantId || item.id;
-    return `<article class="bag-item"><img src="${escapeHtml(item.img.startsWith('https://') ? item.img : SITE_BASE + item.img)}" alt="${escapeHtml(item.name)}"><div><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.color || '')}${item.size ? ` · Size ${escapeHtml(item.size)}` : ''}</p><div class="qty-controls"><button data-minus="${escapeHtml(key)}" aria-label="Decrease quantity">−</button><span>${item.qty || 1}</span><button data-plus="${escapeHtml(key)}" aria-label="Increase quantity">+</button></div><button class="remove-btn" data-remove="${escapeHtml(key)}">Remove</button></div></article>`;
+    return `<article class="bag-item"><img src="${escapeHtml(assetUrl(item.img))}" alt="${escapeHtml(item.name)}"><div><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.color || '')}${item.size ? ` · Size ${escapeHtml(item.size)}` : ''}</p><div class="qty-controls"><button data-minus="${escapeHtml(key)}" aria-label="Decrease quantity">−</button><span>${item.qty || 1}</span><button data-plus="${escapeHtml(key)}" aria-label="Increase quantity">+</button></div><button class="remove-btn" data-remove="${escapeHtml(key)}">Remove</button></div></article>`;
   }).join('');
   element.querySelectorAll('[data-minus]').forEach(button => button.onclick = () => changeQty(button.dataset.minus, -1));
   element.querySelectorAll('[data-plus]').forEach(button => button.onclick = () => changeQty(button.dataset.plus, 1));
@@ -629,11 +651,13 @@ function renderBag() {
 }
 
 function openBag() {
+  if (window.WardaCommerce) { window.WardaCommerce.openBag(); return; }
   document.querySelector('.bag-drawer')?.classList.add('open');
   document.querySelector('.drawer-backdrop')?.classList.add('open');
 }
 
 function closeBag() {
+  if (window.WardaCommerce) { window.WardaCommerce.closeBag(); return; }
   document.querySelector('.bag-drawer')?.classList.remove('open');
   document.querySelector('.drawer-backdrop')?.classList.remove('open');
 }
@@ -645,7 +669,7 @@ function initContactForm() {
     event.preventDefault?.();
     event.preventDefault();
     const data = new FormData(form);
-    const subject = 'Wards Collection enquiry: ' + (data.get('subject') || 'General enquiry');
+    const subject = 'Warda Collection enquiry: ' + (data.get('subject') || 'General enquiry');
     const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message') || ''}`;
     window.location.href = `mailto:wardsugc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
@@ -695,16 +719,48 @@ async function initProduct() {
   if (!container) return;
   await loadProducts();
   const id = new URLSearchParams(location.search).get('id');
-  const product = wardsProducts.find(entry => entry.id === id) || wardsProducts[0];
-  if (!product) { container.innerHTML = '<p>Product not found.</p>'; return; }
-  document.title = `${product.name} | Wards Collection`;
+  const product = wardsProducts.find(entry => entry.id === id);
+  if (!product) {
+    container.innerHTML = wardsProducts.length
+      ? '<p role="status">Product not found. <a href="shop.html">Browse the collection</a>.</p>'
+      : '<p role="alert">We could not load product details. Please refresh the page to try again.</p>';
+    return;
+  }
+  document.title = `${product.name} | Warda Collection`;
   const description = document.querySelector('meta[name="description"]');
-  if (description) description.content = product.desc || `${product.name} from Wards Collection.`;
+  if (description) description.content = product.desc || `${product.name} from Warda Collection.`;
   const canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.href = `${location.origin}${SITE_BASE}product.html?id=${encodeURIComponent(product.id)}`;
+  if (canonical) canonical.href = `https://wardacollection.com/product.html?id=${encodeURIComponent(product.id)}`;
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.desc || '',
+    image: assetUrl(product.img),
+    sku: product.id,
+    brand: { '@type': 'Brand', name: 'Warda Collection' },
+    offers: {
+      '@type': 'Offer',
+      url: canonical?.href || `https://wardacollection.com/product.html?id=${encodeURIComponent(product.id)}`,
+      priceCurrency: 'GBP',
+      price: Number(product.price).toFixed(2)
+    }
+  };
+  let productSchema = document.getElementById('productStructuredData');
+  if (!productSchema) {
+    productSchema = document.createElement('script');
+    productSchema.id = 'productStructuredData';
+    productSchema.type = 'application/ld+json';
+    document.head.append(productSchema);
+  }
+  productSchema.textContent = JSON.stringify(structuredData);
   const colors = (product.colors || []).map(color => `<option value="${escapeHtml(color)}">${escapeHtml(color)}</option>`).join('');
   const sizes = (product.sizes || []).map(size => `<option value="${escapeHtml(size)}">${escapeHtml(size)}</option>`).join('');
-  container.innerHTML = `<img src="${escapeHtml(product.img.startsWith('https://') ? product.img : SITE_BASE + product.img)}" alt="${escapeHtml(product.name)}"><div class="detail-copy"><span class="eyebrow">${escapeHtml(product.cat)}</span><h1>${escapeHtml(product.name)}</h1><p>${escapeHtml(product.desc || '')}</p><div class="detail-options"><label>Colour<select id="detailColor"><option value="">Choose colour</option>${colors}</select></label><label>Size<select id="detailSize"><option value="">Choose size</option>${sizes}</select></label></div><div class="detail-meta"><div><strong>Colours</strong>${(product.colors || []).map(escapeHtml).join(', ')}</div><div><strong>Sizes</strong>${(product.sizes || []).join(', ')}</div><div><strong>Reference</strong>${escapeHtml(product.id)}</div></div><button class="btn dark" id="detailAdd">Add to Bag</button><p><small>Price and availability to be confirmed.</small></p></div>`;
+  container.innerHTML = `<img id="detailImage" src="${escapeHtml(assetUrl(product.img))}" alt="${escapeHtml(product.name)}"><div class="detail-copy"><span class="eyebrow">${escapeHtml(product.cat)}</span><h1>${escapeHtml(product.name)}</h1><p>${escapeHtml(product.desc || '')}</p><p class="product-price"><strong>£${Number(product.price).toFixed(2)}</strong></p><div class="detail-options"><label>Colour<select id="detailColor"><option value="">Choose colour</option>${colors}</select></label><label>Size<select id="detailSize"><option value="">Choose size</option>${sizes}</select></label></div><div class="detail-meta"><div><strong>Colours</strong>${(product.colors || []).map(escapeHtml).join(', ')}</div><div><strong>Sizes</strong>${(product.sizes || []).map(escapeHtml).join(', ')}</div><div><strong>Reference</strong>${escapeHtml(product.id)}</div></div><button class="btn dark" id="detailAdd">Add to Bag</button></div>`;
+  document.getElementById('detailColor')?.addEventListener('change', event => {
+    const image = product.colorImages?.[event.target.value] || product.img;
+    document.getElementById('detailImage').src = assetUrl(image);
+  });
   document.getElementById('detailAdd').onclick = () => {
     const color = document.getElementById('detailColor')?.value;
     const size = document.getElementById('detailSize')?.value;
@@ -721,14 +777,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('[data-bag-close]')?.addEventListener('click', closeBag);
   document.querySelector('[data-bag-backdrop]')?.addEventListener('click', closeBag);
   
-  document.getElementById('availabilityBtn')?.addEventListener('click', () => {
-    if (!bag.length) {
-      alert('Your shopping bag is empty.');
-      return;
-    }
-    window.location.href = '/checkout.html';
-  });
-
   initContactForm();
   initShop();
   initHome();

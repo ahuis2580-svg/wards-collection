@@ -565,7 +565,7 @@
   <footer data-site-footer></footer>
   <div id="bagRoot"></div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=11"></script>
   <script src="bag.js?v=2"></script>
   <script>
     (() => {
@@ -867,7 +867,7 @@
       function watermarkHtml(small) {
         return `<div class="wc-we-watermark ${small ? 'wc-we-watermark--sm' : ''}" aria-hidden="true">
           <span class="wm-monogram">WC</span>
-          <span class="wm-brand">WARDS COLLECTION</span>
+          <span class="wm-brand">WARDA COLLECTION</span>
           <span class="wm-tag">Modesty. Refined.</span>
         </div>`;
       }
@@ -1048,7 +1048,7 @@
         if (window.WardaCommerce?.addVariant) {
           window.WardaCommerce.addVariant(productObj, col.name, sizeLabel, 1);
           if (openCheckout) {
-            window.location.href = '/checkout.html';
+            window.location.href = 'checkout.html';
           } else {
             window.WardaCommerce.openBag?.();
           }
@@ -1059,7 +1059,7 @@
           if (existing) existing.qty = (Number(existing.qty) || 1) + 1;
           else bag.push({ id: s.id, variantId, name: productObj.name, color: col.name, size: sizeLabel, cat: 'Outerwear', img: col.img, price: s.price, qty: 1 });
           localStorage.setItem('wardsBag', JSON.stringify(bag));
-          if (openCheckout) window.location.href = '/checkout.html';
+          if (openCheckout) window.location.href = 'checkout.html';
         }
       }
 
@@ -1142,7 +1142,7 @@
             ctx.font = '600 30px Georgia, serif';
             ctx.fillText('WC', cx, 42);
             ctx.font = '600 10px Georgia, serif';
-            ctx.fillText('WARDS COLLECTION', cx, 58);
+            ctx.fillText('WARDA COLLECTION', cx, 58);
             ctx.font = 'italic 10px Georgia, serif';
             ctx.fillText('Modesty. Refined.', cx, 74);
             ctx.fillStyle = 'rgba(31,27,24,0.8)';

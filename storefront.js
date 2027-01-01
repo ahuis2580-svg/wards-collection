@@ -2,6 +2,11 @@
    colliding with the global helpers declared by app.js. */
 (() => {
   'use strict';
+  const siteBase = new URL('.', document.currentScript.src);
+  const assetUrl = path => /^https?:\/\//i.test(String(path))
+    ? String(path)
+    : new URL(String(path || '').replace(/^\/+/, ''), siteBase).href;
+  const pageUrl = path => new URL(String(path).replace(/^\/+/, ''), siteBase).href;
 
   const COLOR_HEX = {
     Aqua: '#7da8ae',
@@ -401,17 +406,8 @@
     "'": '&#39;'
   }[char]));
 
-  const readBag = () => {
-    try {
-      const parsed = JSON.parse(localStorage.getItem('wardsBag') || '[]');
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  };
-
   async function getProducts() {
-    const response = await fetch('/products.json', { cache: 'no-store' });
+    const response = await fetch(assetUrl('products.json'), { cache: 'no-store' });
     if (!response.ok) throw new Error(`Could not load products (${response.status})`);
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error('Product catalogue is not a list');
@@ -513,7 +509,7 @@
     const galleryHtml = galleryList.length > 1
       ? `<div class="store-gallery-thumbs" role="group" aria-label="Image group for ${escapeHtml(product.name)}">${galleryList.map((src, idx) => {
           const isGif = /\.gif$/i.test(src);
-          return `<button type="button" class="store-thumb-btn${idx === 0 ? ' is-active' : ''}" data-thumb-src="${escapeHtml(src)}" aria-label="View image ${idx + 1}${isGif ? ' (GIF)' : ''}"><img src="/${escapeHtml(src)}" alt="" loading="lazy">${isGif ? '<span class="store-thumb-gif">GIF</span>' : ''}</button>`;
+          return `<button type="button" class="store-thumb-btn${idx === 0 ? ' is-active' : ''}" data-thumb-src="${escapeHtml(src)}" aria-label="View image ${idx + 1}${isGif ? ' (GIF)' : ''}"><img src="${escapeHtml(assetUrl(src))}" alt="" loading="lazy">${isGif ? '<span class="store-thumb-gif">GIF</span>' : ''}</button>`;
         }).join('')}</div>`
       : '';
     const renderBoard = product.layout === 'editorial';
@@ -537,22 +533,22 @@
       return pos || scaleCss ? ` style="${pos}${scaleCss}"` : '';
     };
     const heroMediaHtml = heroVideo
-      ? `<video class="store-ed-video" autoplay loop muted playsinline poster="/${escapeHtml(product.img)}"><source src="/${escapeHtml(heroVideo)}" type="video/mp4"></video>
-         <img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy" hidden>
+      ? `<video class="store-ed-video" autoplay loop muted playsinline poster="${escapeHtml(assetUrl(product.img))}"><source src="${escapeHtml(assetUrl(heroVideo))}" type="video/mp4"></video>
+         <img src="${escapeHtml(assetUrl(product.img))}" alt="${escapeHtml(product.name)}" loading="lazy" hidden>
          <span class="store-thumb-gif">RUNWAY</span>`
-      : `<img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy">
+      : `<img src="${escapeHtml(assetUrl(product.img))}" alt="${escapeHtml(product.name)}" loading="lazy">
          ${mainIsGif ? '<span class="store-thumb-gif">GIF</span>' : ''}`;
     const boardHtml = renderBoard
       ? `<div class="store-ed-board">
           <div class="store-ed-top">
-            <a class="store-ed-hero store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}">
+            <a class="store-ed-hero store-card-image" href="${escapeHtml(pageUrl(`product.html?id=${id}`))}" aria-label="View ${escapeHtml(product.name)}">
               ${heroMediaHtml}
             </a>
             <div class="store-ed-right">
               <div class="store-ed-brandcol">
                 <div>
                   <div class="store-ed-w">W</div>
-                  <div class="store-ed-brandname">Wards Collection</div>
+                  <div class="store-ed-brandname">Warda Collection</div>
                 </div>
                 <div>
                   <h4 class="store-ed-title">${boardTitleHtml}</h4>
@@ -570,7 +566,7 @@
                   <button type="button" class="store-ed-viewbtn${isInitiallyActive ? ' is-active' : ''}" data-thumb-src="${escapeHtml(v.src)}"${v.pos ? ` data-view-pos="${escapeHtml(v.pos)}"` : ''}${v.scale ? ` data-view-scale="${escapeHtml(v.scale)}"` : ''} aria-label="View ${escapeHtml(v.label)}">
                     <span class="store-ed-viewcap">${escapeHtml(v.label)}</span>
                     <span class="store-ed-viewwrap">
-                      <img src="/${escapeHtml(v.src)}" alt="" loading="lazy"${imgCropStyle(v)}>
+                      <img src="${escapeHtml(assetUrl(v.src))}" alt="" loading="lazy"${imgCropStyle(v)}>
                       ${v.gif ? '<span class="store-thumb-gif">GIF</span>' : ''}
                     </span>
                   </button>`;
@@ -585,13 +581,13 @@
                 ${colorList.slice(0, 3).map((c, idx) => {
                   const cImg = (product.colorImages && product.colorImages[c]) || product.img;
                   return `<button type="button" class="store-ed-colbtn${idx === 0 ? ' is-active' : ''}" data-swatch="${escapeHtml(c)}" aria-label="Select ${escapeHtml(c)}">
-                    <span class="store-ed-colimg"><img src="/${escapeHtml(cImg)}" alt="${escapeHtml(c)}" loading="lazy"></span>
+                    <span class="store-ed-colimg"><img src="${escapeHtml(assetUrl(cImg))}" alt="${escapeHtml(c)}" loading="lazy"></span>
                     <span class="store-ed-colcap">${escapeHtml(c)}</span>
                   </button>`;
                 }).join('')}
                 ${showAnglePair ? extraViews.map(ev => `
                   <button type="button" class="store-ed-anglebtn" data-thumb-src="${escapeHtml(ev.src)}"${ev.pos ? ` data-view-pos="${escapeHtml(ev.pos)}"` : ''}${ev.scale ? ` data-view-scale="${escapeHtml(ev.scale)}"` : ''} aria-label="View ${escapeHtml(ev.label)}">
-                    <span class="store-ed-colimg"><img src="/${escapeHtml(ev.src)}" alt="${escapeHtml(ev.label)}" loading="lazy"${imgCropStyle(ev)}></span>
+                    <span class="store-ed-colimg"><img src="${escapeHtml(assetUrl(ev.src))}" alt="${escapeHtml(ev.label)}" loading="lazy"${imgCropStyle(ev)}></span>
                     <span class="store-ed-colcap">${escapeHtml(ev.label)}</span>
                   </button>`).join('') : ''}
               </div>
@@ -614,7 +610,7 @@
             </div>
           </div>
         </div>`
-      : `<a class="store-card-image" href="/product.html?id=${id}" aria-label="View ${escapeHtml(product.name)}"><img src="/${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy"></a>${galleryHtml}`;
+      : `<a class="store-card-image" href="${escapeHtml(pageUrl(`product.html?id=${id}`))}" aria-label="View ${escapeHtml(product.name)}"><img src="${escapeHtml(assetUrl(product.img))}" alt="${escapeHtml(product.name)}" loading="lazy"></a>${galleryHtml}`;
     return `<article class="store-card${renderBoard ? ' has-editorial' : ''}" data-product-card data-default-color="${escapeHtml(firstColor)}" data-default-img="${escapeHtml(product.img)}" data-color-images="${colorImagesJson}" data-style="${escapeHtml(style)}">
       ${boardHtml}
       <div class="store-shade-stripe" style="background:${firstHex}" aria-hidden="true"></div>
@@ -630,13 +626,13 @@
       </div>
       <div class="store-card-copy">
         <p>${escapeHtml(eyebrow)}</p>
-        <h3><a href="/product.html?id=${id}">${escapeHtml(product.name)}</a></h3>
+        <h3><a href="${escapeHtml(pageUrl(`product.html?id=${id}`))}">${escapeHtml(product.name)}</a></h3>
         ${price ? `<p class="store-card-price">${price}</p>` : ''}
         <p>${escapeHtml(product.desc || '')}</p>
         <div class="store-swatch-row" role="group" aria-label="Shade preview for ${escapeHtml(product.name)}">${swatches}</div>
         <label>Colour<select data-color="${escapeHtml(product.id)}" aria-label="Colour for ${escapeHtml(product.name)}">${colors}</select></label>
         <label>Size<select data-size="${escapeHtml(product.id)}" aria-label="Size for ${escapeHtml(product.name)}">${sizes || '<option value="Not specified">Not specified</option>'}</select></label>
-        <div class="store-card-actions"><button type="button" class="store-add" data-store-add="${escapeHtml(product.id)}">Add to bag</button><a href="/product.html?id=${id}">View design details</a></div>
+        <div class="store-card-actions"><button type="button" class="store-add" data-store-add="${escapeHtml(product.id)}">Add to bag</button><a href="${escapeHtml(pageUrl(`product.html?id=${id}`))}">View design details</a></div>
         <span class="store-status" role="status" aria-live="polite"></span>
       </div>
     </article>`;
@@ -688,7 +684,7 @@
         const isDefault = chosen === defaultColor;
         const matchedImg = colorImages[chosen] || '';
         const targetRel = matchedImg || defaultImg;
-        const nextSrc = '/' + targetRel.replace(/^\/+/, '');
+        const nextSrc = assetUrl(targetRel);
         if (cardImg && cardImg.getAttribute('src') !== nextSrc) {
           cardImg.src = nextSrc;
         }
@@ -697,7 +693,7 @@
           if (zoomViews.length && (tb.dataset.viewScale || tb.dataset.viewPos)) {
             tb.classList.toggle('is-active', tb === zoomViews[0]);
           } else {
-            const tbClean = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
+            const tbClean = assetUrl(tb.dataset.thumbSrc || '');
             tb.classList.toggle('is-active', tbClean === nextSrc && !tb.dataset.viewScale);
           }
         });
@@ -723,19 +719,19 @@
         select.addEventListener('change', () => updateShade(select.value));
       }
       const syncActiveThumb = (clickedBtn, srcPath) => {
-        const clean = '/' + String(srcPath || '').replace(/^\/+/, '');
+        const clean = assetUrl(srcPath || '');
         thumbBtns.forEach(tb => {
           if (tb.dataset.viewScale || tb.dataset.viewPos) {
             tb.classList.toggle('is-active', tb === clickedBtn);
           } else {
-            const tbClean = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
+            const tbClean = assetUrl(tb.dataset.thumbSrc || '');
             tb.classList.toggle('is-active', tbClean === clean && !tb.dataset.viewScale);
           }
         });
       };
       thumbBtns.forEach(tb => {
         tb.addEventListener('click', () => {
-          const nextSrc = '/' + String(tb.dataset.thumbSrc || '').replace(/^\/+/, '');
+          const nextSrc = assetUrl(tb.dataset.thumbSrc || '');
           const viewScale = Number(tb.dataset.viewScale || 0);
           const viewPos = tb.dataset.viewPos || '';
           showStillHero();
@@ -769,7 +765,7 @@
           if (cardVideo) {
             showVideoHeroIfPresent();
           } else if (cardImg) {
-            cardImg.src = '/' + defaultImg.replace(/^\/+/, '');
+            cardImg.src = assetUrl(defaultImg);
           }
           const firstZoomThumb = Array.from(thumbBtns).find(tb => tb.dataset.viewScale || tb.dataset.viewPos);
           if (firstZoomThumb) {
@@ -805,22 +801,12 @@
           if (status) status.textContent = 'Please choose a colour and size first.';
           return;
         }
-        const bag = readBag();
-        const variantId = `${product.id}|${color}|${size}`;
-        const variantImg = (product.colorImages && product.colorImages[color]) || product.img;
-        const existing = bag.find(item => item.variantId === variantId);
-        if (existing) existing.qty = (Number(existing.qty) || 1) + 1;
-        else bag.push({ id: product.id, variantId, name: product.name, color, size, cat: product.cat, img: variantImg, qty: 1 });
-        try {
-          localStorage.setItem('wardsBag', JSON.stringify(bag));
-          if (status) status.textContent = `${product.name} (${color}, size ${size}) added to your bag.`;
-          const count = document.querySelector('#bagCount,.bag-count');
-          if (count) count.textContent = bag.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
-          sessionStorage.setItem('openWardsBag', 'yes');
-          window.setTimeout(() => window.location.reload(), 350);
-        } catch {
-          alert('Your browser could not save the bag. Please check your storage settings and try again.');
+        if (!window.WardaCommerce?.addVariant(product, color, size)) {
+          if (status) status.textContent = 'This product option could not be added. Please refresh and try again.';
+          return;
         }
+        if (status) status.textContent = `${product.name} (${color}, size ${size}) added to your bag.`;
+        window.WardaCommerce.openBag();
       });
     });
   }
@@ -887,7 +873,7 @@
   function buildProductSitemap(products) {
     const list = document.querySelector('[data-product-sitemap]');
     if (list) {
-      list.innerHTML = products.map(product => `<li><a href="/product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a> — ${escapeHtml(product.cat || 'Collection')}</li>`).join('');
+      list.innerHTML = products.map(product => `<li><a href="${escapeHtml(pageUrl(`product.html?id=${encodeURIComponent(product.id)}`))}">${escapeHtml(product.name)}</a> — ${escapeHtml(product.cat || 'Collection')}</li>`).join('');
     }
   }
 
@@ -902,9 +888,10 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     const footer = document.querySelector('[data-site-footer]');
-    if (footer && !footer.querySelector('a[href="/sitemap.html"]')) {
+    if (footer && !footer.querySelector('a[data-generated-sitemap]')) {
       const link = document.createElement('a');
-      link.href = '/sitemap.html';
+      link.href = pageUrl('sitemap.html');
+      link.dataset.generatedSitemap = '';
       link.textContent = 'Sitemap';
       footer.appendChild(link);
     }
