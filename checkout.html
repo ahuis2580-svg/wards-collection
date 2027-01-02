@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Secure checkout at Warda Collection.">
+  <meta name="paypal-api-url" content="">
   <title>Checkout | Warda Collection</title>
   <link rel="stylesheet" href="styles.css?v=7">
   <link rel="stylesheet" href="storefront.css?v=6">
@@ -21,7 +22,7 @@
       <input name="name" autocomplete="name" required maxlength="100">
     </label>
     <label>Email address
-      <input name="email" type="email" autocomplete="email" required>
+      <input name="email" type="email" autocomplete="email" required maxlength="254">
     </label>
     <label>Country
       <select name="country" required>
@@ -29,21 +30,20 @@
       </select>
     </label>
     <label>Town / city
-      <input name="city" autocomplete="address-level2" required>
+      <input name="city" autocomplete="address-level2" required maxlength="100">
     </label>
     <label>Address
-      <input name="address" autocomplete="street-address" required>
+      <input name="address" autocomplete="street-address" required maxlength="200">
     </label>
     <label>Postcode
-      <input name="postcode" autocomplete="postal-code" required>
+      <input name="postcode" autocomplete="postal-code" required maxlength="20">
     </label>
-    <p class="payment-note">
-      Secure payment is not configured. No payments can be taken.
+    <p class="payment-note" id="paymentNote" role="status">
+      PayPal Sandbox checkout is not configured. No payments can be taken.
     </p>
-    <p id="paymentError" role="alert"></p>
-    <button type="submit" id="stripeButton" class="btn dark" disabled>
-      Continue to Secure Payment
-    </button>
+    <p id="paymentError" class="payment-error" role="alert" aria-live="assertive"></p>
+    <button type="button" class="btn dark" id="retryPayment" hidden>Retry payment verification</button>
+    <div id="paypalButtons"></div>
   </form>
   <aside class="checkout-summary">
     <h2>Your order</h2>
@@ -64,32 +64,63 @@
     <a href="shop.html">Continue shopping</a>
   </aside>
 </section>
+<section id="orderConfirmation" class="order-confirmation" hidden aria-live="polite">
+  <p class="eyebrow">Sandbox payment verified</p>
+  <h1>Thank you</h1>
+  <p id="confirmationMessage"></p>
+  <p>This was a Sandbox transaction. No real payment was taken and no live order was created.</p>
+  <a class="btn dark" href="shop.html">Continue shopping</a>
+</section>
 </main>
 <footer data-site-footer></footer>
 <div id="bagRoot"></div>
 <script src="app.js?v=11"></script>
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
-  const API = 'https://warda-stripe-checkout.a-huis2580.workers.dev';
-  const sandboxEnabled = window.WARDA_STRIPE_SANDBOX === true;
+  const configuredApi = document.querySelector('meta[name="paypal-api-url"]')?.content.trim();
   const form = document.getElementById('checkoutForm');
-  const button = document.getElementById('stripeButton');
   const error = document.getElementById('paymentError');
+  const paymentNote = document.getElementById('paymentNote');
+  const paypalButtons = document.getElementById('paypalButtons');
+  const retryPayment = document.getElementById('retryPayment');
   const itemsBox = document.getElementById('checkoutItems');
-  if (!sandboxEnabled) {
-    error.textContent = 'Secure payment is not configured. Your bag will remain saved; no payment will be taken.';
-  }
+  let API = '';
   const money = value => new Intl.NumberFormat('en-GB', {
     style: 'currency',
     currency: 'GBP'
   }).format(value);
-  let items = [];
-  let ready = false;
+  const readJson = async response => {
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'PayPal Sandbox checkout is unavailable.');
+    return data;
+  };
+  const newRequestId = () => {
+    const requestId = crypto.randomUUID();
+    sessionStorage.setItem('wardaPaypalRequestId', requestId);
+    return requestId;
+  };
+  let requestId;
+  let pendingOrder;
   try {
-    items = JSON.parse(localStorage.getItem('wardsBag') || '[]');
+    requestId = sessionStorage.getItem('wardaPaypalRequestId') || newRequestId();
+    pendingOrder = sessionStorage.getItem('wardaPaypalPendingOrder');
+  } catch {
+    paymentNote.textContent = 'PayPal Sandbox checkout requires browser session storage to safely recover payment status.';
+    return;
+  }
+  let items = [];
+  let bagSnapshot;
+  try {
+    bagSnapshot = localStorage.getItem('wardsBag');
+    items = JSON.parse(bagSnapshot || '[]');
     if (!Array.isArray(items)) items = [];
   } catch {
     items = [];
+  }
+  if (!pendingOrder && items.some(item => !item || typeof item !== 'object')) {
+    error.textContent = 'Your shopping bag contains invalid items. Please update your bag before checkout.';
+    paymentNote.textContent = 'Checkout is unavailable until the shopping bag is corrected.';
+    return;
   }
   function showItems() {
     itemsBox.replaceChildren();
@@ -102,40 +133,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       itemsBox.appendChild(row);
     }
   }
-  showItems();
-  const params = new URLSearchParams(location.search);
-  const sessionId = params.get('session_id');
-  if (sessionId) {
-    try {
-      const response = await fetch(
-        API + '/api/checkout-status?session_id=' +
-        encodeURIComponent(sessionId)
-      );
-      const status = await response.json();
-      if (response.ok && status.paid === true && status.sandbox === true) {
-        document.getElementById('subtotal').textContent = 'Paid';
-        document.getElementById('shipping').textContent = 'Confirmed';
-        document.getElementById('total').textContent = money(status.amountTotalGbp || 0);
-        error.textContent =
-          'Sandbox payment verified for ' + money(status.amountTotalGbp || 0) +
-          '. No real charge or live order was created. Test reference: ' +
-          (status.orderRef || status.sessionId);
-        return;
-      }
-      error.textContent = 'The payment service did not confirm a sandbox payment. No order has been marked paid.';
-    } catch {
-      error.textContent = 'Unable to verify the sandbox payment status. No order has been marked paid.';
-    }
-    return;
-  }
-  if (params.get('stripe_status') === 'cancelled') {
-    error.textContent = 'Checkout was cancelled. Your shopping bag items are still saved.';
-  }
-  if (!items.length) {
+  if (!pendingOrder) showItems();
+  if (!items.length && !pendingOrder) {
     itemsBox.textContent = 'Your shopping bag is empty.';
+    paymentNote.textContent = 'Add an item to your bag before checkout.';
     return;
   }
-  try {
+  let expectedTotalPence;
+  if (!pendingOrder) try {
     const response = await fetch(new URL('products.json', document.baseURI), {
       cache: 'no-store'
     });
@@ -150,6 +155,9 @@ document.addEventListener('DOMContentLoaded', async () => {
           !Number.isInteger(qty) || qty < 1) {
         throw new Error('Product prices need to be confirmed.');
       }
+      const color = product.colors?.includes(item.color);
+      const size = product.sizes?.includes(item.size);
+      if (!color || !size) throw new Error('A selected product colour or size is no longer available.');
       subtotal += Math.round(price * 100) * qty;
     }
     subtotal /= 100;
@@ -157,58 +165,150 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('subtotal').textContent = money(subtotal);
     document.getElementById('shipping').textContent = money(shipping);
     document.getElementById('total').textContent = money(subtotal + shipping);
-    ready = sandboxEnabled;
-    button.disabled = !ready;
-    if (!sandboxEnabled) {
-      error.textContent = 'Sandbox checkout is disabled until the payment backend is configured and verified. Live payments are not enabled.';
-    }
+    expectedTotalPence = Math.round((subtotal + shipping) * 100);
   } catch (err) {
     error.textContent = err.message;
+    paymentNote.textContent = 'Checkout is unavailable until the item and price details are confirmed.';
+    return;
   }
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!ready || !sandboxEnabled || !form.reportValidity()) return;
-    button.disabled = true;
-    button.textContent = 'Connecting to Stripe...';
-    error.textContent = '';
-    try {
-      const response = await fetch(
-        API + '/api/create-checkout-session',
-        {
+    if (!form.reportValidity()) return;
+    paypalButtons.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  if (!configuredApi) {
+    paymentNote.textContent = 'PayPal Sandbox checkout is not configured yet. Your bag remains saved; no payment will be taken.';
+    return;
+  }
+  try {
+    const apiUrl = new URL(configuredApi);
+    if (apiUrl.protocol !== 'https:') throw new Error('The PayPal checkout service URL must use HTTPS.');
+    API = apiUrl.href.replace(/\/+$/, '');
+    const config = await readJson(await fetch(`${API}/api/paypal/config`, { cache: 'no-store' }));
+    if (config.sandbox !== true || config.currency !== 'GBP' || !config.clientId) {
+      throw new Error('The payment service is not confirmed to be PayPal Sandbox in GBP.');
+    }
+    async function verifyPayment(orderId) {
+      retryPayment.disabled = true;
+      paypalButtons.hidden = true;
+      error.textContent = '';
+      paymentNote.textContent = 'Verifying the PayPal Sandbox payment securely...';
+      try {
+        const result = await readJson(await fetch(
+          `${API}/api/paypal/orders/${encodeURIComponent(orderId)}/capture`,
+          { method: 'POST' }
+        ));
+        if (result.paid !== true || result.sandbox !== true || result.orderRef !== orderId ||
+            !Number.isFinite(result.amountTotalGbp)) {
+          throw new Error('PayPal has not confirmed payment. No order was marked paid.');
+        }
+        if (localStorage.getItem('wardsBag') === sessionStorage.getItem('wardaPaypalBagSnapshot')) {
+          localStorage.removeItem('wardsBag');
+        }
+        sessionStorage.removeItem('wardaPaypalPendingOrder');
+        sessionStorage.removeItem('wardaPaypalBagSnapshot');
+        sessionStorage.removeItem('wardaPaypalRequestId');
+        document.getElementById('confirmationMessage').textContent =
+          `Sandbox payment verified for ${money(result.amountTotalGbp)}. Test reference: ${result.orderRef}.`;
+        document.getElementById('checkoutPanel').hidden = true;
+        document.getElementById('orderConfirmation').hidden = false;
+        const remainingCount = window.WardaCommerce?.getBag()
+          .reduce((sum, item) => sum + Number(item.qty || 0), 0);
+        if (remainingCount !== undefined) {
+          document.querySelectorAll('.bag-count,#bagCount,[data-bag-count]').forEach(node => {
+            node.textContent = String(remainingCount);
+          });
+        }
+        window.WardaCommerce?.closeBag();
+        window.dispatchEvent(new CustomEvent('wards:bagchange'));
+      } catch (err) {
+        error.textContent = err.message || 'Unable to verify payment. Your bag is still saved.';
+        paymentNote.textContent = 'Payment status is unconfirmed. Retry verification or contact support before starting another payment.';
+        retryPayment.hidden = false;
+      } finally {
+        retryPayment.disabled = false;
+      }
+    }
+    retryPayment.addEventListener('click', () => verifyPayment(pendingOrder));
+    if (pendingOrder) {
+      paymentNote.textContent = 'A Sandbox payment is awaiting verification. Retry verification before starting another payment.';
+      retryPayment.hidden = false;
+      return;
+    }
+    const sdk = document.createElement('script');
+    sdk.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(config.clientId)}&currency=GBP&intent=capture&components=buttons`;
+    sdk.async = true;
+    await new Promise((resolve, reject) => {
+      sdk.onload = resolve;
+      sdk.onerror = () => reject(new Error('PayPal Sandbox could not be loaded.'));
+      document.head.appendChild(sdk);
+    });
+    if (!window.paypal?.Buttons) throw new Error('PayPal Sandbox buttons are unavailable.');
+    await window.paypal.Buttons({
+      style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal' },
+      createOrder: async () => {
+        if (!form.reportValidity()) throw new Error('Complete the delivery details before continuing.');
+        if (localStorage.getItem('wardsBag') !== bagSnapshot) {
+          throw new Error('Your shopping bag has changed. Refresh checkout and review it before continuing.');
+        }
+        error.textContent = '';
+        paymentNote.textContent = 'Creating a PayPal Sandbox order. No live payment is enabled.';
+        const result = await readJson(await fetch(`${API}/api/paypal/orders`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            requestId,
+            expectedTotalPence,
             items: items.map(item => ({
               id: item.id,
               qty: Number(item.qty),
               color: item.color,
               size: item.size
             })),
-            shipping: Object.fromEntries(new FormData(form)),
-            returnOrigin: location.origin
+            shipping: Object.fromEntries(new FormData(form))
           })
+        }));
+        if (!result.id || result.sandbox !== true) {
+          throw new Error('The payment service did not confirm Sandbox mode.');
         }
-      );
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(result.error || 'Checkout unavailable.');
+        paymentNote.textContent = 'Approve the Sandbox payment in PayPal to complete the test.';
+        return result.id;
+      },
+      onApprove: async data => {
+        try {
+          sessionStorage.setItem('wardaPaypalBagSnapshot', bagSnapshot);
+          sessionStorage.setItem('wardaPaypalPendingOrder', data.orderID);
+          pendingOrder = data.orderID;
+          await verifyPayment(pendingOrder);
+        } catch (err) {
+          paypalButtons.hidden = true;
+          error.textContent = 'Payment verification could not start because browser session storage is unavailable.';
+          paymentNote.textContent = 'Contact support before starting another payment.';
+        }
+      },
+      onCancel: () => {
+        try {
+          requestId = newRequestId();
+        } catch {
+          paypalButtons.hidden = true;
+          error.textContent = 'Browser session storage is unavailable. Reload checkout before trying again.';
+          return;
+        }
+        error.textContent = 'Checkout was cancelled. Your shopping bag items are still saved.';
+        paymentNote.textContent = 'You can try PayPal Sandbox again when ready. No payment was taken.';
+      },
+      onError: err => {
+        error.textContent = err?.message || 'PayPal Sandbox checkout could not be completed.';
+        paymentNote.textContent = 'Payment status is unconfirmed. Your shopping bag remains saved.';
       }
-      if (result.sandbox !== true) {
-        throw new Error('The payment service is not confirmed to be in sandbox mode. No payment was started.');
-      }
-      const url = new URL(result.url);
-      if (url.origin !== 'https://checkout.stripe.com') {
-        throw new Error('Invalid payment address.');
-      }
-      location.href = url.href;
-    } catch (err) {
-      error.textContent = err.message;
-      button.disabled = false;
-      button.textContent = 'Continue to Secure Payment';
-    }
-  });
+    }).render('#paypalButtons');
+    paymentNote.textContent = 'PayPal Sandbox is ready for testing. This flow cannot take live payments.';
+  } catch (err) {
+    paymentNote.textContent = pendingOrder
+      ? 'PayPal Sandbox verification is unavailable. Contact support before starting another payment.'
+      : 'PayPal Sandbox checkout is unavailable. No payment has been started.';
+    error.textContent = err.message || 'PayPal Sandbox could not be configured.';
+  }
 });
 </script>
 </body>

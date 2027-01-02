@@ -1,0 +1,15 @@
+name = "warda-paypal-checkout"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[vars]
+PAYPAL_ENV = "sandbox"
+CATALOG_URL = "https://wardacollection.com/products.json"
+ALLOWED_ORIGINS = "https://wardacollection.com,https://www.wardacollection.com,https://ahuis2580-svg.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "warda-paypal-orders"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
