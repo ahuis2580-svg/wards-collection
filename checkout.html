@@ -38,7 +38,7 @@
       <input name="postcode" autocomplete="postal-code" required>
     </label>
     <p class="payment-note">
-      Secure payment powered by Stripe.
+      Secure payment is not configured. No payments can be taken.
     </p>
     <p id="paymentError" role="alert"></p>
     <button type="submit" id="stripeButton" class="btn dark" disabled>
@@ -60,27 +60,25 @@
         <strong id="total">Pending</strong>
       </p>
     </div>
-    <p>UK delivery £4.95. Free delivery on orders of £75 or more.</p>
-    <a href="/shop.html">Continue shopping</a>
+    <p>UK delivery £4.95. Complimentary delivery on orders of £75 or more. Any non-GBP display prices are approximate; checkout is charged in GBP.</p>
+    <a href="shop.html">Continue shopping</a>
   </aside>
 </section>
 </main>
 <footer data-site-footer></footer>
 <div id="bagRoot"></div>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   const API = 'https://warda-stripe-checkout.a-huis2580.workers.dev';
-  const EXTRA_PRICES = {
-    'WC-W01': 248, 'WC-W02': 256, 'WC-W03': 242, 'WC-W04': 264, 'WC-W05': 268,
-    'WC-W06': 238, 'WC-W07': 246, 'WC-W08': 234, 'WC-W09': 274, 'WC-W10': 228,
-    'SS-01': 26, 'SS-02': 22, 'SS-03': 30, 'SS-04': 20, 'SS-05': 18,
-    'SS-06': 24, 'SS-07': 128, 'SS-08': 134, 'SS-09': 145
-  };
+  const sandboxEnabled = window.WARDA_STRIPE_SANDBOX === true;
   const form = document.getElementById('checkoutForm');
   const button = document.getElementById('stripeButton');
   const error = document.getElementById('paymentError');
   const itemsBox = document.getElementById('checkoutItems');
+  if (!sandboxEnabled) {
+    error.textContent = 'Secure payment is not configured. Your bag will remain saved; no payment will be taken.';
+  }
   const money = value => new Intl.NumberFormat('en-GB', {
     style: 'currency',
     currency: 'GBP'
@@ -114,23 +112,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         encodeURIComponent(sessionId)
       );
       const status = await response.json();
-      if (response.ok && status.paid === true && status.sandbox === false) {
-        try { localStorage.removeItem('wardsBag'); } catch {}
-        document.querySelectorAll('.bag-count,#bagCount,[data-bag-count]').forEach(el => {
-          el.textContent = '0';
-        });
+      if (response.ok && status.paid === true && status.sandbox === true) {
         document.getElementById('subtotal').textContent = 'Paid';
         document.getElementById('shipping').textContent = 'Confirmed';
         document.getElementById('total').textContent = money(status.amountTotalGbp || 0);
         error.textContent =
-          'Thank you, ' + (status.customerName || 'Valued Guest') +
-          '. Your payment (' + money(status.amountTotalGbp || 0) +
-          ') is confirmed. Order reference: ' + (status.orderRef || status.sessionId);
+          'Sandbox payment verified for ' + money(status.amountTotalGbp || 0) +
+          '. No real charge or live order was created. Test reference: ' +
+          (status.orderRef || status.sessionId);
         return;
       }
-      error.textContent = 'Payment has not been confirmed.';
+      error.textContent = 'The payment service did not confirm a sandbox payment. No order has been marked paid.';
     } catch {
-      error.textContent = 'Unable to verify payment status.';
+      error.textContent = 'Unable to verify the sandbox payment status. No order has been marked paid.';
     }
     return;
   }
@@ -142,7 +136,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
   try {
-    const response = await fetch('/products.json', {
+    const response = await fetch(new URL('products.json', document.baseURI), {
       cache: 'no-store'
     });
     if (!response.ok) throw new Error('Catalogue unavailable.');
@@ -150,7 +144,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     let subtotal = 0;
     for (const item of items) {
       const product = products.find(p => p.id === item.id);
-      const price = Number(product?.priceGbp ?? product?.price ?? EXTRA_PRICES[item.id]);
+      const price = Number(product?.price);
       const qty = Number(item.qty);
       if (!Number.isFinite(price) || price <= 0 ||
           !Number.isInteger(qty) || qty < 1) {
@@ -163,14 +157,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('subtotal').textContent = money(subtotal);
     document.getElementById('shipping').textContent = money(shipping);
     document.getElementById('total').textContent = money(subtotal + shipping);
-    ready = true;
-    button.disabled = false;
+    ready = sandboxEnabled;
+    button.disabled = !ready;
+    if (!sandboxEnabled) {
+      error.textContent = 'Sandbox checkout is disabled until the payment backend is configured and verified. Live payments are not enabled.';
+    }
   } catch (err) {
     error.textContent = err.message;
   }
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!ready || !form.reportValidity()) return;
+    if (!ready || !sandboxEnabled || !form.reportValidity()) return;
     button.disabled = true;
     button.textContent = 'Connecting to Stripe...';
     error.textContent = '';
@@ -198,8 +195,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!response.ok) {
         throw new Error(result.error || 'Checkout unavailable.');
       }
-      if (result.sandbox !== false) {
-        throw new Error('Live payment mode is not active on the server yet.');
+      if (result.sandbox !== true) {
+        throw new Error('The payment service is not confirmed to be in sandbox mode. No payment was started.');
       }
       const url = new URL(result.url);
       if (url.origin !== 'https://checkout.stripe.com') {

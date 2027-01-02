@@ -1,1 +1,1 @@
-Complete connected Wards Collection website with 10 pages and all current collection lines. GitHub Pages ready.
+Warda Collection static storefront with its current collection lines and assets. Designed for GitHub Pages with the custom domain in `CNAME`.
