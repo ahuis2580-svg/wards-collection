@@ -182,7 +182,11 @@ modal.querySelector('[data-modal-image]').alt = activeProduct.name;
       if (!product) return;
       let price = card.querySelector('[data-card-price]') || card.querySelector('.store-card-price,.product-price');
       if (!price) { price = document.createElement('p'); price.className = 'store-card-price'; const copy = card.querySelector('.store-card-copy,.product-info'); copy?.insertBefore(price, copy.querySelector('p:nth-of-type(2)')); }
-      if (price) { price.dataset.cardPrice = product.id; price.textContent = money(getPrice(product)); }
+      if (price) {
+        price.dataset.cardPrice = product.id;
+        const value = getPrice(product) === null ? 'Price unavailable' : money(getPrice(product));
+        if (price.textContent !== value) price.textContent = value;
+      }
     });
   }
   function begin() {
