@@ -4,6 +4,7 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const CJ_API_BASE = 'https://developers.cjdropshipping.com/api2.0/v1';
 const CONFIG_PATH = path.resolve('cj-sync-config.json');
@@ -17,7 +18,8 @@ function isSafeCjImageUrl(url) {
   if (typeof url !== 'string') return false;
   try {
     const parsed = new URL(url.trim());
-    return parsed.protocol === 'https:' && parsed.hostname.endsWith('cjdropshipping.com');
+    return parsed.protocol === 'https:' &&
+      (parsed.hostname === 'cjdropshipping.com' || parsed.hostname.endsWith('.cjdropshipping.com'));
   } catch {
     return false;
   }
@@ -66,8 +68,46 @@ async function fetchProductVariants(accessToken, productSku, productId) {
   return variants;
 }
 
-function buildUpdatedProduct(existing, cfg, verification, syncedAt) {
-  const colors = Object.keys(cfg.cj.variantsByColor);
+export function getVariantMappings(cfg, existing) {
+  const colors = existing?.colors || Object.keys(cfg.cj?.variantsByColorAndSize || cfg.cj?.variantsByColor || {});
+  const sizes = existing?.sizes || cfg.sizes;
+  if (!Array.isArray(colors) || !colors.length || !Array.isArray(sizes) || !sizes.length) {
+    throw new Error(`${cfg.id}: product colours and sizes are required.`);
+  }
+  const bySize = cfg.cj?.variantsByColorAndSize;
+  const byColor = cfg.cj?.variantsByColor;
+  if (bySize && byColor) throw new Error(`${cfg.id}: use only one variant mapping format.`);
+  if (!bySize && (!byColor || sizes.length !== 1)) {
+    throw new Error(`${cfg.id}: map each colour and size separately; colour-only mapping requires one size.`);
+  }
+  const mappings = [];
+  const used = new Set();
+  for (const color of colors) {
+    for (const size of sizes) {
+      const sku = bySize ? bySize[color]?.[size] : byColor[color];
+      if (typeof sku !== 'string' || !sku.trim()) {
+        throw new Error(`${cfg.id}: missing CJ SKU for ${color}, size ${size}.`);
+      }
+      const key = sku.trim().toLowerCase();
+      if (used.has(key)) throw new Error(`${cfg.id}: duplicate CJ variant SKU for ${color}, size ${size}.`);
+      used.add(key);
+      mappings.push({ wardaColor: color, wardaSize: size, expectedSku: sku.trim() });
+    }
+  }
+  return mappings;
+}
+
+export function buildUpdatedProduct(existing, cfg, verification, syncedAt) {
+  if (existing) {
+    return {
+      ...existing,
+      cjVerified: verification.allColorsMatched,
+      cjProductSku: cfg.cj.productSku,
+      cjProductId: cfg.cj.productId,
+      cjSyncedAt: syncedAt,
+    };
+  }
+  const colors = Object.keys(cfg.cj.variantsByColorAndSize || cfg.cj.variantsByColor);
   const colorImages = {};
 
   for (const color of colors) {
@@ -122,6 +162,18 @@ async function main() {
     console.log('No CJ products configured in cj-sync-config.json.');
     return;
   }
+  const ids = new Set();
+  for (const cfg of configuredProducts) {
+    if (!cfg.id || ids.has(cfg.id)) throw new Error('Configured products must have unique Warda IDs.');
+    ids.add(cfg.id);
+    if (!cfg.cj?.productSku && !cfg.cj?.productId) throw new Error(`${cfg.id}: CJ product SKU or ID is required.`);
+    const existing = products.find((product) => product.id === cfg.id);
+    if (!existing && (typeof cfg.price !== 'number' || !Number.isFinite(cfg.price) || cfg.price <= 0 ||
+      typeof cfg.name !== 'string' || !cfg.name.trim() || typeof cfg.cat !== 'string' || !cfg.cat.trim())) {
+      throw new Error(`${cfg.id}: a new product requires an explicit name, category and positive retail price.`);
+    }
+    getVariantMappings(cfg, existing);
+  }
 
   const syncedAt = new Date().toISOString().slice(0, 10);
   const accessToken = await getAccessToken(apiKey);
@@ -140,8 +192,9 @@ async function main() {
       cfg.cj?.productId || ''
     );
 
-    const matches = Object.entries(cfg.cj?.variantsByColor || {}).map(
-      ([wardaColor, expectedSku]) => {
+    const existing = updatedList.find((product) => product.id === cfg.id);
+    const matches = getVariantMappings(cfg, existing).map(
+      ({ wardaColor, wardaSize, expectedSku }) => {
         const found = variants.find(
           (v) =>
             String(v?.variantSku || '').trim().toLowerCase() ===
@@ -149,6 +202,7 @@ async function main() {
         );
         return {
           wardaColor,
+          wardaSize,
           expectedSku,
           matched: Boolean(found),
           hasVid: Boolean(found?.vid),
@@ -195,6 +249,7 @@ async function main() {
 
   if (DRY_RUN) {
     console.log('DRY RUN REPORT:\n' + JSON.stringify(report, null, 2));
+    if (!allMatched) process.exitCode = 1;
     return;
   }
 
@@ -215,8 +270,10 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('CJ_SYNC_ERROR:', err instanceof Error ? err.message : String(err));
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error('CJ_SYNC_ERROR:', err instanceof Error ? err.message : String(err));
+    process.exitCode = 1;
+  });
+}
 
